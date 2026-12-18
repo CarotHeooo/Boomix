@@ -1,0 +1,21 @@
+name = "bomix"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Game files in public/ are served as static assets.
+# /api/* and /ws are handled by the Worker in src/worker.js.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# One Durable Object instance per game room.
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "BomixRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BomixRoom"]
+
+[observability]
+enabled = true
