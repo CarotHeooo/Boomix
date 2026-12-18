@@ -6,16 +6,16 @@
 <title>Bomix</title>
 <meta name="description" content="Bomix: game truyền bom online, tạo phòng mời bạn bè, giữ bom, chuyền nhanh và là người sống sót cuối cùng.">
 <meta name="theme-color" content="#7FB8A4">
-<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=9">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=11">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=11">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bomix">
 <meta property="og:title" content="Bomix">
 <meta property="og:description" content="Bomix: game truyền bom, giữ bom, chuyền nhanh cho người khác và là người sống sót cuối cùng. Chơi ngay trên điện thoại.">
 <meta property="og:url" content="https://bomix.maxtnoob.workers.dev/">
-<meta property="og:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=9">
-<meta property="og:image:secure_url" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=9">
+<meta property="og:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=11">
+<meta property="og:image:secure_url" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=11">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bomix">
 <meta name="twitter:description" content="Bomix: game truyền bom, giữ bom, chuyền nhanh cho người khác và là người sống sót cuối cùng. Chơi ngay trên điện thoại.">
-<meta name="twitter:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=9">
+<meta name="twitter:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=11">
 <style>
 :root{--mint:#BFE3D0;--jade:#7FB8A4;--deep:#2E7D5B;--cream:#FFF6E5;--brown:#3B2A2A;--red:#E63946;--darkred:#B91F30;--gold:#D9A441;--ink:#43302E;--muted:#8A7A6B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -272,6 +272,28 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .boom-particle{position:absolute;z-index:9;pointer-events:none;font-size:22px;animation:boomParticle .8s ease-out forwards}
 @keyframes boomParticle{from{opacity:1;transform:translate(-50%,-50%) scale(.7)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25) rotate(35deg)}}
 @media(max-width:640px){.pace-btn{font-size:13px;padding:7px 2px}.pace-btn small{display:none}.action-grid .btn.big{font-size:14px;padding:12px 4px}}
+/* v11: other players' rooms on the homepage, grid of room cards */
+.public-rooms-card{padding:14px 16px}
+.public-rooms-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.public-rooms-head h2{margin:0}
+.public-room-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;align-items:stretch}
+.public-room{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0;max-width:100%;height:100%;background:linear-gradient(180deg,#FFFDF6,#FFF3D6);border:2px solid var(--mint);border-radius:1.35rem;padding:12px 10px;box-shadow:0 6px 16px rgba(59,42,42,.08)}
+.public-room.is-playing{background:linear-gradient(180deg,#FFF7F7,#FFE9EC);border-color:#F3B7BE}
+.public-room.is-finished{background:linear-gradient(180deg,#FFFDF2,#FFF0C9);border-color:#EBCB8B}
+.public-room.is-full{opacity:.78}
+.public-room .room-kind{font-size:11px;font-weight:950;color:var(--deep);background:#EAF6EF;border:2px solid #fff;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.public-room.is-playing .room-kind{color:var(--darkred);background:#FFE1E5}
+.public-room .room-avatar{width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fff 0,#EAF6EF 62%,var(--mint) 100%);border:3px solid #fff;box-shadow:0 5px 12px rgba(59,42,42,.14);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}
+.public-room-info{width:100%;min-width:0;overflow:hidden}
+.public-room-title{font-weight:950;font-size:19px;line-height:1.15;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.public-room-host{font-weight:850;font-size:13px;line-height:1.3;overflow-wrap:break-word}
+.public-room-status{font-weight:950;font-size:13px;line-height:1.3}
+.public-room-meta{color:var(--muted);font-weight:750;font-size:12.5px;line-height:1.45}
+.public-room .btn{width:100%;margin-top:auto;padding:10px 8px}
+.public-rooms-empty{grid-column:1/-1;border:2px dashed var(--mint);border-radius:1.2rem;padding:14px;text-align:center;color:var(--muted);font-weight:800;line-height:1.45}
+@media(min-width:700px){.public-room-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.public-rooms-card{padding:12px}.public-room-list{gap:8px}.public-room{padding:10px 8px;border-radius:1.15rem}.public-room .room-avatar{width:58px;height:58px}.public-room-title{font-size:17px}.public-room .btn.small{padding:9px 6px;font-size:14px}}
+@media(max-width:360px){.public-room-list{gap:7px}.public-room{padding:9px 6px}.public-room-title{font-size:15px}.public-room-host,.public-room-status{font-size:12px}.public-room-meta{font-size:11.5px}.public-room .btn.small{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.petal{display:none}.seat.holder,.center-bomb .bomb-emoji{animation:none}.arena.boom{animation:none}}
 #bootLoading{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,#DFF3E7,#FFF6E5 55%,#FFE9EC);color:var(--brown);text-align:center;padding:24px}
 #bootLoading .boot-bomb{font-size:64px;animation:bootBounce .8s ease-in-out infinite alternate}
@@ -292,7 +314,7 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
 <div id="petals"></div>
 <div class="wrap">
   <header class="top">
-    <img class="logo" src="/favicon.png?v=9" alt="Bomix">
+    <img class="logo" src="/favicon.png?v=11" alt="Bomix">
     <div class="brand"><h1>Bomix</h1><p>Truyền bom online</p></div>
     <div class="spacer"></div>
     <span class="pill" id="coinPill">🪙 0</span>
@@ -334,6 +356,19 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
     <div id="standings"></div>
     <h3>Diễn biến</h3>
     <div class="log" id="log"></div>
+  </section>
+
+  <section class="card public-rooms-card" id="publicRoomsCard" aria-label="Phòng của người chơi khác">
+    <div class="public-rooms-head">
+      <h2>🏠 Phòng của người chơi khác</h2>
+      <span class="pill"><span class="status-dot" id="publicRoomsDot"></span><span id="publicRoomsCount">Đang tải phòng</span></span>
+      <div class="spacer"></div>
+      <button class="btn white small" id="refreshRoomsBtn" type="button">↻ Làm mới</button>
+    </div>
+    <p class="sub" style="margin:6px 0 0">Bấm Vào phòng để chơi cùng. Danh sách tự cập nhật mỗi 6 giây.</p>
+    <div class="public-room-list" id="publicRoomsList">
+      <div class="public-rooms-empty">Đang tìm phòng đang mở...</div>
+    </div>
   </section>
 
   <div class="home-grid">
@@ -952,6 +987,7 @@ let reconnectAttempts = 0, pingTimer = null;
 let speechBubbles = new Map(), lastHolderIds = new Set(), lastPhase = "";
 let holderSince = 0, wasHolding = false;
 let lastResult = null, joinedViaPrivateRoom = false;
+let lastPublicRooms = [], publicRoomsTimer = null, publicRoomsLoading = false;
 
 function isBadName(name) {
   const compact = name.toLowerCase().normalize("NFD")
@@ -1005,6 +1041,7 @@ function connect(code, settings, isPrivate) {
   openSocket();
   $("roomCard").classList.remove("hidden");
   $("roomCodeText").textContent = roomCode;
+  renderPublicRooms(lastPublicRooms);
   setBanner("Đang kết nối phòng " + roomCode + "...");
   $("roomCard").scrollIntoView({ behavior: "smooth" });
 }
@@ -1934,6 +1971,90 @@ async function shareInvite() {
   toast(ok ? "Đã sao chép lời mời, dán vào Zalo hoặc Messenger." : text);
 }
 
+/* ---------- other players' rooms on the homepage ---------- */
+function renderPublicRooms(rooms) {
+  const list = $("publicRoomsList");
+  if (!list) return;
+  const visible = (Array.isArray(rooms) ? rooms : [])
+    .filter((room) => room && room.code && room.code !== roomCode);
+  $("publicRoomsCount").textContent = visible.length
+    ? visible.length + " phòng đang mở" : "Chưa có phòng đang mở";
+  $("publicRoomsDot").classList.toggle("on", visible.length > 0);
+  if (!visible.length) {
+    list.innerHTML = '<div class="public-rooms-empty">Chưa có phòng nào của người chơi khác đang mở.<br>Bấm <b>Tạo phòng</b> ở sảnh chơi để mở phòng đầu tiên nhé.</div>';
+    return;
+  }
+  list.innerHTML = visible.slice(0, 9).map((room) => {
+    const full = room.phase === "waiting" && room.humans >= room.maxPlayers;
+    const phase = room.phase === "playing" ? "🔴 Đang chơi"
+      : room.phase === "finished" ? "🏁 Chờ trận sau"
+      : full ? "Đã đầy" : "🟢 Đang chờ";
+    const stateClass = full ? " is-full"
+      : room.phase === "playing" ? " is-playing"
+      : room.phase === "finished" ? " is-finished" : "";
+    const modeName = MODE_NAMES[room.mode] || "Kinh điển";
+    const paceName = PACES[room.pace] ? PACES[room.pace].name : "Kinh điển";
+    const metaLines = [
+      modeName + (paceName !== modeName ? " · " + paceName : ""),
+      "👥 " + room.humans + "/" + room.maxPlayers + " người"
+        + (room.spectators > 0 ? " · 👀 " + room.spectators : ""),
+    ];
+    if (room.tournamentTotal > 0) metaLines.push("🏆 Giải " + room.tournamentTotal + " trận");
+    const label = full ? "Đã đầy" : room.phase === "playing" ? "Vào xem"
+      : room.phase === "finished" ? "Vào chờ" : "Vào phòng";
+    return '<div class="public-room' + stateClass + '">'
+      + '<span class="room-kind">' + (room.isQuick ? "⚡ Chơi nhanh" : "🏠 Phòng mở") + "</span>"
+      + '<span class="room-avatar">' + avatarSVG(room.hostAvatarSeed || 3, 56) + "</span>"
+      + '<div class="public-room-info"><div class="public-room-title">'
+      + escapeHtml(room.code) + "</div>"
+      + (room.hostName
+        ? '<div class="public-room-host">Chủ phòng ' + escapeHtml(room.hostName) + "</div>" : "")
+      + '<div class="public-room-status">' + escapeHtml(phase) + "</div>"
+      + '<div class="public-room-meta">'
+      + metaLines.map(escapeHtml).join("<br>") + "</div></div>"
+      + '<button class="btn small" type="button" data-join-room="'
+      + escapeHtml(room.code) + '"' + (full ? " disabled" : "") + ">"
+      + label + "</button></div>";
+  }).join("")
+    + (visible.length > 9
+      ? '<div class="public-rooms-empty">Còn ' + (visible.length - 9)
+        + ' phòng nữa đang mở. Bấm Chơi nhanh để vào phòng đông người nhất.</div>' : "");
+  list.querySelectorAll("[data-join-room]").forEach((btn) => {
+    btn.onclick = () => { sfx.click(); connect(btn.dataset.joinRoom, null, false); };
+  });
+}
+async function loadPublicRooms(manual) {
+  if (!location.protocol.startsWith("http")) {
+    $("publicRoomsCount").textContent = "Chưa online";
+    $("publicRoomsList").innerHTML = '<div class="public-rooms-empty">Mở game bằng link online để thấy phòng của người chơi khác trên trang chủ.</div>';
+    return;
+  }
+  if (publicRoomsLoading) return;
+  publicRoomsLoading = true;
+  try {
+    const res = await fetch("/api/rooms", { cache: "no-store" });
+    if (!res.ok) throw new Error("rooms " + res.status);
+    const data = await res.json();
+    lastPublicRooms = Array.isArray(data.rooms) ? data.rooms : [];
+    renderPublicRooms(lastPublicRooms);
+  } catch {
+    if (manual) toast("Chưa tải được danh sách phòng, thử lại sau vài giây nhé.");
+    if (!lastPublicRooms.length) {
+      $("publicRoomsCount").textContent = "Chưa tải được phòng";
+      $("publicRoomsList").innerHTML = '<div class="public-rooms-empty">Chưa tải được danh sách phòng của người chơi khác.<br>Bấm <b>Làm mới</b> để thử lại.</div>';
+    }
+  } finally {
+    publicRoomsLoading = false;
+  }
+}
+function startPublicRoomsPolling() {
+  loadPublicRooms(false);
+  clearInterval(publicRoomsTimer);
+  publicRoomsTimer = setInterval(() => {
+    if (!document.hidden) loadPublicRooms(false);
+  }, 6000);
+}
+
 /* ---------- wiring ---------- */
 function makeRoomCode() {
   const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -1995,6 +2116,7 @@ $("joinBtn").onclick = () => {
   connect(code, null, true);
 };
 $("offlineBtn").onclick = () => { sfx.click(); startLocal(); };
+$("refreshRoomsBtn").onclick = () => { sfx.click(); loadPublicRooms(true); };
 $("startBtn").onclick = () => send({ type: "start" });
 $("readyBtn").onclick = () => {
   const me = serverState && serverState.players.find((p) => p.id === profile.id);
@@ -2010,6 +2132,8 @@ $("leaveBtn").onclick = () => {
   roomCode = ""; serverState = null;
   speechBubbles.clear(); lastHolderIds.clear(); lastPhase = "";
   $("roomCard").classList.add("hidden");
+  renderPublicRooms(lastPublicRooms);
+  loadPublicRooms(false);
   toast("Đã rời phòng.");
 };
 $("copyInviteBtn").onclick = async () => {
@@ -2097,6 +2221,7 @@ if (inviteRoom) {
     setTimeout(() => $("tab-lobby").scrollIntoView({ behavior: "smooth", block: "start" }), 350);
   }
 }
+startPublicRoomsPolling();
 if (location.protocol.startsWith("http")) {
   fetch("/api/health").then((res) => res.json()).then((data) => {
     if (data.ok) { $("serverDot").classList.add("on");
