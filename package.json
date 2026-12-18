@@ -1,5 +1,5 @@
 {
-  "description": "Bomix - game truyen bom chibi online tren Cloudflare Workers va Durable Objects",
+  "description": "Bomix - game truyen bom online tren Cloudflare Workers va Durable Objects",
   "devDependencies": {
     "wrangler": "^4.0.0"
   },
@@ -9,5 +9,5 @@
     "deploy": "wrangler deploy",
     "dev": "wrangler dev"
   },
-  "version": "5.0.0"
+  "version": "9.0.0"
 }
