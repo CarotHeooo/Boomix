@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bomix</title>
+<meta name="description" content="Bomix: game truyền bom chibi online, tạo phòng mời bạn bè, giữ bom, chuyền nhanh và là người sống sót cuối cùng.">
+<meta name="theme-color" content="#7FB8A4">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bomix">
+<meta property="og:title" content="Bomix">
+<meta property="og:description" content="Bomix: game truyền bom chibi online, tạo phòng mời bạn bè cùng chơi.">
+<meta property="og:url" content="__OG_URL__">
+<meta property="og:image" content="__OG_IMAGE__">
+<meta property="og:image:secure_url" content="__OG_IMAGE__">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Biểu tượng quả bom Bomix">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bomix">
+<meta name="twitter:description" content="Bomix: game truyền bom chibi online, tạo phòng mời bạn bè cùng chơi.">
+<meta name="twitter:image" content="__OG_IMAGE__">
+<style>
+:root{--mint:#BFE3D0;--jade:#7FB8A4;--deep:#2E7D5B;--cream:#FFF6E5;--brown:#3B2A2A;--red:#E63946;--darkred:#B91F30;--gold:#D9A441;--ink:#43302E;--muted:#8A7A6B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(180deg,#DFF3E7 0%,#FFF6E5 55%,#FFE9EC 100%);min-height:100dvh;overflow-x:hidden}
+button,input,select{font:inherit}
+button{cursor:pointer}
+#petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petal{position:absolute;top:-24px;width:12px;height:9px;background:#F7B8C9;border-radius:80% 0 80% 0;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110dvh) rotate(340deg)}}
+.wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:14px 14px 44px}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+.logo{width:54px;height:54px;border-radius:18px;border:3px solid #fff;box-shadow:0 6px 16px rgba(59,42,42,.18);object-fit:cover;background:#fff}
+.brand h1{margin:0;font-size:34px;line-height:1;letter-spacing:.5px;color:var(--brown)}
+.brand p{margin:3px 0 0;color:var(--muted);font-weight:700;font-size:13px}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--mint);border-radius:999px;padding:7px 12px;font-weight:900;box-shadow:0 3px 0 rgba(127,184,164,.35);white-space:nowrap}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:2px solid var(--mint);background:#fff;font-size:19px;box-shadow:0 3px 0 rgba(127,184,164,.35)}
+.card{background:rgba(255,255,255,.88);border:4px solid #fff;border-radius:2rem;box-shadow:0 14px 34px rgba(59,42,42,.12);padding:18px;margin:0 0 16px}
+.card h2{margin:0 0 6px;font-size:22px}
+.card h3{margin:16px 0 8px;font-size:16px}
+.sub{color:var(--muted);font-weight:650;margin:0 0 12px;line-height:1.45}
+.hero{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start}
+.hero-avatar{background:radial-gradient(circle at 50% 35%,#fff 0,#EAF6EF 62%,var(--mint) 100%);border:3px solid #fff;border-radius:1.6rem;display:flex;flex-direction:column;align-items:center;padding:10px 6px;box-shadow:inset 0 0 0 2px rgba(127,184,164,.25)}
+.hero-avatar .rank-name{font-weight:950;color:var(--deep);text-align:center}
+.hero-avatar .rank-points{font-size:12px;color:var(--muted);font-weight:800}
+label.field{display:block;font-weight:900;margin:10px 0 6px}
+input[type=text],select{width:100%;border:2px solid var(--mint);border-radius:1rem;background:#fff;padding:12px 14px;font-weight:750;outline:none}
+input[type=text]:focus,select:focus{border-color:var(--jade)}
+input.code{text-transform:uppercase;letter-spacing:3px;text-align:center;font-size:20px;font-weight:950}
+.avatar-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-height:330px;overflow-y:auto;padding:8px;border-radius:1.4rem;background:rgba(234,246,239,.75);-webkit-overflow-scrolling:touch}
+.avatar-option{position:relative;border:3px solid #fff;background:#EAF6EF;border-radius:1.1rem;padding:3px;display:flex;align-items:center;justify-content:center;transition:transform .12s}
+.avatar-option:active{transform:scale(.94)}
+.avatar-option.selected{border-color:var(--gold);box-shadow:0 6px 16px rgba(217,164,65,.45)}
+.avatar-option.locked svg{filter:grayscale(.55);opacity:.72}
+.lock-badge{position:absolute;right:-3px;top:-5px;background:var(--gold);color:#fff;font-size:10px;font-weight:950;border-radius:999px;padding:2px 6px;border:2px solid #fff}
+.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.skill-card{border:3px solid #fff;background:#FFF9EC;border-radius:1.2rem;padding:10px 6px;text-align:center;font-weight:900}
+.skill-card small{display:block;color:var(--muted);font-weight:700;line-height:1.3;margin-top:4px}
+.skill-card.selected{border-color:var(--gold);background:#FFF1CF;box-shadow:0 6px 16px rgba(217,164,65,.35)}
+.skill-icon{font-size:24px;display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 20px;font-weight:950;color:#fff;background:var(--jade);border-bottom:6px solid #5E9682;box-shadow:0 10px 20px rgba(46,125,91,.22);transition:transform .1s,border-bottom-width .1s;text-decoration:none}
+.btn:active{transform:translateY(3px);border-bottom-width:3px}
+.btn.red{background:var(--red);border-bottom-color:var(--darkred)}
+.btn.gold{background:var(--gold);border-bottom-color:#B9832F}
+.btn.white{background:#fff;color:var(--deep);border:2px solid var(--mint);border-bottom:5px solid var(--mint)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.big{width:100%;font-size:20px;padding:16px 20px}
+.btn.small{padding:9px 14px;font-size:14px;border-bottom-width:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin:0 0 12px;overflow-x:auto;padding-bottom:2px}
+.tab{border:2px solid #fff;background:rgba(255,255,255,.75);border-radius:999px;padding:10px 16px;font-weight:950;color:var(--muted);white-space:nowrap}
+.tab.active{background:var(--brown);color:#fff}
+.hidden{display:none!important}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#C9BBAE;display:inline-block}
+.status-dot.on{background:#35B26F;box-shadow:0 0 0 4px rgba(53,178,111,.18)}
+.quest,.board-row{display:flex;align-items:center;gap:12px;background:#FFF9EC;border:2px solid #F3E3BC;border-radius:1.2rem;padding:12px;margin:8px 0}
+.quest .grow,.board-row .grow{flex:1}
+.progress{height:10px;background:#EFE3D2;border-radius:999px;overflow:hidden;margin-top:6px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--jade),var(--gold));border-radius:999px}
+.room-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.room-code{font-size:30px;font-weight:1000;letter-spacing:4px;color:var(--brown)}
+.banner{margin:12px 0;background:linear-gradient(90deg,#FFF1CF,#FFE3E8);border:2px solid #fff;border-radius:1.2rem;padding:11px 14px;font-weight:900;text-align:center;min-height:48px;display:flex;align-items:center;justify-content:center}
+.arena{position:relative;height:470px;border-radius:2rem;border:4px solid #fff;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.95) 0 18%,rgba(191,227,208,.75) 42%,rgba(147,184,232,.45) 78%,rgba(195,166,232,.5) 100%);overflow:hidden;box-shadow:inset 0 0 40px rgba(255,255,255,.75)}
+.arena.petals-blur .seat,.arena.petals-blur .center-bomb{filter:blur(3px)}
+.arena::before{content:"";position:absolute;inset:12% 8%;border:3px dashed rgba(255,255,255,.85);border-radius:50%}
+.seat{position:absolute;width:88px;transform:translate(-50%,-50%);border:3px solid #fff;background:rgba(255,255,255,.92);border-radius:1.3rem;padding:4px 3px 6px;text-align:center;box-shadow:0 8px 18px rgba(59,42,42,.16);z-index:2;transition:transform .18s,box-shadow .18s}
+.seat:active{transform:translate(-50%,-50%) scale(.95)}
+.seat.me{border-color:var(--gold)}
+.seat.team1{box-shadow:0 0 0 3px rgba(74,122,194,.55),0 8px 18px rgba(59,42,42,.16)}
+.seat.team2{box-shadow:0 0 0 3px rgba(230,57,70,.5),0 8px 18px rgba(59,42,42,.16)}
+.seat.holder{border-color:var(--red);animation:shake .32s infinite}
+.seat.dead{filter:grayscale(1);opacity:.52}
+.seat.frozen{box-shadow:0 0 0 4px rgba(147,184,232,.85)}
+@keyframes shake{0%,100%{margin-left:0}25%{margin-left:-2px}75%{margin-left:2px}}
+.seat .name{font-size:12px;font-weight:950;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat .meta{font-size:10px;color:var(--muted);font-weight:850;line-height:1.25}
+.seat .bomb-badge{position:absolute;right:-9px;top:-13px;font-size:25px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+.seat .emote-bubble{position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:#fff;border:2px solid var(--mint);border-radius:999px;padding:3px 9px;font-weight:950;font-size:13px;white-space:nowrap;z-index:5;box-shadow:0 5px 12px rgba(59,42,42,.15)}
+.center-bomb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:1}
+.center-bomb .bomb-emoji{font-size:76px;line-height:1;animation:bounce 1s infinite;filter:drop-shadow(0 12px 14px rgba(59,42,42,.25))}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.center-bomb .bomb-type{display:inline-block;margin-top:6px;background:#fff;border:2px solid var(--mint);border-radius:999px;padding:4px 12px;font-weight:950}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.emote-btn{border:2px solid var(--mint);background:#fff;border-radius:999px;padding:8px 12px;font-weight:900}
+.log{max-height:150px;overflow-y:auto;background:rgba(255,249,236,.85);border:2px solid #F3E3BC;border-radius:1.2rem;padding:10px 12px;font-weight:700;line-height:1.55;font-size:14px}
+.spectators{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.spectator{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--mint);border-radius:999px;padding:4px 10px 4px 4px;font-weight:850}
+.modal{position:fixed;inset:0;background:rgba(59,42,42,.48);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:var(--cream);border:4px solid #fff;border-radius:2rem;max-width:520px;width:100%;max-height:88dvh;overflow-y:auto;padding:22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.modal-box h2{margin:4px 0 8px;font-size:30px}
+.trophy{font-size:64px;line-height:1}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--brown);color:#fff;font-weight:900;border-radius:999px;padding:12px 18px;z-index:30;box-shadow:0 14px 30px rgba(0,0,0,.25);transition:transform .25s;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.help-list{line-height:1.65;font-weight:650}
+.help-list b{color:var(--deep)}
+@media(max-width:640px){
+  .hero{grid-template-columns:118px 1fr;gap:12px}
+  .avatar-picker{grid-template-columns:repeat(4,minmax(0,1fr));max-height:300px}
+  .skill-grid{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr}
+  .arena{height:440px}
+  .seat{width:76px}
+  .center-bomb .bomb-emoji{font-size:60px}
+  .brand h1{font-size:29px}
+  .pill{padding:6px 9px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div id="petals"></div>
+<div class="wrap">
+  <header class="top">
+    <img class="logo" src="favicon.png?v=5" alt="Bomix">
+    <div class="brand"><h1>Bomix</h1><p>Truyền bom chibi online</p></div>
+    <div class="spacer"></div>
+    <span class="pill" id="coinPill">🪙 0</span>
+    <button class="icon-btn" id="soundBtn" aria-label="Bật tắt âm thanh">🔊</button>
+  </header>
+
+  <section class="card">
+    <div class="hero">
+      <div class="hero-avatar">
+        <div id="heroAvatar"></div>
+        <div class="rank-name" id="rankName">Luyện Khí</div>
+        <div class="rank-points" id="rankPoints">0 điểm hạng</div>
+      </div>
+      <div>
+        <h2>Hồ sơ người chơi</h2>
+        <p class="sub">Chọn nhân vật, đặt tên và mang theo một kỹ năng vào trận.</p>
+        <label class="field" for="nameInput">Tên hiển thị</label>
+        <input type="text" id="nameInput" maxlength="20" placeholder="Ví dụ: Bé Tiên Nhỏ">
+        <h3>Kỹ năng</h3>
+        <div class="skill-grid" id="skillGrid"></div>
+      </div>
+    </div>
+    <h3>Chọn nhân vật chibi · 48 mẫu miễn phí + 12 mẫu hiếm</h3>
+    <div class="avatar-picker" id="avatarPicker"></div>
+    <p class="sub" style="margin-top:10px">Nhân vật hiếm có gắn giá xu. Bấm vào để mở khóa và chọn luôn.</p>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="lobby">🎮 Sảnh chơi</button>
+    <button class="tab" data-tab="quests">🎯 Nhiệm vụ ngày</button>
+    <button class="tab" data-tab="board">🏆 Xếp hạng</button>
+    <button class="tab" data-tab="help">📖 Cách chơi</button>
+  </nav>
+
+  <section class="card" id="tab-lobby">
+    <div class="row" style="justify-content:space-between">
+      <h2>Sảnh chơi online</h2>
+      <span class="pill"><span class="status-dot" id="serverDot"></span><span id="serverStatus">Đang kiểm tra máy chủ</span></span>
+    </div>
+    <p class="sub" id="inviteNote">Chơi nhanh để ghép với người đang online, hoặc tạo phòng riêng gửi link mời bạn bè vào cùng chơi.</p>
+    <button class="btn red big" id="quickBtn">⚡ Chơi nhanh online</button>
+
+    <h3>Tạo phòng riêng</h3>
+    <div class="grid3">
+      <div>
+        <label class="field" for="modeSelect">Chế độ</label>
+        <select id="modeSelect">
+          <option value="classic">Kinh điển</option>
+          <option value="team">Đấu đội 3 đấu 3</option>
+          <option value="survival">Sinh tồn đông người</option>
+          <option value="double">Bom kép 2 quả</option>
+          <option value="king">Vua Bom giữ ngôi</option>
+        </select>
+      </div>
+      <div>
+        <label class="field" for="maxSelect">Số người tối đa</label>
+        <select id="maxSelect">
+          <option value="5">5 người</option>
+          <option value="6">6 người</option>
+          <option value="10" selected>10 người</option>
+          <option value="20">20 người</option>
+        </select>
+      </div>
+      <div>
+        <label class="field" for="tournamentSelect">Giải đấu nhóm bạn</label>
+        <select id="tournamentSelect">
+          <option value="0">Không, chơi từng trận</option>
+          <option value="3">Giải 3 trận</option>
+          <option value="5">Giải 5 trận</option>
+          <option value="7">Giải 7 trận</option>
+        </select>
+      </div>
+    </div>
+    <div style="height:12px"></div>
+    <button class="btn big" id="createBtn">🏠 Tạo phòng và mời bạn</button>
+
+    <h3>Vào phòng bằng mã</h3>
+    <div class="grid2">
+      <input type="text" class="code" id="joinCode" maxlength="12" placeholder="MÃ PHÒNG">
+      <button class="btn gold" id="joinBtn">Vào phòng</button>
+    </div>
+    <div style="height:12px"></div>
+    <button class="btn white big" id="offlineBtn">🤖 Chơi với máy khi chưa có mạng</button>
+  </section>
+
+  <section class="card hidden" id="tab-quests">
+    <h2>Nhiệm vụ ngày</h2>
+    <p class="sub">Hoàn thành nhiệm vụ để nhận xu mở nhân vật hiếm. Nhiệm vụ làm mới mỗi ngày.</p>
+    <div id="questList"></div>
+  </section>
+
+  <section class="card hidden" id="tab-board">
+    <h2>Xếp hạng</h2>
+    <p class="sub" id="seasonNote">Hạng tiên hiệp theo mùa, điểm hạng tăng khi thắng trận online và chuyền sát nút.</p>
+    <div id="boardList"></div>
+  </section>
+
+  <section class="card hidden" id="tab-help">
+    <h2>Cách chơi</h2>
+    <div class="help-list">
+      <p><b>Mục tiêu:</b> bom sẽ nổ bí mật sau vài giây, không hiện đếm ngược. Đang giữ bom thì bấm vào người khác để chuyền. Người sống sót cuối cùng thắng.</p>
+      <p><b>Bom đặc biệt:</b> bom băng đóng băng người giữ 2 giây, bom vàng bị nổ mất thêm điểm nhưng chuyền đi được tính thưởng, bom lửa nổ nhanh hơn.</p>
+      <p><b>Kỹ năng:</b> Khiên Tiên chịu một lần nổ, Đảo Chiều chuyền ngược lại người vừa chuyền cho mình, Tráo Thân đổi chỗ và đẩy bom sang người khác, Gài Bẫy làm người nhận tiếp theo bị đóng băng.</p>
+      <p><b>Chuyền sát nút:</b> chuyền đi trong 1 giây cuối trước khi nổ được cộng điểm và xu thưởng.</p>
+      <p><b>Sự kiện:</b> Gió Tiên đảo vị trí, Mưa Hoa che màn hình, Sấm Sét khóa tay, Trăng Non làm chuyền chậm lại.</p>
+      <p><b>Khán giả:</b> bị loại hoặc vào phòng muộn thì bấm vào người mình đoán thắng để nhận xu nếu đoán đúng.</p>
+    </div>
+  </section>
+
+  <section class="card hidden" id="roomCard">
+    <div class="room-head">
+      <div>
+        <div style="font-weight:900;color:var(--muted)">PHÒNG</div>
+        <div class="room-code" id="roomCodeText">-----</div>
+      </div>
+      <span class="pill" id="modePill">Kinh điển</span>
+      <span class="pill" id="phasePill">Đang chờ</span>
+      <div class="spacer"></div>
+      <button class="btn white small" id="copyInviteBtn">🔗 Sao chép link mời</button>
+      <button class="btn gold small" id="shareInviteBtn">Chia sẻ</button>
+    </div>
+    <div class="banner" id="banner">Đang kết nối phòng...</div>
+    <div class="arena" id="arena">
+      <div class="center-bomb" id="centerBomb">
+        <div class="bomb-emoji">💣</div>
+        <span class="bomb-type" id="bombTypeText">Chờ bắt đầu</span>
+      </div>
+      <div id="seats"></div>
+    </div>
+    <div class="spectators" id="spectators"></div>
+    <div class="controls">
+      <button class="btn red" id="startBtn">▶ Bắt đầu trận</button>
+      <button class="btn white" id="readyBtn">✓ Sẵn sàng</button>
+      <button class="btn gold" id="skillBtn">✨ Dùng kỹ năng</button>
+      <button class="btn white" id="leaveBtn">Rời phòng</button>
+    </div>
+    <h3>Biểu cảm</h3>
+    <div class="controls" id="emoteBar" style="margin-top:0"></div>
+    <h3>Bảng điểm phòng</h3>
+    <div id="standings"></div>
+    <h3>Diễn biến</h3>
+    <div class="log" id="log"></div>
+  </section>
+</div>
+
+<div class="modal hidden" id="resultModal">
+  <div class="modal-box">
+    <div class="trophy" id="resultEmoji">🏆</div>
+    <h2 id="resultTitle">Kết quả trận</h2>
+    <p class="sub" id="resultText"></p>
+    <div id="resultStandings" style="text-align:left"></div>
+    <div class="grid2" style="margin-top:16px">
+      <button class="btn red" id="againBtn">Chơi tiếp</button>
+      <button class="btn gold" id="shareResultBtn">Chia sẻ kết quả</button>
+    </div>
+    <div style="height:10px"></div>
+    <button class="btn white big" id="closeResultBtn">Đóng</button>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const choice = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+/* ---------- characters: 48 free + 12 rare ---------- */
+function buildSeeds() {
+  const old = [3, 149, 291, 434, 577, 720, 863, 1006];
+  const free = [];
+  for (let i = 0; i < 40; i++) {
+    free.push(10000 + (i % 8) + ((i * 3 + 1) % 10) * 8 + ((i * 7 + 2) % 10) * 80
+      + ((i * 5 + 1) % 8) * 800 + [0,1,0,2,0,3][i % 6] * 6400 + [0,0,1,0,2,1][i % 6] * 25600);
+  }
+  const rare = [];
+  for (let i = 0; i < 12; i++) {
+    rare.push(10000 + ((i * 3) % 8) + ((i * 7 + 6) % 10) * 8 + ((i * 3 + 6) % 10) * 80
+      + ((i * 5 + 4) % 8) * 800 + [1,2,3][i % 3] * 6400 + (i % 3) * 25600);
+  }
+  return { free: old.concat(free), rare };
+}
+const SEEDS = buildSeeds();
+const RARE_COST = (i) => 100 + i * 20;
+
+function decodeAvatar(seed) {
+  const t = Math.abs(Math.floor(seed || 0));
+  if (t >= 10000) {
+    const n = t - 10000;
+    const H = ["#3B2A2A","#5B3A29","#8A5A3B","#2E4A5A","#7A4A6B","#B5763B","#E87AA1","#2E8B7A","#9B7EDE","#B8C0CC"];
+    const O = ["#7FB8A4","#F2A7B8","#93B8E8","#C3A6E8","#F4C97A","#E88B7A","#E63946","#2E8B7A","#8E5EA2","#F28C28"];
+    const S = ["#FFE3D3","#F7C9A3","#DE9A68"];
+    return { hairStyle: n % 8, hair: H[Math.floor(n / 8) % 10], outfit: O[Math.floor(n / 80) % 10],
+      accessory: Math.floor(n / 800) % 8, extra: Math.floor(n / 6400) % 4, skin: S[Math.floor(n / 25600) % 3] };
+  }
+  const H = ["#3B2A2A","#5B3A29","#8A5A3B","#2E4A5A","#7A4A6B","#B5763B"];
+  const O = ["#7FB8A4","#F2A7B8","#93B8E8","#C3A6E8","#F4C97A","#E88B7A"];
+  return { hairStyle: t % 4, hair: H[Math.floor(t / 4) % 6], outfit: O[Math.floor(t / 24) % 6],
+    accessory: Math.floor(t / 144) % 4, extra: 0, skin: "#FFE3D3" };
+}
+
+function avatarSVG(seed, size, expression) {
+  const r = decodeAvatar(seed);
+  const dizzy = expression === "dizzy", panic = expression === "panic", happy = expression === "happy";
+  let back = "", top = "", extra = "", accessory = "";
+  if (r.extra === 1) extra = '<ellipse cx="18" cy="58" rx="16" ry="8" fill="#BFE3F0" opacity=".75" transform="rotate(-28 18 58)"/><ellipse cx="82" cy="58" rx="16" ry="8" fill="#BFE3F0" opacity=".75" transform="rotate(28 82 58)"/><ellipse cx="20" cy="74" rx="12" ry="6" fill="#F7D9E8" opacity=".7" transform="rotate(-18 20 74)"/><ellipse cx="80" cy="74" rx="12" ry="6" fill="#F7D9E8" opacity=".7" transform="rotate(18 80 74)"/>';
+  if (r.extra === 2) extra = '<circle cx="50" cy="50" r="46" fill="none" stroke="#E63946" stroke-width="3" opacity=".55" stroke-dasharray="6 5"/><circle cx="50" cy="50" r="41" fill="none" stroke="#F4C97A" stroke-width="2" opacity=".7"/>';
+  if (r.extra === 3) extra = '<circle cx="13" cy="24" r="3.2" fill="#D9A441"/><circle cx="87" cy="20" r="3.2" fill="#F2A7B8"/><circle cx="11" cy="78" r="2.8" fill="#F2A7B8"/><circle cx="89" cy="80" r="2.8" fill="#D9A441"/><circle cx="20" cy="10" r="2.2" fill="#7FB8A4"/><circle cx="82" cy="92" r="2.2" fill="#7FB8A4"/>';
+  if (r.hairStyle === 0) back = '<path d="M22 34 Q14 78 24 94 L36 94 Q30 62 32 40 Z M78 34 Q86 78 76 94 L64 94 Q70 62 68 40 Z" fill="' + r.hair + '"/>';
+  if (r.hairStyle === 2) back = '<path d="M74 22 Q94 40 88 78 Q84 92 76 90 Q82 56 66 34 Z" fill="' + r.hair + '"/>';
+  if (r.hairStyle === 3) back = '<circle cx="17" cy="52" r="12" fill="' + r.hair + '"/><circle cx="83" cy="52" r="12" fill="' + r.hair + '"/><circle cx="17" cy="70" r="9" fill="' + r.hair + '"/><circle cx="83" cy="70" r="9" fill="' + r.hair + '"/>';
+  if (r.hairStyle === 4) back = '<path d="M24 32 Q14 66 22 94 L34 94 Q28 60 32 38 Z M76 32 Q86 66 78 94 L66 94 Q72 60 68 38 Z" fill="' + r.hair + '"/>';
+  if (r.hairStyle === 5) back = '<path d="M21 28 Q16 58 26 72 L36 66 Q29 44 33 30 Z M79 28 Q84 58 74 72 L64 66 Q71 44 67 30 Z" fill="' + r.hair + '"/>';
+  if (r.hairStyle === 6) back = '<path d="M24 28 Q10 46 20 60 Q10 76 22 94 L36 94 Q27 58 32 34 Z M76 28 Q90 46 80 60 Q90 76 78 94 L64 94 Q73 58 68 34 Z" fill="' + r.hair + '"/>';
+  if (r.hairStyle === 7) back = '<path d="M23 36 Q18 52 26 58 L33 48 Q29 40 31 32 Z M77 36 Q82 52 74 58 L67 48 Q71 40 69 32 Z" fill="' + r.hair + '"/>';
+  if (r.hairStyle === 1) top = '<circle cx="50" cy="12" r="10" fill="' + r.hair + '"/><circle cx="50" cy="12" r="4" fill="#D9A441"/>';
+  if (r.hairStyle === 3) top = '<circle cx="24" cy="34" r="4.5" fill="#E63946"/><circle cx="76" cy="34" r="4.5" fill="#E63946"/>';
+  if (r.hairStyle === 2) top = '<circle cx="72" cy="24" r="5" fill="#D9A441"/>';
+  if (r.hairStyle === 4) top = '<circle cx="27" cy="17" r="11" fill="' + r.hair + '"/><circle cx="73" cy="17" r="11" fill="' + r.hair + '"/><circle cx="27" cy="17" r="4" fill="#E63946"/><circle cx="73" cy="17" r="4" fill="#E63946"/>';
+  if (r.hairStyle === 5) top = '<path d="M23 32 Q19 56 28 67 L35 60 Q30 42 33 30 Z M77 32 Q81 56 72 67 L65 60 Q70 42 67 30 Z" fill="' + r.hair + '"/>';
+  if (r.hairStyle === 6) top = '<circle cx="78" cy="48" r="7" fill="' + r.hair + '"/><circle cx="80" cy="60" r="6" fill="' + r.hair + '"/><circle cx="78" cy="71" r="5" fill="' + r.hair + '"/><circle cx="78" cy="80" r="3" fill="#D9A441"/>';
+  if (r.hairStyle === 7) top = '<path d="M24 35 L28 14 L38 26 L46 8 L54 24 L64 10 L70 26 L78 16 L76 36 Q64 24 50 24 Q36 24 24 35 Z" fill="' + r.hair + '"/>';
+  if (r.accessory === 0) accessory = '<path d="M40 18 L43 8 L48 15 L50 6 L53 15 L58 8 L60 18 Q50 21 40 18 Z" fill="#D9A441" stroke="#B9832F"/>';
+  if (r.accessory === 1) accessory = '<g transform="translate(70 26)">' + [0,72,144,216,288].map((a) => '<ellipse cx="0" cy="-5" rx="3.4" ry="5" fill="#F7B8C9" transform="rotate(' + a + ')"/>').join("") + '<circle r="3" fill="#D9A441"/></g>';
+  if (r.accessory === 2) accessory = '<g transform="translate(30 24)"><path d="M0 0 L-11 -6 Q-13 3 -11 8 Z M0 0 L11 -6 Q13 3 11 8 Z" fill="#E63946"/><circle r="3.4" fill="#B91F30"/></g>';
+  if (r.accessory === 3) accessory = '<g transform="translate(68 20) rotate(28)"><rect x="-1.4" y="-12" width="2.8" height="24" rx="1.4" fill="#D9A441"/><circle cy="-13" r="4" fill="#7FB8A4"/><circle cx="5" cy="-8" r="2.6" fill="#F2A7B8"/></g>';
+  if (r.accessory === 4) accessory = '<path d="M28 25 L24 6 L43 16 Z" fill="' + r.hair + '"/><path d="M72 25 L76 6 L57 16 Z" fill="' + r.hair + '"/><path d="M30 20 L28 11 L38 16 Z" fill="#F7B8C9"/><path d="M70 20 L72 11 L62 16 Z" fill="#F7B8C9"/>';
+  if (r.accessory === 5) accessory = '<path d="M31 21 Q17 13 20 2 Q31 6 37 16 Z" fill="#7FB8A4" stroke="#3E7C66"/><path d="M69 21 Q83 13 80 2 Q69 6 63 16 Z" fill="#7FB8A4" stroke="#3E7C66"/>';
+  if (r.accessory === 6) accessory = '<ellipse cx="50" cy="7" rx="16" ry="4.5" fill="none" stroke="#D9A441" stroke-width="3"/>';
+  if (r.accessory === 7) accessory = '<polygon points="28,14 30,20 36,20 31,24 33,30 28,26 23,30 25,24 20,20 26,20" fill="#D9A441" stroke="#B9832F"/><circle cx="63" cy="19" r="2.6" fill="#fff" stroke="#D9C7A7"/><circle cx="69" cy="23" r="2.2" fill="#fff" stroke="#D9C7A7"/>';
+  const eyes = dizzy
+    ? '<g stroke="#3B2A2A" stroke-width="2.6" stroke-linecap="round"><path d="M34 42 L44 52 M44 42 L34 52"/><path d="M56 42 L66 52 M66 42 L56 52"/></g>'
+    : happy
+    ? '<g stroke="#3B2A2A" stroke-width="3" stroke-linecap="round" fill="none"><path d="M33 48 Q39 40 45 48"/><path d="M55 48 Q61 40 67 48"/></g>'
+    : '<ellipse cx="39" cy="47" rx="' + (panic ? 6 : 5.2) + '" ry="' + (panic ? 7.6 : 6.8) + '" fill="#33231F"/><ellipse cx="61" cy="47" rx="' + (panic ? 6 : 5.2) + '" ry="' + (panic ? 7.6 : 6.8) + '" fill="#33231F"/><circle cx="40.8" cy="44" r="2" fill="#fff"/><circle cx="62.8" cy="44" r="2" fill="#fff"/><circle cx="37.4" cy="50" r="1.1" fill="#fff"/><circle cx="59.4" cy="50" r="1.1" fill="#fff"/><path d="M33 41 Q31 38 29 38 M67 41 Q69 38 71 38" stroke="#33231F" stroke-width="2" stroke-linecap="round" fill="none"/>';
+  const mouth = panic ? '<ellipse cx="50" cy="60" rx="4" ry="5" fill="#A64A52"/>'
+    : dizzy ? '<path d="M44 61 Q47 58 50 61 Q53 64 56 61" stroke="#A64A52" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+    : happy ? '<path d="M43 58 Q50 66 57 58 Q50 61 43 58 Z" fill="#A64A52"/>'
+    : '<path d="M46 59 Q50 62.5 54 59" stroke="#C05B64" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100" role="img" aria-label="Nhân vật chibi" style="display:block;margin:auto">'
+    + extra + back
+    + '<path d="M50 66 L30 98 Q50 104 70 98 Z" fill="' + r.outfit + '"/>'
+    + '<path d="M50 66 L40 82 L50 90 L60 82 Z" fill="#FFF6E5"/>'
+    + '<path d="M38 92 Q50 97 62 92 L64 98 Q50 103 36 98 Z" fill="#D9A441" opacity=".85"/>'
+    + '<path d="M31 74 Q18 84 22 94 Q30 92 36 82 Z M69 74 Q82 84 78 94 Q70 92 64 82 Z" fill="' + r.outfit + '" opacity=".9"/>'
+    + '<circle cx="50" cy="44" r="27" fill="' + r.skin + '"/>'
+    + '<ellipse cx="33" cy="55" rx="6.5" ry="4" fill="#FF9DB0" opacity=".75"/><ellipse cx="67" cy="55" rx="6.5" ry="4" fill="#FF9DB0" opacity=".75"/>'
+    + '<path d="M23 44 Q22 16 50 15 Q78 16 77 44 Q70 28 60 30 Q66 38 64 34 Q54 24 44 30 Q34 24 30 36 Q26 30 23 44 Z" fill="' + r.hair + '"/>'
+    + top + accessory + eyes + mouth + '</svg>';
+}
+
+/* ---------- profile, coins, rank, quests ---------- */
+const SKILLS = {
+  shield: { icon: "🛡️", name: "Khiên Tiên", desc: "Chịu được 1 lần bom nổ" },
+  reverse: { icon: "↩️", name: "Đảo Chiều", desc: "Chuyền ngược lại người vừa chuyền" },
+  swap: { icon: "🔀", name: "Tráo Thân", desc: "Đổi chỗ, đẩy bom sang người khác" },
+  trap: { icon: "🪤", name: "Gài Bẫy", desc: "Người nhận tiếp theo bị đóng băng" },
+};
+const RANKS = [[0,"Luyện Khí"],[100,"Trúc Cơ"],[250,"Kim Đan"],[500,"Nguyên Anh"],[900,"Hóa Thần"],[1400,"Luyện Hư"],[2100,"Hợp Thể"],[3000,"Độ Kiếp"]];
+const QUESTS = [
+  { id: "play", name: "Chơi 2 trận", target: 2, reward: 40 },
+  { id: "win", name: "Thắng 1 trận", target: 1, reward: 60 },
+  { id: "clutch", name: "Chuyền sát nút 2 lần", target: 2, reward: 70 },
+  { id: "pass", name: "Chuyền bom 20 lần", target: 20, reward: 50 },
+  { id: "friend", name: "Chơi 1 trận phòng riêng với bạn", target: 1, reward: 60 },
+  { id: "guess", name: "Đoán đúng người thắng 1 lần", target: 1, reward: 50 },
+];
+const todayKey = () => new Date().toISOString().slice(0, 10);
+const seasonKey = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1); };
+
+let profile = loadProfile();
+function loadProfile() {
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem("bomix-v5") || "null"); } catch {}
+  if (!p || !p.id) {
+    p = { id: "p-" + Math.random().toString(36).slice(2, 12), name: "", avatarSeed: SEEDS.free[0],
+      skill: "shield", coins: 150, score: 0, rankPoints: 0, unlocked: [], appliedMatches: [],
+      quests: { date: todayKey(), progress: {}, claimed: [] }, lastLogin: "", season: seasonKey() };
+  }
+  if (p.quests.date !== todayKey()) p.quests = { date: todayKey(), progress: {}, claimed: [] };
+  if (p.season !== seasonKey()) { p.rankPoints = Math.floor((p.rankPoints || 0) / 2); p.season = seasonKey(); }
+  if (p.lastLogin !== todayKey()) { p.coins = (p.coins || 0) + 30; p.lastLogin = todayKey(); p._loginBonus = true; }
+  return p;
+}
+function saveProfile() {
+  const copy = { ...profile }; delete copy._loginBonus;
+  try { localStorage.setItem("bomix-v5", JSON.stringify(copy)); } catch {}
+}
+function rankOf(points) {
+  let current = RANKS[0], next = null;
+  for (let i = 0; i < RANKS.length; i++) {
+    if (points >= RANKS[i][0]) current = RANKS[i];
+    else { next = RANKS[i]; break; }
+  }
+  return { name: current[1], next };
+}
+function questProgress(id, amount) {
+  profile.quests.progress[id] = (profile.quests.progress[id] || 0) + amount;
+}
+function addCoins(amount, reason) {
+  profile.coins = Math.max(0, (profile.coins || 0) + amount);
+  if (reason) toast((amount >= 0 ? "+" : "") + amount + " xu · " + reason);
+  saveProfile(); renderProfile();
+}
+
+/* ---------- sound & vibration ---------- */
+let soundOn = true, audioCtx = null;
+function beep(freq, dur, type) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch {}
+}
+const sfx = {
+  click: () => beep(660, 0.08),
+  pass: () => { beep(520, 0.09); setTimeout(() => beep(780, 0.09), 70); },
+  boom: () => beep(90, 0.55, "sawtooth"),
+  win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.16), i * 120)),
+  heart: () => beep(58, 0.12, "triangle"),
+};
+
+/* ---------- UI helpers ---------- */
+let toastTimer = null;
+function toast(message) {
+  const el = $("toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+function logLine(text) {
+  const log = $("log");
+  const div = document.createElement("div");
+  div.textContent = text;
+  log.appendChild(div);
+  while (log.children.length > 40) log.removeChild(log.firstChild);
+  log.scrollTop = log.scrollHeight;
+}
+function setBanner(text) { $("banner").textContent = text; }
+
+function renderProfile() {
+  $("coinPill").textContent = "🪙 " + profile.coins;
+  $("heroAvatar").innerHTML = avatarSVG(profile.avatarSeed, 104, "happy");
+  const rank = rankOf(profile.rankPoints || 0);
+  $("rankName").textContent = rank.name;
+  $("rankPoints").textContent = (profile.rankPoints || 0) + " điểm hạng"
+    + (rank.next ? " · còn " + (rank.next[0] - profile.rankPoints) + " lên " + rank.next[1] : " · đỉnh cao nhất");
+  if (document.activeElement !== $("nameInput")) $("nameInput").value = profile.name || "";
+  renderPicker(); renderSkills(); renderQuests(); renderBoard();
+}
+function renderPicker() {
+  const picker = $("avatarPicker");
+  picker.innerHTML = "";
+  SEEDS.free.forEach((seed) => picker.appendChild(avatarOption(seed, false, 0)));
+  SEEDS.rare.forEach((seed, i) => picker.appendChild(avatarOption(seed, true, RARE_COST(i))));
+}
+function avatarOption(seed, isRare, cost) {
+  const unlocked = !isRare || profile.unlocked.includes(seed);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "avatar-option" + (profile.avatarSeed === seed ? " selected" : "") + (unlocked ? "" : " locked");
+  btn.innerHTML = avatarSVG(seed, 58, profile.avatarSeed === seed ? "happy" : "normal")
+    + (unlocked ? "" : '<span class="lock-badge">🪙' + cost + "</span>");
+  btn.setAttribute("aria-label", unlocked ? "Chọn nhân vật này" : "Mở khóa nhân vật hiếm giá " + cost + " xu");
+  btn.onclick = () => {
+    sfx.click();
+    if (!unlocked) {
+      if (profile.coins < cost) return toast("Chưa đủ xu, cần " + cost + " xu để mở nhân vật hiếm này.");
+      profile.coins -= cost;
+      profile.unlocked.push(seed);
+      toast("Đã mở khóa nhân vật hiếm!");
+    }
+    profile.avatarSeed = seed;
+    saveProfile(); renderProfile();
+  };
+  return btn;
+}
+function renderSkills() {
+  const grid = $("skillGrid");
+  grid.innerHTML = "";
+  Object.entries(SKILLS).forEach(([key, skill]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "skill-card" + (profile.skill === key ? " selected" : "");
+    btn.innerHTML = '<span class="skill-icon">' + skill.icon + "</span>" + skill.name + "<small>" + skill.desc + "</small>";
+    btn.onclick = () => { profile.skill = key; sfx.click(); saveProfile(); renderProfile(); };
+    grid.appendChild(btn);
+  });
+}
+function renderQuests() {
+  const list = $("questList");
+  list.innerHTML = "";
+  QUESTS.forEach((quest) => {
+    const progress = Math.min(quest.target, profile.quests.progress[quest.id] || 0);
+    const claimed = profile.quests.claimed.includes(quest.id);
+    const done = progress >= quest.target;
+    const row = document.createElement("div");
+    row.className = "quest";
+    row.innerHTML = '<div class="grow"><b>' + quest.name + '</b> · thưởng 🪙' + quest.reward
+      + '<div class="progress"><i style="width:' + (progress / quest.target * 100) + '%"></i></div>'
+      + '<small>' + progress + "/" + quest.target + "</small></div>";
+    const btn = document.createElement("button");
+    btn.className = "btn small " + (claimed ? "white" : "gold");
+    btn.textContent = claimed ? "Đã nhận" : done ? "Nhận xu" : "Chưa xong";
+    btn.disabled = claimed || !done;
+    btn.onclick = () => {
+      profile.quests.claimed.push(quest.id);
+      addCoins(quest.reward, "nhiệm vụ " + quest.name);
+      sfx.win();
+    };
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+}
+function renderBoard() {
+  const bots = [["Mây Hồng", 42, 11], ["Tiểu Long", 35, 27], ["Bé Đào", 31, 53], ["Sen Ngọc", 27, 68], ["Rùa Xanh", 23, 84], ["Hạc Tiên", 19, 97]];
+  const rows = bots.map(([name, score, seed]) => ({ name, score, seed, me: false }));
+  rows.push({ name: profile.name || "Bạn", score: profile.score || 0, seed: profile.avatarSeed, me: true });
+  rows.sort((a, b) => b.score - a.score);
+  $("seasonNote").textContent = "Mùa " + seasonKey() + " · hạng hiện tại " + rankOf(profile.rankPoints || 0).name
+    + " (" + (profile.rankPoints || 0) + " điểm). Thắng trận online để leo hạng.";
+  $("boardList").innerHTML = rows.map((row, i) =>
+    '<div class="board-row">' + avatarSVG(row.seed, 44) + '<div class="grow"><b>' + (i + 1) + ". "
+    + escapeHtml(row.name) + (row.me ? " (bạn)" : "") + '</b></div><b>' + row.score + " điểm</b></div>").join("");
+}
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/* ---------- online connection ---------- */
+const params = new URLSearchParams(location.search);
+const inviteRoom = (params.get("room") || "").toUpperCase();
+const inviteId = params.get("invite") || "";
+let ws = null, roomCode = "", serverState = null, localMode = false;
+let intentionalClose = false, reconnectTimer = null, createSettings = null;
+let emoteBubbles = new Map(), holderSince = 0, wasHolding = false;
+let lastResult = null, joinedViaPrivateRoom = false;
+
+function validProfile() {
+  const name = $("nameInput").value.trim();
+  if (name.length < 2) { toast("Tên hiển thị cần ít nhất 2 ký tự."); $("nameInput").focus(); return false; }
+  if (name.length > 20) { toast("Tên hiển thị tối đa 20 ký tự."); return false; }
+  profile.name = name;
+  saveProfile();
+  return true;
+}
+function inviteLink() {
+  const base = location.origin !== "null" && location.protocol.startsWith("http")
+    ? location.origin + location.pathname
+    : location.href.split("?")[0];
+  return base + "?room=" + encodeURIComponent(roomCode) + "&invite=" + encodeURIComponent(profile.id);
+}
+function connect(code, settings, isPrivate) {
+  if (!validProfile()) return;
+  if (!location.protocol.startsWith("http")) {
+    return toast("Bản mở trực tiếp từ file chưa chơi online được. Hãy deploy lên Cloudflare hoặc bấm Chơi với máy.");
+  }
+  stopLocal();
+  intentionalClose = false;
+  roomCode = code.toUpperCase();
+  createSettings = settings || null;
+  joinedViaPrivateRoom = !!isPrivate;
+  openSocket();
+  $("roomCard").classList.remove("hidden");
+  $("roomCodeText").textContent = roomCode;
+  setBanner("Đang kết nối phòng " + roomCode + "...");
+  $("roomCard").scrollIntoView({ behavior: "smooth" });
+}
+function openSocket() {
+  if (ws) { try { ws.close(); } catch {} }
+  const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+  ws = new WebSocket(protocol + "//" + location.host + "/ws?room=" + encodeURIComponent(roomCode));
+  ws.onopen = () => {
+    ws.send(JSON.stringify({
+      type: "join", room: roomCode, inviteId,
+      create: createSettings,
+      player: { id: profile.id, name: profile.name, avatarSeed: profile.avatarSeed,
+        skill: profile.skill, rankPoints: profile.rankPoints },
+    }));
+  };
+  ws.onmessage = (event) => {
+    let msg; try { msg = JSON.parse(event.data); } catch { return; }
+    handleServerMessage(msg);
+  };
+  ws.onclose = () => {
+    if (intentionalClose || !roomCode) return;
+    setBanner("Mất kết nối, đang kết nối lại vào phòng...");
+    clearTimeout(reconnectTimer);
+    reconnectTimer = setTimeout(openSocket, 2000);
+  };
+  ws.onerror = () => { try { ws.close(); } catch {} };
+}
+function send(obj) {
+  if (localMode) return localAction(obj);
+  if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj));
+  else toast("Chưa kết nối được phòng, đợi một chút rồi thử lại.");
+}
+
+function handleServerMessage(msg) {
+  if (msg.type === "joined") {
+    logLine(msg.reconnected ? "Đã kết nối lại vào phòng " + msg.code + "." : "Đã vào phòng " + msg.code + ".");
+    sfx.click();
+  } else if (msg.type === "state") {
+    serverState = msg.state;
+    renderState(serverState);
+  } else if (msg.type === "event") {
+    handleEvent(msg);
+  } else if (msg.type === "result") {
+    handleResult(msg);
+  } else if (msg.type === "error") {
+    toast(msg.message || "Có lỗi xảy ra.");
+    if (msg.fatal) { intentionalClose = true; }
+  }
+}
+
+function playerName(state, id) {
+  const p = state && state.players.find((x) => x.id === id);
+  return p ? p.name : "Người chơi";
+}
+function handleEvent(msg) {
+  const state = serverState;
+  switch (msg.kind) {
+    case "matchStart":
+      setBanner("Trận bắt đầu! Đang giữ bom thì bấm vào người khác để chuyền.");
+      logLine("Trận " + msg.matchNumber + " bắt đầu.");
+      sfx.pass();
+      break;
+    case "pass":
+      if (msg.fromId === profile.id || msg.toId === profile.id) sfx.pass();
+      if (msg.toId === profile.id) { setBanner("Bom đang ở chỗ bạn! Chuyền nhanh đi!"); if (navigator.vibrate) navigator.vibrate(60); }
+      break;
+    case "clutch":
+      setBanner("⚡ SÁT NÚT! " + (msg.message || ""));
+      logLine("⚡ " + (msg.message || "Chuyền sát nút!"));
+      break;
+    case "explosion":
+      sfx.boom();
+      if (navigator.vibrate) navigator.vibrate([80, 40, 120]);
+      setBanner("💥 Bom nổ! " + playerName(state, msg.playerId) + " bị loại.");
+      logLine("💥 " + playerName(state, msg.playerId) + " bị bom nổ loại khỏi trận.");
+      break;
+    case "shieldSaved":
+      setBanner("🛡️ Khiên Tiên cứu " + playerName(state, msg.playerId) + "!");
+      logLine("🛡️ " + playerName(state, msg.playerId) + " được Khiên Tiên cứu.");
+      break;
+    case "skill": {
+      const skill = SKILLS[msg.skill];
+      logLine("✨ " + playerName(state, msg.playerId) + " dùng " + (skill ? skill.name : "kỹ năng") + ".");
+      break;
+    }
+    case "trapHit":
+      logLine("🪤 " + playerName(state, msg.playerId) + " dính bẫy, bị đóng băng!");
+      break;
+    case "randomEvent":
+      setBanner(msg.message || "Sự kiện bất ngờ!");
+      logLine("🌪️ " + (msg.message || ""));
+      if (msg.event === "petals") {
+        $("arena").classList.add("petals-blur");
+        setTimeout(() => $("arena").classList.remove("petals-blur"), 3000);
+      }
+      break;
+    case "emote":
+      emoteBubbles.set(msg.playerId, { text: msg.emote, until: Date.now() + 2200 });
+      if (serverState) renderState(serverState);
+      setTimeout(() => { if (serverState) renderState(serverState); }, 2300);
+      break;
+    case "quit":
+      logLine("🚪 " + playerName(state, msg.playerId) + " rời trận và bị trừ điểm.");
+      break;
+    case "inviteBonus":
+      addCoins(msg.coins || 30, "mời bạn bè");
+      if (msg.message) logLine("🎁 " + msg.message);
+      break;
+    case "guessLocked":
+      toast(msg.message);
+      break;
+    case "reconnected":
+      toast(msg.message);
+      break;
+  }
+}
+
+function handleResult(result) {
+  lastResult = result;
+  const myDelta = result.deltas[profile.id];
+  const myStats = result.stats[profile.id] || {};
+  const participated = myDelta !== undefined;
+  const iWon = result.winnerId === profile.id;
+  const myPlayer = serverState && serverState.players.find((p) => p.id === profile.id);
+  const teamWon = result.mode === "team" && myPlayer && myPlayer.team === result.winnerTeam;
+  const guessedRight = result.correctGuessers.includes(profile.id);
+
+  if (participated && !profile.appliedMatches.includes(result.matchId)) {
+    profile.appliedMatches.push(result.matchId);
+    profile.appliedMatches = profile.appliedMatches.slice(-60);
+    profile.score = (profile.score || 0) + myDelta;
+    let rankGain = 3 + Math.min(6, (myStats.clutch || 0) * 2);
+    if (iWon) rankGain += 20;
+    if (teamWon) rankGain += 15;
+    if (myStats.placement === 2) rankGain += 5;
+    if (myStats.quit) rankGain -= 13;
+    profile.rankPoints = Math.max(0, (profile.rankPoints || 0) + rankGain);
+    let coinGain = (iWon || teamWon ? 30 : 8) + (myStats.clutch || 0) * 5;
+    profile.coins += coinGain;
+    questProgress("play", 1);
+    if (iWon || teamWon) questProgress("win", 1);
+    questProgress("clutch", myStats.clutch || 0);
+    questProgress("pass", myStats.passes || 0);
+    if (joinedViaPrivateRoom) questProgress("friend", 1);
+    saveProfile(); renderProfile();
+  }
+  if (guessedRight && !profile.appliedMatches.includes(result.matchId + "-guess")) {
+    profile.appliedMatches.push(result.matchId + "-guess");
+    questProgress("guess", 1);
+    addCoins(40, "đoán đúng người thắng");
+  }
+
+  const tournament = result.tournament || {};
+  $("resultEmoji").textContent = iWon || teamWon ? "🏆" : "💣";
+  $("resultTitle").textContent = tournament.finished
+    ? "Vô địch giải: " + (tournament.championName || "")
+    : iWon ? "Bạn thắng rồi!" : teamWon ? "Đội bạn thắng!" : "Người thắng: " + (result.winnerName || "Đội " + result.winnerTeam);
+  let text = participated
+    ? "Điểm trận này: " + (myDelta >= 0 ? "+" : "") + myDelta + " · chuyền " + (myStats.passes || 0)
+      + " lần · sát nút " + (myStats.clutch || 0) + " lần."
+    : "Bạn xem trận này với vai khán giả.";
+  if (guessedRight) text += " Bạn đoán đúng người thắng, nhận 40 xu!";
+  if (tournament.total > 0) text += " Giải đấu: trận " + tournament.matchNumber + "/" + tournament.total + ".";
+  if (result.kingStreak && result.kingStreak.count > 1) text += " Vua Bom đang giữ ngôi " + result.kingStreak.count + " trận liên tiếp.";
+  $("resultText").textContent = text;
+  $("resultStandings").innerHTML = (result.standings || []).map((row, i) =>
+    '<div class="board-row"><div class="grow"><b>' + (i + 1) + ". " + escapeHtml(row.name)
+    + '</b></div><b>' + row.points + " điểm</b></div>").join("");
+  $("resultModal").classList.remove("hidden");
+  if (iWon || teamWon) sfx.win(); else sfx.boom();
+  logLine("🏁 Trận kết thúc. " + $("resultTitle").textContent);
+}
+
+/* ---------- rendering the room ---------- */
+const MODE_NAMES = { classic: "Kinh điển", team: "Đấu đội", survival: "Sinh tồn", double: "Bom kép", king: "Vua Bom" };
+const BOMB_NAMES = { normal: "💣 Bom thường", ice: "🧊 Bom băng", gold: "🌟 Bom vàng", fire: "🔥 Bom lửa" };
+
+function renderState(state) {
+  if (!state) return;
+  $("roomCard").classList.remove("hidden");
+  $("roomCodeText").textContent = state.code || roomCode;
+  $("modePill").textContent = MODE_NAMES[state.mode] || state.mode;
+  $("phasePill").textContent = state.phase === "playing" ? "Đang chơi · vòng " + state.round
+    : state.phase === "finished" ? "Đã kết thúc" : "Đang chờ người chơi";
+  const me = state.players.find((p) => p.id === profile.id);
+  const isHost = state.hostId === profile.id;
+  const holding = state.bombs.some((b) => b.holderId === profile.id);
+  if (holding && !wasHolding) holderSince = Date.now();
+  wasHolding = holding;
+
+  if (state.phase === "waiting") {
+    const humans = state.players.filter((p) => !p.isBot).length;
+    setBanner(isHost
+      ? "Bạn là chủ phòng. Gửi link mời bạn bè, rồi bấm Bắt đầu. Thiếu người máy sẽ tự vào lấp chỗ."
+      : "Đang chờ chủ phòng bắt đầu. Phòng có " + humans + " người thật.");
+  } else if (state.phase === "finished") {
+    setBanner(isHost ? "Trận đã xong. Bấm Chơi tiếp để mở trận mới." : "Trận đã xong, chờ chủ phòng mở trận mới.");
+  } else if (holding) {
+    setBanner("💣 Bom đang ở chỗ bạn! Bấm vào một người để chuyền ngay!");
+  } else if (me && !me.alive) {
+    setBanner("Bạn đang xem trận. Bấm vào người bạn đoán sẽ thắng để nhận xu.");
+  }
+
+  const myBomb = state.bombs.find((b) => b.holderId === profile.id);
+  const shownBomb = myBomb || state.bombs[0];
+  $("bombTypeText").textContent = state.phase === "playing" && shownBomb
+    ? BOMB_NAMES[shownBomb.type] + (state.bombs.length > 1 ? " · " + state.bombs.length + " quả" : "")
+    : state.phase === "finished" ? "Trận đã kết thúc" : "Chờ bắt đầu";
+  document.querySelector(".bomb-emoji").textContent = shownBomb && shownBomb.type === "ice" ? "🧊"
+    : shownBomb && shownBomb.type === "gold" ? "🌟" : shownBomb && shownBomb.type === "fire" ? "🔥" : "💣";
+
+  const seated = state.players.filter((p) => !p.spectator);
+  const spectators = state.players.filter((p) => p.spectator);
+  const seats = $("seats");
+  seats.innerHTML = "";
+  seated.forEach((player, index) => {
+    const angle = -Math.PI / 2 + index / Math.max(1, seated.length) * Math.PI * 2;
+    const x = 50 + Math.cos(angle) * 41;
+    const y = 50 + Math.sin(angle) * 39;
+    const bomb = state.bombs.find((b) => b.holderId === player.id);
+    const bubble = emoteBubbles.get(player.id);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "seat"
+      + (player.id === profile.id ? " me" : "")
+      + (player.team ? " team" + player.team : "")
+      + (bomb ? " holder" : "")
+      + (!player.alive && state.phase !== "waiting" ? " dead" : "")
+      + (player.frozenMs > 0 ? " frozen" : "");
+    btn.style.left = x + "%";
+    btn.style.top = y + "%";
+    if (seated.length > 12) btn.style.width = "64px";
+    const expression = bomb ? "panic" : !player.alive && state.phase === "playing" ? "dizzy" : "normal";
+    btn.innerHTML = (bubble && bubble.until > Date.now() ? '<span class="emote-bubble">' + escapeHtml(bubble.text) + "</span>" : "")
+      + (bomb ? '<span class="bomb-badge">💣</span>' : "")
+      + avatarSVG(player.avatarSeed, seated.length > 12 ? 44 : 56, expression)
+      + '<div class="name">' + escapeHtml(player.name) + (player.id === profile.id ? " (bạn)" : "") + "</div>"
+      + '<div class="meta">'
+      + (player.isBot ? "Máy" : player.connected ? "Online" : "Mất mạng")
+      + (state.hostId === player.id ? " · Chủ phòng" : "")
+      + (player.team ? " · Đội " + player.team : "")
+      + "<br>" + SKILLS[player.skill].icon + " " + SKILLS[player.skill].name
+      + (player.skillUsed ? " (đã dùng)" : player.shieldUsed ? " (khiên đã vỡ)" : "")
+      + (player.frozenMs > 0 ? "<br>🧊 Đóng băng" : "")
+      + (state.phase === "waiting" && player.ready ? "<br>✓ Sẵn sàng" : "")
+      + "</div>";
+    btn.onclick = () => onSeatClick(player);
+    seats.appendChild(btn);
+  });
+
+  $("spectators").innerHTML = spectators.length
+    ? "<b>Khán giả:</b> " + spectators.map((p) =>
+        '<span class="spectator">' + avatarSVG(p.avatarSeed, 28) + escapeHtml(p.name) + "</span>").join("")
+    : "";
+
+  $("startBtn").classList.toggle("hidden", !(isHost && state.phase === "waiting"));
+  $("readyBtn").classList.toggle("hidden", isHost || state.phase !== "waiting");
+  $("readyBtn").textContent = me && me.ready ? "✓ Đã sẵn sàng" : "✓ Sẵn sàng";
+  const skill = SKILLS[profile.skill];
+  $("skillBtn").textContent = skill.icon + " " + skill.name + (me && me.skillUsed ? " (đã dùng)" : "");
+  $("skillBtn").disabled = !(state.phase === "playing" && me && me.alive && !me.skillUsed);
+
+  $("standings").innerHTML = (state.standings || []).length
+    ? state.standings.map((row, i) => '<div class="board-row"><div class="grow"><b>' + (i + 1) + ". "
+        + escapeHtml(row.name) + '</b></div><b>' + row.points + " điểm</b></div>").join("")
+    : '<p class="sub">Chưa có điểm, chơi một trận để mở bảng.</p>';
+}
+
+function onSeatClick(player) {
+  const state = localMode ? localState : serverState;
+  if (!state || state.phase !== "playing") return;
+  const me = state.players.find((p) => p.id === profile.id);
+  const myBomb = state.bombs.find((b) => b.holderId === profile.id);
+  if (myBomb && player.alive && player.id !== profile.id) {
+    send({ type: "pass", targetId: player.id, bombId: myBomb.id });
+  } else if (me && !me.alive && player.alive) {
+    if (localMode) toast("Chế độ chơi với máy không có đoán người thắng.");
+    else send({ type: "guess", targetId: player.id });
+  } else if (player.id === profile.id) {
+    toast(myBomb ? "Bom đang ở chỗ bạn, bấm vào người khác để chuyền!" : "Đây là bạn.");
+  } else {
+    toast("Chưa tới lượt giữ bom của bạn.");
+  }
+}
+
+/* ---------- offline mode vs bots ---------- */
+let localState = null, localTimers = [], localBotLoopRunning = false;
+function stopLocal() {
+  localTimers.forEach(clearTimeout);
+  localTimers = [];
+  localMode = false;
+  localState = null;
+  localBotLoopRunning = false;
+}
+function startLocal() {
+  if (!validProfile()) return;
+  intentionalClose = true;
+  if (ws) { try { ws.close(); } catch {} ws = null; }
+  stopLocal();
+  localMode = true;
+  joinedViaPrivateRoom = false;
+  roomCode = "MAY";
+  const botNames = ["Mây Hồng", "Tiểu Long", "Bé Đào", "Sen Ngọc", "Rùa Xanh"];
+  const players = [{ id: profile.id, name: profile.name, avatarSeed: profile.avatarSeed, skill: profile.skill,
+    rankPoints: profile.rankPoints, isBot: false, connected: true, ready: true, alive: true, spectator: false,
+    team: 0, frozenMs: 0, shieldUsed: false, skillUsed: false }];
+  botNames.slice(0, 4).forEach((name, i) => players.push({
+    id: "local-bot-" + i, name, avatarSeed: choice(SEEDS.free), skill: choice(Object.keys(SKILLS)),
+    rankPoints: 0, isBot: true, connected: true, ready: true, alive: true, spectator: false,
+    team: 0, frozenMs: 0, shieldUsed: false, skillUsed: false,
+  }));
+  localState = { code: "MAY", phase: "playing", mode: "classic", maxPlayers: 5, hostId: profile.id,
+    matchNumber: 1, tournamentTotal: 0, round: 1, players, bombs: [],
+    standings: players.map((p) => ({ id: p.id, name: p.name, points: 0 })) };
+  localStats = { passes: 0, clutch: 0 };
+  $("roomCard").classList.remove("hidden");
+  $("log").innerHTML = "";
+  logLine("Chế độ chơi với máy: 1 người đấu 4 máy.");
+  localNewBomb(choice(players).id);
+  renderState(localState);
+  $("roomCard").scrollIntoView({ behavior: "smooth" });
+}
+let localStats = { passes: 0, clutch: 0 };
+function localNewBomb(holderId) {
+  const roll = Math.random();
+  const type = roll < 0.62 ? "normal" : roll < 0.75 ? "ice" : roll < 0.87 ? "gold" : "fire";
+  const fuse = type === "fire" ? 3000 + Math.random() * 3000 : 5000 + Math.random() * 5000;
+  const bomb = { id: "local-bomb", holderId, prevHolderId: null, type, explodeAt: Date.now() + fuse, trapBy: null };
+  localState.bombs = [bomb];
+  const holder = localState.players.find((p) => p.id === holderId);
+  if (type === "ice" && holder) holder.frozenMs = 1800;
+  localTimers.push(setTimeout(() => localExplode(), fuse));
+  localBotThink();
+}
+function localBotThink() {
+  if (localBotLoopRunning) return;
+  localBotLoopRunning = true;
+  const tick = () => {
+    if (!localMode || !localState || localState.phase !== "playing") {
+      localBotLoopRunning = false;
+      return;
+    }
+    const bomb = localState.bombs[0];
+    const holder = bomb && localState.players.find((p) => p.id === bomb.holderId);
+    if (holder && holder.isBot && holder.alive && holder.frozenMs <= 0) {
+      const targets = localState.players.filter((p) => p.alive && p.id !== holder.id);
+      if (targets.length) localPass(holder, choice(targets));
+    }
+    localTimers.push(setTimeout(tick, 900 + Math.random() * 1600));
+  };
+  localTimers.push(setTimeout(tick, 900 + Math.random() * 1600));
+}
+function localPass(from, to) {
+  const bomb = localState.bombs[0];
+  if (!bomb || bomb.holderId !== from.id || !to.alive) return;
+  if (from.frozenMs > 0 && from.id === profile.id) return toast("Bạn đang bị đóng băng.");
+  const clutch = bomb.explodeAt - Date.now() <= 1000;
+  if (from.id === profile.id) {
+    localStats.passes++;
+    if (clutch) { localStats.clutch++; setBanner("⚡ SÁT NÚT! Bạn chuyền ngay trước khi bom nổ!"); }
+  }
+  bomb.prevHolderId = from.id;
+  bomb.holderId = to.id;
+  if (bomb.type === "ice") to.frozenMs = 1800;
+  if (bomb.trapBy && bomb.trapBy !== to.id) { to.frozenMs = 1800; bomb.trapBy = null; logLine("🪤 " + to.name + " dính bẫy!"); }
+  sfx.pass();
+  if (to.id === profile.id) { setBanner("Bom đang ở chỗ bạn! Chuyền nhanh đi!"); if (navigator.vibrate) navigator.vibrate(60); }
+  renderState(localState);
+}
+function localExplode() {
+  if (!localMode || !localState || localState.phase !== "playing") return;
+  const bomb = localState.bombs[0];
+  const holder = localState.players.find((p) => p.id === bomb.holderId);
+  sfx.boom();
+  if (holder.skill === "shield" && !holder.shieldUsed) {
+    holder.shieldUsed = true;
+    logLine("🛡️ Khiên Tiên cứu " + holder.name + "!");
+    const others = localState.players.filter((p) => p.alive && p.id !== holder.id);
+    localState.round++;
+    localNewBomb(choice(others).id);
+    renderState(localState);
+    return;
+  }
+  holder.alive = false;
+  logLine("💥 " + holder.name + " bị bom nổ loại khỏi trận.");
+  setBanner("💥 Bom nổ! " + holder.name + " bị loại.");
+  const alive = localState.players.filter((p) => p.alive);
+  if (alive.length <= 1) return localFinish(alive[0]);
+  localState.round++;
+  localNewBomb(choice(alive).id);
+  renderState(localState);
+}
+function localFinish(winner) {
+  localState.phase = "finished";
+  localState.bombs = [];
+  const iWon = winner && winner.id === profile.id;
+  const delta = iWon ? 4 : -1;
+  profile.score = (profile.score || 0) + delta;
+  profile.rankPoints = Math.max(0, (profile.rankPoints || 0) + (iWon ? 10 : 2) + localStats.clutch * 2);
+  profile.coins += iWon ? 20 : 5;
+  questProgress("play", 1);
+  if (iWon) questProgress("win", 1);
+  questProgress("clutch", localStats.clutch);
+  questProgress("pass", localStats.passes);
+  saveProfile(); renderProfile();
+  lastResult = { winnerId: winner && winner.id, winnerName: winner && winner.name, mode: "classic" };
+  $("resultEmoji").textContent = iWon ? "🏆" : "💣";
+  $("resultTitle").textContent = iWon ? "Bạn thắng rồi!" : "Người thắng: " + (winner ? winner.name : "");
+  $("resultText").textContent = "Điểm trận này: " + (delta >= 0 ? "+" : "") + delta
+    + " · chuyền " + localStats.passes + " lần · sát nút " + localStats.clutch + " lần.";
+  $("resultStandings").innerHTML = "";
+  $("resultModal").classList.remove("hidden");
+  renderState(localState);
+}
+function localAction(msg) {
+  if (!localState) return;
+  const me = localState.players.find((p) => p.id === profile.id);
+  if (msg.type === "pass") {
+    const target = localState.players.find((p) => p.id === msg.targetId);
+    if (target) localPass(me, target);
+  } else if (msg.type === "skill") {
+    const bomb = localState.bombs[0];
+    if (!bomb || bomb.holderId !== profile.id) return toast("Chỉ dùng kỹ năng khi đang giữ bom.");
+    if (me.skillUsed) return toast("Kỹ năng đã dùng trong trận này.");
+    if (me.skill === "shield") return toast("Khiên Tiên tự kích hoạt khi bom nổ.");
+    me.skillUsed = true;
+    const targets = localState.players.filter((p) => p.alive && p.id !== profile.id);
+    if (me.skill === "reverse") {
+      const prev = localState.players.find((p) => p.id === bomb.prevHolderId && p.alive);
+      localPass(me, prev || choice(targets));
+    } else if (me.skill === "swap") {
+      const target = choice(targets);
+      bomb.prevHolderId = profile.id; bomb.holderId = target.id; target.frozenMs = 800;
+      logLine("🔀 Bạn tráo thân với " + target.name + "!");
+      renderState(localState);
+    } else if (me.skill === "trap") {
+      bomb.trapBy = profile.id;
+      logLine("🪤 Bạn đã gài bẫy vào quả bom.");
+      renderState(localState);
+    }
+  } else if (msg.type === "emote") {
+    emoteBubbles.set(profile.id, { text: msg.emote, until: Date.now() + 2200 });
+    renderState(localState);
+  } else if (msg.type === "restart" || msg.type === "start") {
+    startLocal();
+  }
+}
+
+/* ---------- wiring ---------- */
+function makeRoomCode() {
+  const chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  let code = "";
+  for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+  return code;
+}
+$("nameInput").addEventListener("change", () => { profile.name = $("nameInput").value.trim(); saveProfile(); renderBoard(); });
+$("soundBtn").onclick = () => {
+  soundOn = !soundOn;
+  $("soundBtn").textContent = soundOn ? "🔊" : "🔇";
+  if (soundOn) sfx.click();
+};
+document.querySelectorAll(".tab").forEach((tab) => {
+  tab.onclick = () => {
+    document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+    tab.classList.add("active");
+    ["lobby", "quests", "board", "help"].forEach((name) =>
+      $("tab-" + name).classList.toggle("hidden", name !== tab.dataset.tab));
+    sfx.click();
+  };
+});
+$("quickBtn").onclick = async () => {
+  if (!validProfile()) return;
+  sfx.click();
+  try {
+    const res = await fetch("/api/quick");
+    const data = await res.json();
+    connect(data.room, { mode: "classic", maxPlayers: 10, tournamentTotal: 0 }, false);
+  } catch {
+    toast("Chưa kết nối được máy chủ online. Game cần deploy lên Cloudflare trước, hoặc chơi với máy.");
+  }
+};
+$("createBtn").onclick = () => {
+  sfx.click();
+  const mode = $("modeSelect").value;
+  let maxPlayers = Number($("maxSelect").value);
+  if (mode !== "survival") maxPlayers = Math.min(maxPlayers, 10);
+  connect(makeRoomCode(), {
+    mode, maxPlayers, tournamentTotal: Number($("tournamentSelect").value),
+  }, true);
+};
+$("joinBtn").onclick = () => {
+  const code = $("joinCode").value.trim().toUpperCase();
+  if (code.length < 3) return toast("Nhập mã phòng bạn bè gửi cho bạn.");
+  sfx.click();
+  connect(code, null, true);
+};
+$("offlineBtn").onclick = () => { sfx.click(); startLocal(); };
+$("startBtn").onclick = () => send({ type: "start" });
+$("readyBtn").onclick = () => {
+  const me = serverState && serverState.players.find((p) => p.id === profile.id);
+  send({ type: "ready", ready: !(me && me.ready) });
+};
+$("skillBtn").onclick = () => send({ type: "skill" });
+$("leaveBtn").onclick = () => {
+  intentionalClose = true;
+  clearTimeout(reconnectTimer);
+  if (localMode) stopLocal();
+  else if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "leave" }));
+  if (ws) { try { ws.close(); } catch {} ws = null; }
+  roomCode = ""; serverState = null;
+  $("roomCard").classList.add("hidden");
+  toast("Đã rời phòng.");
+};
+$("copyInviteBtn").onclick = async () => {
+  const link = inviteLink();
+  try { await navigator.clipboard.writeText(link); toast("Đã sao chép link mời, dán vào Zalo gửi bạn bè."); }
+  catch { toast(link); }
+};
+$("shareInviteBtn").onclick = async () => {
+  const link = inviteLink();
+  const text = "Vào phòng Bomix " + roomCode + " chơi truyền bom với mình nhé: " + link;
+  if (navigator.share) { try { await navigator.share({ title: "Bomix", text, url: link }); } catch {} }
+  else { try { await navigator.clipboard.writeText(text); toast("Đã sao chép lời mời."); } catch { toast(text); } }
+};
+$("againBtn").onclick = () => {
+  $("resultModal").classList.add("hidden");
+  if (localMode) startLocal();
+  else send({ type: "restart" });
+};
+$("closeResultBtn").onclick = () => $("resultModal").classList.add("hidden");
+$("shareResultBtn").onclick = async () => {
+  const link = roomCode && roomCode !== "MAY" ? inviteLink() : location.href.split("?")[0];
+  const text = "Bomix: " + $("resultTitle").textContent + " " + $("resultText").textContent + " Vào chơi cùng mình: " + link;
+  if (navigator.share) { try { await navigator.share({ title: "Bomix", text, url: link }); } catch {} }
+  else { try { await navigator.clipboard.writeText(text); toast("Đã sao chép kết quả để chia sẻ."); } catch { toast(text); } }
+};
+["😂","😱","❤️","🌸","👟","🔥","Nhận lấy!","Đừng chuyền tôi!","Cứu với!","Hihi!"].forEach((emote) => {
+  const btn = document.createElement("button");
+  btn.className = "emote-btn";
+  btn.textContent = emote;
+  btn.onclick = () => send({ type: "emote", emote });
+  $("emoteBar").appendChild(btn);
+});
+
+/* petals, heartbeat, frozen countdown refresh */
+(function petals() {
+  const box = $("petals");
+  for (let i = 0; i < 16; i++) {
+    const petal = document.createElement("span");
+    petal.className = "petal";
+    petal.style.left = (i * 61 % 100) + "%";
+    petal.style.animationDuration = (10 + i * 7 % 7) + "s";
+    petal.style.animationDelay = (-(i * 1.37 % 12)) + "s";
+    petal.style.width = (9 + i * 5 % 8) + "px";
+    box.appendChild(petal);
+  }
+})();
+setInterval(() => {
+  const state = localMode ? localState : serverState;
+  if (!state || state.phase !== "playing") return;
+  const holding = state.bombs.some((b) => b.holderId === profile.id);
+  if (holding) {
+    sfx.heart();
+    if (navigator.vibrate && Date.now() - holderSince > 2500) navigator.vibrate(25);
+  }
+  let changed = false;
+  state.players.forEach((p) => { if (p.frozenMs > 0) { p.frozenMs = Math.max(0, p.frozenMs - 1000); changed = true; } });
+  if (changed) renderState(state);
+}, 1000);
+
+/* init */
+renderProfile();
+saveProfile();
+if (profile._loginBonus) setTimeout(() => toast("🎁 Đăng nhập hôm nay nhận 30 xu!"), 600);
+if (inviteRoom) {
+  $("joinCode").value = inviteRoom;
+  $("inviteNote").textContent = "Bạn được mời vào phòng " + inviteRoom + ". Chọn nhân vật, đặt tên rồi bấm Vào phòng, hoặc bấm nút dưới đây.";
+  const btn = document.createElement("button");
+  btn.className = "btn red big";
+  btn.style.marginBottom = "14px";
+  btn.textContent = "🎉 Vào phòng được mời " + inviteRoom;
+  btn.onclick = () => connect(inviteRoom, null, true);
+  $("tab-lobby").insertBefore(btn, $("quickBtn"));
+  if (profile.name && profile.name.length >= 2) setTimeout(() => connect(inviteRoom, null, true), 500);
+}
+if (location.protocol.startsWith("http")) {
+  fetch("/api/health").then((res) => res.json()).then((data) => {
+    if (data.ok) { $("serverDot").classList.add("on"); $("serverStatus").textContent = "Máy chủ online sẵn sàng"; }
+  }).catch(() => { $("serverStatus").textContent = "Chưa thấy máy chủ online"; });
+} else {
+  $("serverStatus").textContent = "Đang mở từ file, chơi với máy";
+}
+</script>
+</body>
+</html>
