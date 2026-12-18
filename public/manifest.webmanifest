@@ -1,7 +1,7 @@
 {
   "name": "Bomix",
   "short_name": "Bomix",
-  "description": "Bomix: game truyền bom chibi chơi trên trình duyệt điện thoại và máy tính.",
+  "description": "Bomix: game truyền bom chơi trên trình duyệt điện thoại và máy tính.",
   "lang": "vi",
   "start_url": ".",
   "display": "standalone",

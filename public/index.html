@@ -4,26 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bomix</title>
-<meta name="description" content="Bomix: game truyền bom chibi online, tạo phòng mời bạn bè, giữ bom, chuyền nhanh và là người sống sót cuối cùng.">
+<meta name="description" content="Bomix: game truyền bom online, tạo phòng mời bạn bè, giữ bom, chuyền nhanh và là người sống sót cuối cùng.">
 <meta name="theme-color" content="#7FB8A4">
-<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=8">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=9">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=9">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bomix">
 <meta property="og:title" content="Bomix">
-<meta property="og:description" content="Bomix: game truyền bom chibi, giữ bom, chuyền nhanh cho người khác và là người sống sót cuối cùng. Chơi ngay trên điện thoại.">
+<meta property="og:description" content="Bomix: game truyền bom, giữ bom, chuyền nhanh cho người khác và là người sống sót cuối cùng. Chơi ngay trên điện thoại.">
 <meta property="og:url" content="https://bomix.maxtnoob.workers.dev/">
-<meta property="og:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=8">
-<meta property="og:image:secure_url" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=8">
+<meta property="og:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=9">
+<meta property="og:image:secure_url" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=9">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Biểu tượng quả bom Bomix">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bomix">
-<meta name="twitter:description" content="Bomix: game truyền bom chibi, giữ bom, chuyền nhanh cho người khác và là người sống sót cuối cùng. Chơi ngay trên điện thoại.">
-<meta name="twitter:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=8">
+<meta name="twitter:description" content="Bomix: game truyền bom, giữ bom, chuyền nhanh cho người khác và là người sống sót cuối cùng. Chơi ngay trên điện thoại.">
+<meta name="twitter:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=9">
 <style>
 :root{--mint:#BFE3D0;--jade:#7FB8A4;--deep:#2E7D5B;--cream:#FFF6E5;--brown:#3B2A2A;--red:#E63946;--darkred:#B91F30;--gold:#D9A441;--ink:#43302E;--muted:#8A7A6B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -104,13 +104,20 @@ input.code{text-transform:uppercase;letter-spacing:3px;text-align:center;font-si
 .seat .name{font-size:12px;font-weight:950;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seat .meta{font-size:10px;color:var(--muted);font-weight:850;line-height:1.25}
 .seat .bomb-badge{position:absolute;right:-9px;top:-13px;font-size:25px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
-.seat .emote-bubble{position:absolute;left:50%;top:-34px;transform:translateX(-50%);background:#fff;border:2px solid var(--mint);border-radius:999px;padding:3px 9px;font-weight:950;font-size:13px;white-space:nowrap;z-index:5;box-shadow:0 5px 12px rgba(59,42,42,.15)}
+.seat .speech-bubble{position:absolute;left:50%;top:-36px;transform:translateX(-50%);background:#fff;border:2px solid var(--mint);border-radius:999px;padding:3px 9px;font-weight:950;font-size:13px;line-height:1.25;white-space:nowrap;z-index:8;pointer-events:none;box-shadow:0 5px 12px rgba(59,42,42,.18);animation:bubblePop .18s ease-out}
+.seat .speech-bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:#fff;border-right:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:translateX(-50%) rotate(45deg)}
+.seat .speech-bubble.below{top:auto;bottom:-36px}
+.seat .speech-bubble.below::after{bottom:auto;top:-7px;border-right:0;border-bottom:0;border-left:2px solid var(--mint);border-top:2px solid var(--mint)}
+.seat .speech-bubble.edge-left{transform:translateX(-18%)}
+.seat .speech-bubble.edge-left::after{left:24%}
+.seat .speech-bubble.edge-right{transform:translateX(-82%)}
+.seat .speech-bubble.edge-right::after{left:76%}
+@keyframes bubblePop{from{opacity:0;margin-top:5px}to{opacity:1;margin-top:0}}
 .center-bomb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:1}
 .center-bomb .bomb-emoji{font-size:76px;line-height:1;animation:bounce 1s infinite;filter:drop-shadow(0 12px 14px rgba(59,42,42,.25))}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 .center-bomb .bomb-type{display:inline-block;margin-top:6px;background:#fff;border:2px solid var(--mint);border-radius:999px;padding:4px 12px;font-weight:950}
 .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.emote-btn{border:2px solid var(--mint);background:#fff;border-radius:999px;padding:8px 12px;font-weight:900}
 .log{max-height:150px;overflow-y:auto;background:rgba(255,249,236,.85);border:2px solid #F3E3BC;border-radius:1.2rem;padding:10px 12px;font-weight:700;line-height:1.55;font-size:14px}
 .spectators{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .spectator{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--mint);border-radius:999px;padding:4px 10px 4px 4px;font-weight:850}
@@ -241,7 +248,6 @@ input.code{font-size:18px;padding:9px 8px}
   .banner{min-height:36px;margin:7px 0;padding:6px 10px}
   .log{max-height:64px}
   .controls{gap:6px;margin-top:7px}
-  .emote-btn{padding:6px 9px}
 }
 @media(min-width:821px) and (orientation:portrait){
   .arena{height:min(48dvh,520px)}
@@ -286,8 +292,8 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
 <div id="petals"></div>
 <div class="wrap">
   <header class="top">
-    <img class="logo" src="/favicon.png?v=8" alt="Bomix">
-    <div class="brand"><h1>Bomix</h1><p>Truyền bom chibi online</p></div>
+    <img class="logo" src="/favicon.png?v=9" alt="Bomix">
+    <div class="brand"><h1>Bomix</h1><p>Truyền bom online</p></div>
     <div class="spacer"></div>
     <span class="pill" id="coinPill">🪙 0</span>
     <button class="icon-btn" id="soundBtn" aria-label="Bật tắt âm thanh">🔊</button>
@@ -324,8 +330,6 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
       <button class="btn gold" id="skillBtn">✨ Dùng kỹ năng</button>
       <button class="btn white" id="leaveBtn">Rời phòng</button>
     </div>
-    <h3>Biểu cảm</h3>
-    <div class="controls" id="emoteBar" style="margin-top:0"></div>
     <h3>Bảng điểm phòng</h3>
     <div id="standings"></div>
     <h3>Diễn biến</h3>
@@ -403,9 +407,9 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
         <div class="skill-grid" id="skillGrid"></div>
       </div>
     </div>
-    <h3>Nhân vật chibi · vuốt ngang để chọn</h3>
+    <h3>Vuốt ngang để chọn</h3>
     <div class="avatar-picker" id="avatarPicker"></div>
-    <p class="sub" style="margin:7px 0 0">48 mẫu miễn phí, 12 mẫu hiếm mở bằng xu.</p>
+    <p class="sub" style="margin:7px 0 0">52 mẫu miễn phí, 12 mẫu hiếm mở bằng xu.</p>
   </section>
   </div>
 
@@ -480,7 +484,19 @@ const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const choice = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-/* ---------- characters: 48 free + 12 rare ---------- */
+/* ---------- characters: young/old, male/female balanced ---------- */
+// kind by seed % 4: 0 = young male, 1 = young female, 2 = old male, 3 = old female.
+function interleaveCharacters(seeds) {
+  const groups = [[], [], [], []];
+  seeds.forEach((seed) => groups[Math.abs(Math.floor(seed)) % 4].push(seed));
+  const out = [];
+  for (let i = 0; out.length < seeds.length; i++) {
+    for (let kind = 0; kind < 4; kind++) {
+      if (groups[kind][i] !== undefined) out.push(groups[kind][i]);
+    }
+  }
+  return out;
+}
 function buildSeeds() {
   const old = [3, 149, 291, 434, 577, 720, 863, 1006];
   const free = [];
@@ -488,80 +504,178 @@ function buildSeeds() {
     free.push(10000 + (i % 8) + ((i * 3 + 1) % 10) * 8 + ((i * 7 + 2) % 10) * 80
       + ((i * 5 + 1) % 8) * 800 + [0,1,0,2,0,3][i % 6] * 6400 + [0,0,1,0,2,1][i % 6] * 25600);
   }
+  // Added so the free row is exactly balanced: 13 of each kind, 52 in total.
+  const added = [70000, 70004, 70001, 70002];
   const rare = [];
   for (let i = 0; i < 12; i++) {
     rare.push(10000 + ((i * 3) % 8) + ((i * 7 + 6) % 10) * 8 + ((i * 3 + 6) % 10) * 80
       + ((i * 5 + 4) % 8) * 800 + [1,2,3][i % 3] * 6400 + (i % 3) * 25600);
   }
-  return { free: old.concat(free), rare };
+  return { free: interleaveCharacters(old.concat(free, added)), rare };
 }
 const SEEDS = buildSeeds();
 const RARE_COST = (i) => 100 + i * 20;
 
 function decodeAvatar(seed) {
-  const t = Math.abs(Math.floor(seed || 0));
-  if (t >= 10000) {
-    const n = t - 10000;
-    const H = ["#3B2A2A","#5B3A29","#8A5A3B","#2E4A5A","#7A4A6B","#B5763B","#E87AA1","#2E8B7A","#9B7EDE","#B8C0CC"];
-    const O = ["#7FB8A4","#F2A7B8","#93B8E8","#C3A6E8","#F4C97A","#E88B7A","#E63946","#2E8B7A","#8E5EA2","#F28C28"];
-    const S = ["#FFE3D3","#F7C9A3","#DE9A68"];
-    return { hairStyle: n % 8, hair: H[Math.floor(n / 8) % 10], outfit: O[Math.floor(n / 80) % 10],
-      accessory: Math.floor(n / 800) % 8, extra: Math.floor(n / 6400) % 4, skin: S[Math.floor(n / 25600) % 3] };
-  }
-  const H = ["#3B2A2A","#5B3A29","#8A5A3B","#2E4A5A","#7A4A6B","#B5763B"];
-  const O = ["#7FB8A4","#F2A7B8","#93B8E8","#C3A6E8","#F4C97A","#E88B7A"];
-  return { hairStyle: t % 4, hair: H[Math.floor(t / 4) % 6], outfit: O[Math.floor(t / 24) % 6],
-    accessory: Math.floor(t / 144) % 4, extra: 0, skin: "#FFE3D3" };
+  const t = Math.abs(Math.floor(Number(seed) || 0));
+  const kind = t % 4;
+  let x = Math.imul(t + 1, 2654435761) >>> 0;
+  const next = (n) => {
+    x = (Math.imul(x, 1664525) + 1013904223) >>> 0;
+    return x % n;
+  };
+  const style = next(6), hairIndex = next(8), outfitIndex = next(8);
+  const accessory = next(6), skinIndex = next(3), extraRoll = next(6);
+  const extra = extraRoll === 4 ? 1 : extraRoll === 5 ? 2 : 0;
+  const hairPalettes = [
+    ["#2B211D","#4A2E22","#6B4226","#243B4A","#3E5C50","#5B3A6B","#8A5A3B","#1F2A44"],
+    ["#33231F","#5B3A29","#8A5A3B","#7A4A6B","#B5763B","#E87AA1","#2E8B7A","#9B7EDE"],
+    ["#E9E2D6","#D8D0C2","#BFB7A8","#F4EFE4","#A79E90","#CFC4B2","#E2D8C8","#948B7D"],
+    ["#EDE6DA","#DCD2C4","#C6BCA9","#F6F1E7","#B2A695","#D5C9B8","#E6DCCB","#9D9484"],
+  ];
+  const outfitPalettes = [
+    ["#3E7C8C","#7FB8A4","#5B7FB8","#8E6FB8","#D9A441","#C65D4E","#2E8B7A","#6B7F4E"],
+    ["#7FB8A4","#F2A7B8","#93B8E8","#C3A6E8","#F4C97A","#E88B7A","#E63946","#2E8B7A"],
+    ["#6B7F6E","#8A6D4B","#5B6B7F","#7A5C4E","#A67C3D","#7F4E4E","#4E6B5C","#5C5C6B"],
+    ["#8FAE9B","#C98A9B","#8AA3C7","#A58AC7","#C7A65C","#C47F6B","#7A9B76","#9B7E8E"],
+  ];
+  const skins = ["#FFE3D3", "#F7C9A3", "#DE9A68"];
+  return { kind, style, hair: hairPalettes[kind][hairIndex],
+    outfit: outfitPalettes[kind][outfitIndex], accessory, extra, skin: skins[skinIndex] };
 }
 
 function avatarSVG(seed, size, expression) {
   const r = decodeAvatar(seed);
+  const youngMale = r.kind === 0, youngFemale = r.kind === 1;
+  const oldMale = r.kind === 2, oldFemale = r.kind === 3;
+  const female = youngFemale || oldFemale, old = oldMale || oldFemale;
   const dizzy = expression === "dizzy", panic = expression === "panic", happy = expression === "happy";
-  let back = "", top = "", extra = "", accessory = "";
-  if (r.extra === 1) extra = '<ellipse cx="18" cy="58" rx="16" ry="8" fill="#BFE3F0" opacity=".75" transform="rotate(-28 18 58)"/><ellipse cx="82" cy="58" rx="16" ry="8" fill="#BFE3F0" opacity=".75" transform="rotate(28 82 58)"/><ellipse cx="20" cy="74" rx="12" ry="6" fill="#F7D9E8" opacity=".7" transform="rotate(-18 20 74)"/><ellipse cx="80" cy="74" rx="12" ry="6" fill="#F7D9E8" opacity=".7" transform="rotate(18 80 74)"/>';
-  if (r.extra === 2) extra = '<circle cx="50" cy="50" r="46" fill="none" stroke="#E63946" stroke-width="3" opacity=".55" stroke-dasharray="6 5"/><circle cx="50" cy="50" r="41" fill="none" stroke="#F4C97A" stroke-width="2" opacity=".7"/>';
-  if (r.extra === 3) extra = '<circle cx="13" cy="24" r="3.2" fill="#D9A441"/><circle cx="87" cy="20" r="3.2" fill="#F2A7B8"/><circle cx="11" cy="78" r="2.8" fill="#F2A7B8"/><circle cx="89" cy="80" r="2.8" fill="#D9A441"/><circle cx="20" cy="10" r="2.2" fill="#7FB8A4"/><circle cx="82" cy="92" r="2.2" fill="#7FB8A4"/>';
-  if (r.hairStyle === 0) back = '<path d="M22 34 Q14 78 24 94 L36 94 Q30 62 32 40 Z M78 34 Q86 78 76 94 L64 94 Q70 62 68 40 Z" fill="' + r.hair + '"/>';
-  if (r.hairStyle === 2) back = '<path d="M74 22 Q94 40 88 78 Q84 92 76 90 Q82 56 66 34 Z" fill="' + r.hair + '"/>';
-  if (r.hairStyle === 3) back = '<circle cx="17" cy="52" r="12" fill="' + r.hair + '"/><circle cx="83" cy="52" r="12" fill="' + r.hair + '"/><circle cx="17" cy="70" r="9" fill="' + r.hair + '"/><circle cx="83" cy="70" r="9" fill="' + r.hair + '"/>';
-  if (r.hairStyle === 4) back = '<path d="M24 32 Q14 66 22 94 L34 94 Q28 60 32 38 Z M76 32 Q86 66 78 94 L66 94 Q72 60 68 38 Z" fill="' + r.hair + '"/>';
-  if (r.hairStyle === 5) back = '<path d="M21 28 Q16 58 26 72 L36 66 Q29 44 33 30 Z M79 28 Q84 58 74 72 L64 66 Q71 44 67 30 Z" fill="' + r.hair + '"/>';
-  if (r.hairStyle === 6) back = '<path d="M24 28 Q10 46 20 60 Q10 76 22 94 L36 94 Q27 58 32 34 Z M76 28 Q90 46 80 60 Q90 76 78 94 L64 94 Q73 58 68 34 Z" fill="' + r.hair + '"/>';
-  if (r.hairStyle === 7) back = '<path d="M23 36 Q18 52 26 58 L33 48 Q29 40 31 32 Z M77 36 Q82 52 74 58 L67 48 Q71 40 69 32 Z" fill="' + r.hair + '"/>';
-  if (r.hairStyle === 1) top = '<circle cx="50" cy="12" r="10" fill="' + r.hair + '"/><circle cx="50" cy="12" r="4" fill="#D9A441"/>';
-  if (r.hairStyle === 3) top = '<circle cx="24" cy="34" r="4.5" fill="#E63946"/><circle cx="76" cy="34" r="4.5" fill="#E63946"/>';
-  if (r.hairStyle === 2) top = '<circle cx="72" cy="24" r="5" fill="#D9A441"/>';
-  if (r.hairStyle === 4) top = '<circle cx="27" cy="17" r="11" fill="' + r.hair + '"/><circle cx="73" cy="17" r="11" fill="' + r.hair + '"/><circle cx="27" cy="17" r="4" fill="#E63946"/><circle cx="73" cy="17" r="4" fill="#E63946"/>';
-  if (r.hairStyle === 5) top = '<path d="M23 32 Q19 56 28 67 L35 60 Q30 42 33 30 Z M77 32 Q81 56 72 67 L65 60 Q70 42 67 30 Z" fill="' + r.hair + '"/>';
-  if (r.hairStyle === 6) top = '<circle cx="78" cy="48" r="7" fill="' + r.hair + '"/><circle cx="80" cy="60" r="6" fill="' + r.hair + '"/><circle cx="78" cy="71" r="5" fill="' + r.hair + '"/><circle cx="78" cy="80" r="3" fill="#D9A441"/>';
-  if (r.hairStyle === 7) top = '<path d="M24 35 L28 14 L38 26 L46 8 L54 24 L64 10 L70 26 L78 16 L76 36 Q64 24 50 24 Q36 24 24 35 Z" fill="' + r.hair + '"/>';
-  if (r.accessory === 0) accessory = '<path d="M40 18 L43 8 L48 15 L50 6 L53 15 L58 8 L60 18 Q50 21 40 18 Z" fill="#D9A441" stroke="#B9832F"/>';
-  if (r.accessory === 1) accessory = '<g transform="translate(70 26)">' + [0,72,144,216,288].map((a) => '<ellipse cx="0" cy="-5" rx="3.4" ry="5" fill="#F7B8C9" transform="rotate(' + a + ')"/>').join("") + '<circle r="3" fill="#D9A441"/></g>';
-  if (r.accessory === 2) accessory = '<g transform="translate(30 24)"><path d="M0 0 L-11 -6 Q-13 3 -11 8 Z M0 0 L11 -6 Q13 3 11 8 Z" fill="#E63946"/><circle r="3.4" fill="#B91F30"/></g>';
-  if (r.accessory === 3) accessory = '<g transform="translate(68 20) rotate(28)"><rect x="-1.4" y="-12" width="2.8" height="24" rx="1.4" fill="#D9A441"/><circle cy="-13" r="4" fill="#7FB8A4"/><circle cx="5" cy="-8" r="2.6" fill="#F2A7B8"/></g>';
-  if (r.accessory === 4) accessory = '<path d="M28 25 L24 6 L43 16 Z" fill="' + r.hair + '"/><path d="M72 25 L76 6 L57 16 Z" fill="' + r.hair + '"/><path d="M30 20 L28 11 L38 16 Z" fill="#F7B8C9"/><path d="M70 20 L72 11 L62 16 Z" fill="#F7B8C9"/>';
-  if (r.accessory === 5) accessory = '<path d="M31 21 Q17 13 20 2 Q31 6 37 16 Z" fill="#7FB8A4" stroke="#3E7C66"/><path d="M69 21 Q83 13 80 2 Q69 6 63 16 Z" fill="#7FB8A4" stroke="#3E7C66"/>';
-  if (r.accessory === 6) accessory = '<ellipse cx="50" cy="7" rx="16" ry="4.5" fill="none" stroke="#D9A441" stroke-width="3"/>';
-  if (r.accessory === 7) accessory = '<polygon points="28,14 30,20 36,20 31,24 33,30 28,26 23,30 25,24 20,20 26,20" fill="#D9A441" stroke="#B9832F"/><circle cx="63" cy="19" r="2.6" fill="#fff" stroke="#D9C7A7"/><circle cx="69" cy="23" r="2.2" fill="#fff" stroke="#D9C7A7"/>';
+  let back = "", top = "", beard = "", accessory = "", glasses = "", extraSvg = "";
+
+  if (r.extra === 1) extraSvg = '<ellipse cx="17" cy="58" rx="16" ry="8" fill="#BFE3F0" opacity=".75" transform="rotate(-28 17 58)"/><ellipse cx="83" cy="58" rx="16" ry="8" fill="#BFE3F0" opacity=".75" transform="rotate(28 83 58)"/><ellipse cx="19" cy="74" rx="12" ry="6" fill="#F7D9E8" opacity=".7" transform="rotate(-18 19 74)"/><ellipse cx="81" cy="74" rx="12" ry="6" fill="#F7D9E8" opacity=".7" transform="rotate(18 81 74)"/>';
+  if (r.extra === 2) extraSvg = '<circle cx="50" cy="50" r="46" fill="none" stroke="#D9A441" stroke-width="2.5" opacity=".5" stroke-dasharray="6 5"/><circle cx="13" cy="24" r="3" fill="#D9A441"/><circle cx="87" cy="20" r="3" fill="#F2A7B8"/><circle cx="11" cy="78" r="2.6" fill="#F2A7B8"/><circle cx="89" cy="80" r="2.6" fill="#D9A441"/>';
+
+  if (youngFemale) {
+    if (r.style === 0) back = '<path d="M22 34 Q13 78 24 95 L37 95 Q30 62 32 40 Z M78 34 Q87 78 76 95 L63 95 Q70 62 68 40 Z" fill="' + r.hair + '"/>';
+    if (r.style === 2) back = '<path d="M74 22 Q95 42 88 80 Q84 94 75 91 Q83 56 65 34 Z" fill="' + r.hair + '"/>';
+    if (r.style === 3) back = '<circle cx="16" cy="52" r="12" fill="' + r.hair + '"/><circle cx="84" cy="52" r="12" fill="' + r.hair + '"/><circle cx="17" cy="71" r="9" fill="' + r.hair + '"/><circle cx="83" cy="71" r="9" fill="' + r.hair + '"/>';
+    if (r.style === 5) back = '<circle cx="79" cy="47" r="7.5" fill="' + r.hair + '"/><circle cx="81" cy="60" r="6.5" fill="' + r.hair + '"/><circle cx="79" cy="72" r="5.5" fill="' + r.hair + '"/><circle cx="79" cy="82" r="3" fill="#D9A441"/>';
+    top = '<path d="M23 45 Q21 15 50 14 Q79 15 77 45 Q71 27 60 30 Q66 38 63 33 Q54 23 44 30 Q34 24 30 37 Q26 30 23 45 Z" fill="' + r.hair + '"/>';
+    if (r.style === 1) top += '<circle cx="50" cy="11" r="10" fill="' + r.hair + '"/><circle cx="50" cy="11" r="4" fill="#D9A441"/><path d="M25 38 Q20 58 27 68 L34 61 Q29 46 32 35 Z M75 38 Q80 58 73 68 L66 61 Q71 46 68 35 Z" fill="' + r.hair + '"/>';
+    if (r.style === 2) top += '<circle cx="72" cy="24" r="5" fill="#D9A441"/>';
+    if (r.style === 3) top += '<circle cx="24" cy="34" r="4.5" fill="#E63946"/><circle cx="76" cy="34" r="4.5" fill="#E63946"/>';
+    if (r.style === 4) top += '<circle cx="27" cy="16" r="11" fill="' + r.hair + '"/><circle cx="73" cy="16" r="11" fill="' + r.hair + '"/><circle cx="27" cy="16" r="4" fill="#E63946"/><circle cx="73" cy="16" r="4" fill="#E63946"/>';
+  }
+
+  if (youngMale) {
+    if (r.style === 5) back = '<path d="M73 24 Q90 42 84 76 Q81 88 74 86 Q79 54 64 35 Z" fill="' + r.hair + '"/>';
+    if (r.style === 0) top = '<path d="M23 40 L27 15 L37 27 L45 9 L53 25 L63 10 L69 27 L78 17 L77 41 Q65 27 50 27 Q35 27 23 40 Z" fill="' + r.hair + '"/>';
+    if (r.style === 1) top = '<circle cx="50" cy="10" r="8.5" fill="' + r.hair + '"/><rect x="39" y="7" width="22" height="4" rx="2" fill="#D9A441" transform="rotate(-8 50 9)"/><path d="M23 42 Q23 18 50 17 Q77 18 77 42 Q69 28 50 28 Q31 28 23 42 Z" fill="' + r.hair + '"/>';
+    if (r.style === 2) top = '<path d="M23 43 Q22 16 52 15 Q79 16 77 40 Q64 25 43 29 Q30 32 23 43 Z" fill="' + r.hair + '"/><path d="M30 27 Q48 18 68 27" stroke="#FFFFFF" stroke-width="2" opacity=".18" fill="none" stroke-linecap="round"/>';
+    if (r.style === 3) top = '<path d="M24 38 Q25 17 50 16 Q75 17 76 38 Q64 27 50 27 Q36 27 24 38 Z" fill="' + r.hair + '"/>';
+    if (r.style === 4) top = '<path d="M22 44 Q20 14 50 13 Q80 14 78 44 L70 34 L63 43 L55 32 L47 43 L39 32 L31 43 Z" fill="' + r.hair + '"/><path d="M24 38 Q20 50 25 56 L32 50 Q28 43 30 35 Z M76 38 Q80 50 75 56 L68 50 Q72 43 70 35 Z" fill="' + r.hair + '"/>';
+    if (r.style === 5) top = '<path d="M23 43 Q22 16 50 15 Q78 16 77 43 Q68 27 50 27 Q32 27 23 43 Z" fill="' + r.hair + '"/><circle cx="71" cy="25" r="4.5" fill="#E63946"/>';
+  }
+
+  if (oldMale) {
+    if (r.style === 0 || r.style === 3) {
+      top = '<path d="M23 48 Q20 30 31 22 L35 34 Q29 42 30 54 Z M77 48 Q80 30 69 22 L65 34 Q71 42 70 54 Z" fill="' + r.hair + '"/>';
+    } else if (r.style === 1) {
+      top = '<circle cx="50" cy="10" r="8" fill="' + r.hair + '"/><rect x="40" y="7" width="20" height="3.6" rx="1.8" fill="#8A6D4B" transform="rotate(-7 50 9)"/><path d="M24 42 Q25 18 50 17 Q75 18 76 42 Q66 28 50 28 Q34 28 24 42 Z" fill="' + r.hair + '"/>';
+    } else if (r.style === 2) {
+      top = '<path d="M23 45 Q21 15 52 14 Q80 15 77 42 Q65 25 42 29 Q29 32 23 45 Z" fill="' + r.hair + '"/>';
+    } else if (r.style === 4) {
+      top = '<path d="M22 44 Q18 13 50 12 Q82 13 78 44 L69 33 L61 42 L52 31 L43 42 L34 32 L27 42 Z" fill="' + r.hair + '"/>';
+    } else {
+      top = '<path d="M23 46 Q22 18 50 16 Q78 18 77 46 Q70 29 58 31 Q64 37 61 34 Q50 25 39 31 Q29 34 23 46 Z" fill="' + r.hair + '"/><path d="M24 40 Q18 60 25 72 L33 64 Q28 50 30 38 Z M76 40 Q82 60 75 72 L67 64 Q72 50 70 38 Z" fill="' + r.hair + '"/>';
+    }
+    const mustache = '<path d="M50 56 Q42 52 35 57 Q42 62 50 59 Q58 62 65 57 Q58 52 50 56 Z" fill="' + r.hair + '"/>';
+    if (r.style === 0) beard = '<path d="M29 50 Q31 82 50 99 Q69 82 71 50 Q63 67 50 65 Q37 67 29 50 Z" fill="' + r.hair + '"/>' + mustache;
+    if (r.style === 1) beard = '<path d="M27 49 Q26 78 50 90 Q74 78 73 49 Q64 66 50 64 Q36 66 27 49 Z" fill="' + r.hair + '"/>' + mustache;
+    if (r.style === 2) beard = '<path d="M29 50 Q32 76 44 94 L50 78 L56 94 Q68 76 71 50 Q63 66 50 64 Q37 66 29 50 Z" fill="' + r.hair + '"/>' + mustache;
+    if (r.style === 3) beard = '<path d="M40 63 Q50 72 60 63 Q58 82 50 88 Q42 82 40 63 Z" fill="' + r.hair + '"/>' + mustache;
+    if (r.style === 4) beard = '<path d="M36 52 Q38 80 50 98 Q62 80 64 52 Q57 65 50 64 Q43 65 36 52 Z" fill="' + r.hair + '"/><path d="M41 74 Q50 79 59 74 M44 86 Q50 90 56 86" stroke="#B8AE9D" stroke-width="2.4" fill="none" stroke-linecap="round"/>' + mustache;
+    if (r.style === 5) beard = '<path d="M28 49 Q27 74 36 88 Q40 78 45 90 Q50 80 55 90 Q60 78 64 88 Q73 74 72 49 Q63 66 50 64 Q37 66 28 49 Z" fill="' + r.hair + '"/>' + mustache;
+  }
+
+  if (oldFemale) {
+    if (r.style === 1) back = '<circle cx="76" cy="34" r="10" fill="' + r.hair + '"/>';
+    if (r.style === 2) back = '<path d="M22 34 Q14 66 25 80 L37 74 Q30 54 32 39 Z M78 34 Q86 66 75 80 L63 74 Q70 54 68 39 Z" fill="' + r.hair + '"/>';
+    if (r.style === 3) back = '<circle cx="20" cy="48" r="7" fill="' + r.hair + '"/><circle cx="19" cy="61" r="6" fill="' + r.hair + '"/><circle cx="20" cy="73" r="5" fill="' + r.hair + '"/><circle cx="21" cy="83" r="3" fill="#7FB8A4"/>';
+    top = '<path d="M23 45 Q22 16 50 15 Q78 16 77 45 Q70 28 59 30 Q65 37 62 33 Q53 24 43 30 Q33 25 29 37 Q26 31 23 45 Z" fill="' + r.hair + '"/>';
+    if (r.style === 0) top += '<circle cx="50" cy="11" r="10" fill="' + r.hair + '"/><circle cx="50" cy="11" r="3.6" fill="#7FB8A4"/>';
+    if (r.style === 1) top += '<circle cx="76" cy="34" r="4" fill="#C98A9B"/>';
+    if (r.style === 4) top = '<path d="M21 46 Q19 12 50 11 Q81 12 79 46 Q68 29 50 29 Q32 29 21 46 Z" fill="' + r.outfit + '"/><path d="M24 39 Q50 24 76 39" stroke="#FFF6E5" stroke-width="3" fill="none" opacity=".75"/><circle cx="76" cy="35" r="6" fill="' + r.outfit + '"/><path d="M76 40 Q84 52 80 64 L73 58 Q75 48 72 41 Z" fill="' + r.outfit + '"/>';
+    if (r.style === 5) top += '<circle cx="28" cy="17" r="9" fill="' + r.hair + '"/><circle cx="72" cy="17" r="9" fill="' + r.hair + '"/><circle cx="28" cy="17" r="3.4" fill="#C98A9B"/><circle cx="72" cy="17" r="3.4" fill="#C98A9B"/>';
+  }
+
+  if (youngMale) {
+    if (r.accessory === 0) accessory = '<path d="M24 34 Q50 22 76 34 L76 27 Q50 15 24 27 Z" fill="#E63946"/><circle cx="50" cy="27" r="4" fill="#FFF6E5"/><path d="M75 30 Q86 38 84 52 L77 47 Q78 38 72 33 Z" fill="#E63946"/>';
+    if (r.accessory === 1) accessory = '<path d="M66 24 Q78 10 90 8 Q86 24 70 30 Z" fill="#7FB8A4" stroke="#3E7C66"/><path d="M68 27 Q78 18 87 11" stroke="#3E7C66" stroke-width="2" fill="none"/>';
+    if (r.accessory === 2) accessory = '<path d="M39 18 L42 7 L48 14 L50 5 L53 14 L59 7 L61 18 Q50 21 39 18 Z" fill="#D9A441" stroke="#B9832F"/>';
+    if (r.accessory === 3) accessory = '<path d="M68 24 Q84 8 90 4 Q88 20 73 30 Z" fill="#93B8E8"/><path d="M70 27 Q80 16 88 7" stroke="#5B7FB8" stroke-width="2" fill="none"/>';
+    if (r.accessory === 4) accessory = '<polygon points="70,12 72,18 78,18 73,22 75,28 70,24 65,28 67,22 62,18 68,18" fill="#D9A441" stroke="#B9832F"/>';
+    if (r.accessory === 5) accessory = '<ellipse cx="50" cy="6" rx="16" ry="4.5" fill="none" stroke="#D9A441" stroke-width="3"/>';
+  }
+  if (youngFemale) {
+    if (r.accessory === 0) accessory = '<path d="M40 18 L43 8 L48 15 L50 6 L53 15 L58 8 L60 18 Q50 21 40 18 Z" fill="#D9A441" stroke="#B9832F"/>';
+    if (r.accessory === 1) accessory = '<g transform="translate(70 26)">' + [0,72,144,216,288].map((a) => '<ellipse cx="0" cy="-5" rx="3.4" ry="5" fill="#F7B8C9" transform="rotate(' + a + ')"/>').join("") + '<circle r="3" fill="#D9A441"/></g>';
+    if (r.accessory === 2) accessory = '<g transform="translate(30 24)"><path d="M0 0 L-11 -6 Q-13 3 -11 8 Z M0 0 L11 -6 Q13 3 11 8 Z" fill="#E63946"/><circle r="3.4" fill="#B91F30"/></g>';
+    if (r.accessory === 3) accessory = '<g transform="translate(68 20) rotate(28)"><rect x="-1.4" y="-12" width="2.8" height="24" rx="1.4" fill="#D9A441"/><circle cy="-13" r="4" fill="#7FB8A4"/><circle cx="5" cy="-8" r="2.6" fill="#F2A7B8"/></g>';
+    if (r.accessory === 4) accessory = '<path d="M28 25 L24 6 L43 16 Z" fill="' + r.hair + '"/><path d="M72 25 L76 6 L57 16 Z" fill="' + r.hair + '"/><path d="M30 20 L28 11 L38 16 Z" fill="#F7B8C9"/><path d="M70 20 L72 11 L62 16 Z" fill="#F7B8C9"/>';
+    if (r.accessory === 5) accessory = '<ellipse cx="50" cy="7" rx="16" ry="4.5" fill="none" stroke="#D9A441" stroke-width="3"/>';
+  }
+  if (oldMale) {
+    if (r.accessory === 0) glasses = '<g fill="rgba(255,255,255,.14)" stroke="#6B4A2F" stroke-width="2.4"><circle cx="39" cy="47" r="10"/><circle cx="61" cy="47" r="10"/><path d="M49 46 Q50 44 51 46" fill="none"/></g>';
+    if (r.accessory === 1) accessory = '<circle cx="84" cy="74" r="7" fill="#C7A65C"/><circle cx="84" cy="86" r="9.5" fill="#D9A441"/><rect x="81" y="63" width="6" height="6" rx="2" fill="#8A6D4B"/>';
+    if (r.accessory === 2) accessory = '<path d="M87 34 Q94 28 89 21 Q82 24 85 32 L84 97" stroke="#8A6D4B" stroke-width="4" fill="none" stroke-linecap="round"/>';
+    if (r.accessory === 3) accessory = '<path d="M28 27 Q50 6 72 27 Z" fill="#E8C87A"/><ellipse cx="50" cy="28" rx="36" ry="8" fill="#EFD28A" stroke="#C7A65C" stroke-width="2"/>';
+    if (r.accessory === 4) accessory = '<path d="M31 22 Q18 14 20 3 Q32 7 38 17 Z" fill="#7FB8A4" stroke="#3E7C66"/>';
+    if (r.accessory === 5) accessory = '<ellipse cx="50" cy="6" rx="16" ry="4.5" fill="none" stroke="#D9A441" stroke-width="3"/>';
+  }
+  if (oldFemale) {
+    if (r.accessory === 0) glasses = '<g fill="rgba(255,255,255,.14)" stroke="#7A5C4E" stroke-width="2.3"><circle cx="39" cy="47" r="10"/><circle cx="61" cy="47" r="10"/><path d="M49 46 Q50 44 51 46" fill="none"/></g>';
+    if (r.accessory === 1) accessory = '<g transform="translate(68 19) rotate(28)"><rect x="-1.4" y="-11" width="2.8" height="22" rx="1.4" fill="#7FB8A4"/><circle cy="-12" r="4" fill="#A8D8C8"/><circle cx="5" cy="-7" r="2.4" fill="#FFF6E5"/></g>';
+    if (r.accessory === 2) accessory = '<circle cx="22" cy="58" r="3.2" fill="#FFF6E5" stroke="#D9C7A7"/><circle cx="78" cy="58" r="3.2" fill="#FFF6E5" stroke="#D9C7A7"/><g transform="translate(69 25)">' + [0,72,144,216,288].map((a) => '<ellipse cx="0" cy="-4" rx="2.8" ry="4.2" fill="#E8B8C6" transform="rotate(' + a + ')"/>').join("") + '<circle r="2.5" fill="#D9A441"/></g>';
+    if (r.accessory === 3) accessory = '<g transform="translate(72 28)"><path d="M0 0 L-9 -5 Q-11 3 -9 7 Z M0 0 L9 -5 Q11 3 9 7 Z" fill="#C98A9B"/><circle r="3" fill="#A86B7C"/></g>';
+    if (r.accessory === 4) accessory = '<g transform="translate(30 25)">' + [0,72,144,216,288].map((a) => '<ellipse cx="0" cy="-4.4" rx="3" ry="4.6" fill="#D8A7B8" transform="rotate(' + a + ')"/>').join("") + '<circle r="2.7" fill="#C7A65C"/></g>';
+    if (r.accessory === 5) accessory = '<ellipse cx="50" cy="6" rx="16" ry="4.5" fill="none" stroke="#D9A441" stroke-width="3"/>';
+  }
+
+  const eyeRx = panic ? 5.8 : youngFemale ? 5.2 : old ? 4.4 : 4.8;
+  const eyeRy = panic ? 7.4 : youngFemale ? 6.8 : old ? 5.4 : 6.2;
   const eyes = dizzy
     ? '<g stroke="#3B2A2A" stroke-width="2.6" stroke-linecap="round"><path d="M34 42 L44 52 M44 42 L34 52"/><path d="M56 42 L66 52 M66 42 L56 52"/></g>'
     : happy
     ? '<g stroke="#3B2A2A" stroke-width="3" stroke-linecap="round" fill="none"><path d="M33 48 Q39 40 45 48"/><path d="M55 48 Q61 40 67 48"/></g>'
-    : '<ellipse cx="39" cy="47" rx="' + (panic ? 6 : 5.2) + '" ry="' + (panic ? 7.6 : 6.8) + '" fill="#33231F"/><ellipse cx="61" cy="47" rx="' + (panic ? 6 : 5.2) + '" ry="' + (panic ? 7.6 : 6.8) + '" fill="#33231F"/><circle cx="40.8" cy="44" r="2" fill="#fff"/><circle cx="62.8" cy="44" r="2" fill="#fff"/><circle cx="37.4" cy="50" r="1.1" fill="#fff"/><circle cx="59.4" cy="50" r="1.1" fill="#fff"/><path d="M33 41 Q31 38 29 38 M67 41 Q69 38 71 38" stroke="#33231F" stroke-width="2" stroke-linecap="round" fill="none"/>';
-  const mouth = panic ? '<ellipse cx="50" cy="60" rx="4" ry="5" fill="#A64A52"/>'
+    : '<ellipse cx="39" cy="47" rx="' + eyeRx + '" ry="' + eyeRy + '" fill="#33231F"/><ellipse cx="61" cy="47" rx="' + eyeRx + '" ry="' + eyeRy + '" fill="#33231F"/><circle cx="40.7" cy="44.2" r="1.8" fill="#fff"/><circle cx="62.7" cy="44.2" r="1.8" fill="#fff"/>'
+      + (youngFemale ? '<path d="M33 41 Q31 38 29 38 M67 41 Q69 38 71 38" stroke="#33231F" stroke-width="2" stroke-linecap="round" fill="none"/>' : "")
+      + (old ? '<path d="M32 40 Q39 37 46 40 M54 40 Q61 37 68 40" stroke="#A79E90" stroke-width="1.7" fill="none" stroke-linecap="round"/>' : "");
+  const browColor = old ? "#B8AE9D" : r.hair;
+  const browWidth = youngMale ? 3.4 : oldMale ? 4 : youngFemale ? 2.2 : 2.5;
+  const brows = dizzy ? "" : '<path d="M32 39 Q39 ' + (youngMale ? 35.5 : 36.5) + ' 46 39 M54 39 Q61 ' + (youngMale ? 35.5 : 36.5) + ' 68 39" stroke="' + browColor + '" stroke-width="' + browWidth + '" fill="none" stroke-linecap="round"/>';
+  const mouth = oldMale && r.style !== 3 ? ""
+    : panic ? '<ellipse cx="50" cy="60" rx="4" ry="5" fill="#A64A52"/>'
     : dizzy ? '<path d="M44 61 Q47 58 50 61 Q53 64 56 61" stroke="#A64A52" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
     : happy ? '<path d="M43 58 Q50 66 57 58 Q50 61 43 58 Z" fill="#A64A52"/>'
     : '<path d="M46 59 Q50 62.5 54 59" stroke="#C05B64" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
-  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100" role="img" aria-label="Nhân vật chibi" style="display:block;margin:auto">'
-    + extra + back
-    + '<path d="M50 66 L30 98 Q50 104 70 98 Z" fill="' + r.outfit + '"/>'
+  const blushOpacity = youngFemale ? .75 : oldFemale ? .36 : youngMale ? .2 : 0;
+  const blush = blushOpacity ? '<ellipse cx="33" cy="55" rx="6.5" ry="4" fill="#FF9DB0" opacity="' + blushOpacity + '"/><ellipse cx="67" cy="55" rx="6.5" ry="4" fill="#FF9DB0" opacity="' + blushOpacity + '"/>' : "";
+  const wrinkles = old
+    ? '<g stroke="#C9A184" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"><path d="M38 33 Q50 30 62 33"/><path d="M33 54 Q39 57 45 54 M55 54 Q61 57 67 54"/>'
+      + (oldFemale ? '<path d="M36 58 Q39 63 43 64 M64 58 Q61 63 57 64"/>' : "") + '</g>'
+    : "";
+  const nose = old || youngMale ? '<path d="M50 51 Q48.5 55 50.5 56" stroke="#D69A7A" stroke-width="1.7" fill="none" stroke-linecap="round"/>' : "";
+
+  return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 100 100" role="img" aria-label="Nhân vật" style="display:block;margin:auto">'
+    + extraSvg + back
+    + '<path d="M50 66 L29 98 Q50 104 71 98 Z" fill="' + r.outfit + '"/>'
     + '<path d="M50 66 L40 82 L50 90 L60 82 Z" fill="#FFF6E5"/>'
     + '<path d="M38 92 Q50 97 62 92 L64 98 Q50 103 36 98 Z" fill="#D9A441" opacity=".85"/>'
     + '<path d="M31 74 Q18 84 22 94 Q30 92 36 82 Z M69 74 Q82 84 78 94 Q70 92 64 82 Z" fill="' + r.outfit + '" opacity=".9"/>'
+    + '<circle cx="24" cy="47" r="6" fill="' + r.skin + '"/><circle cx="76" cy="47" r="6" fill="' + r.skin + '"/>'
     + '<circle cx="50" cy="44" r="27" fill="' + r.skin + '"/>'
-    + '<ellipse cx="33" cy="55" rx="6.5" ry="4" fill="#FF9DB0" opacity=".75"/><ellipse cx="67" cy="55" rx="6.5" ry="4" fill="#FF9DB0" opacity=".75"/>'
-    + '<path d="M23 44 Q22 16 50 15 Q78 16 77 44 Q70 28 60 30 Q66 38 64 34 Q54 24 44 30 Q34 24 30 36 Q26 30 23 44 Z" fill="' + r.hair + '"/>'
-    + top + accessory + eyes + mouth + '</svg>';
+    + blush + wrinkles + top + beard + eyes + brows + nose + mouth + accessory + glasses + '</svg>';
 }
 
 /* ---------- profile, coins, rank, quests ---------- */
@@ -835,7 +949,8 @@ const inviteId = hashParams.get("invite") || params.get("invite") || pathInvite 
 let ws = null, roomCode = "", serverState = null, localMode = false;
 let intentionalClose = false, reconnectTimer = null, createSettings = null;
 let reconnectAttempts = 0, pingTimer = null;
-let emoteBubbles = new Map(), holderSince = 0, wasHolding = false;
+let speechBubbles = new Map(), lastHolderIds = new Set(), lastPhase = "";
+let holderSince = 0, wasHolding = false;
 let lastResult = null, joinedViaPrivateRoom = false;
 
 function isBadName(name) {
@@ -882,6 +997,7 @@ function connect(code, settings, isPrivate) {
     return toast("Bản mở trực tiếp từ file chưa chơi online được. Hãy deploy lên Cloudflare hoặc bấm Chơi với máy.");
   }
   stopLocal();
+  speechBubbles.clear(); lastHolderIds.clear(); lastPhase = "";
   intentionalClose = false;
   roomCode = code.toUpperCase();
   createSettings = settings || null;
@@ -950,36 +1066,206 @@ function playerName(state, id) {
   const p = state && state.players.find((x) => x.id === id);
   return p ? p.name : "Người chơi";
 }
+
+const BUBBLE_LINES = {
+  passFrom: [
+    ["Nhận lấy! 👟", "Cho nè! 🔥", "Bay đi nào!"],
+    ["Nhận lấy! 🌸", "Cho nè! Hihi!", "Bay đi nào! ❤️"],
+    ["Nhận lấy nè! Khụ khụ!", "Cho con đó!", "Bay đi nào!"],
+    ["Nhận lấy nè con!", "Cho con đó! 🌸", "Bay đi nào!"],
+  ],
+  receive: [
+    ["😱 Á á!", "Đừng chuyền tôi!", "Cứu với!"],
+    ["😱 Á á!", "Đừng chuyền tôi!", "Cứu với! 🌸"],
+    ["Khụ khụ! Bom à?", "Đừng chuyền lão!", "Cứu lão với!"],
+    ["Ôi chao!", "Đừng chuyền bà!", "Cứu bà với!"],
+  ],
+  clutch: [
+    ["⚡ Sát nút!", "Suýt nữa! 😂", "Hihi!"],
+    ["⚡ Sát nút!", "Hihi! Suýt nữa!", "May quá! ❤️"],
+    ["Khụ! Sát nút!", "Suýt nữa thì...", "Hú hồn!"],
+    ["Ôi chao, sát nút!", "Hú hồn à!", "May quá!"],
+  ],
+  explosion: [
+    ["💥 Áaaa!", "Bùm rồi..."],
+    ["💥 Áaaa!", "Huhu..."],
+    ["Khụ... bùm!", "💥 Ôi chao!"],
+    ["Ôi chao... bùm!", "💥 Áaaa!"],
+  ],
+  fake: [
+    ["🎭 Bom giả hả?!", "Hihi! Hú hồn!"],
+    ["🎭 Bom giả hả?!", "Hihi! May quá! ❤️"],
+    ["Bom giả à? Khụ khụ!", "Hú hồn!"],
+    ["Bom giả à con?", "Ôi chao, hú hồn!"],
+  ],
+  shield: [
+    ["🛡️ Khiên cứu ta!", "May quá!"],
+    ["🛡️ Khiên cứu mình!", "May quá! ❤️"],
+    ["🛡️ Khiên cứu lão!", "Khụ khụ, may quá!"],
+    ["🛡️ Khiên cứu bà!", "Ôi chao, may quá!"],
+  ],
+  twin: [
+    ["💞 Bom đôi!", "Thêm quả nữa!"],
+    ["💞 Bom đôi!", "Hai quả luôn hả?!"],
+    ["💞 Bom đôi à?", "Khụ khụ, hai quả!"],
+    ["💞 Bom đôi à con?", "Ôi chao, hai quả!"],
+  ],
+  twinCompanion: [
+    ["😱 Thêm quả nữa?!", "Cứu với!"],
+    ["😱 Thêm quả nữa?!", "Đừng chuyền tôi!"],
+    ["Khụ khụ! Quả nữa à?", "Cứu lão với!"],
+    ["Ôi chao! Quả nữa à?", "Cứu bà với!"],
+  ],
+  trapHit: [
+    ["🧊 Dính bẫy rồi!", "Cứu với!"],
+    ["🧊 Dính bẫy rồi!", "Lạnh quá!"],
+    ["🧊 Dính bẫy rồi! Khụ khụ!", "Cứu lão với!"],
+    ["🧊 Dính bẫy rồi con ơi!", "Cứu bà với!"],
+  ],
+  skillReverse: [
+    ["↩️ Trả lại nè!", "Đảo chiều!"],
+    ["↩️ Trả lại nè! Hihi!", "Đảo chiều! 🌸"],
+    ["↩️ Trả lại nè con!", "Đảo chiều! Khụ khụ!"],
+    ["↩️ Trả lại nè con!", "Đảo chiều!"],
+  ],
+  skillSwap: [
+    ["🔀 Tráo thân!", "Đổi chỗ nè!"],
+    ["🔀 Tráo thân! Hihi!", "Đổi chỗ nè! 🌸"],
+    ["🔀 Tráo thân! Khụ khụ!", "Đổi chỗ nè con!"],
+    ["🔀 Tráo thân!", "Đổi chỗ nè con!"],
+  ],
+  skillTrap: [
+    ["🪤 Hihi...", "Gài bẫy xong!"],
+    ["🪤 Hihi...", "Gài bẫy xong! 🌸"],
+    ["🪤 Khụ khụ...", "Gài bẫy xong!"],
+    ["🪤 Hihi...", "Gài bẫy xong nè!"],
+  ],
+  win: [
+    ["🏆 Thắng rồi!", "Hihi! Vô địch!"],
+    ["🏆 Thắng rồi! ❤️", "Hihi! Vô địch!"],
+    ["🏆 Khụ khụ, lão thắng!", "Lão vô địch!"],
+    ["🏆 Bà thắng rồi nè!", "Bà vô địch! 🌸"],
+  ],
+  guess: [
+    ["Đoán người này thắng!", "Tin người này!"],
+    ["Đoán người này thắng! 🌸", "Tin người này! ❤️"],
+    ["Lão đoán người này thắng!", "Tin con này!"],
+    ["Bà đoán người này thắng!", "Tin con này! 🌸"],
+  ],
+  reconnected: [
+    ["Mình về rồi!", "Tiếp tục nào!"],
+    ["Mình về rồi! 🌸", "Tiếp tục nào!"],
+    ["Lão về rồi! Khụ khụ!", "Tiếp tục nào!"],
+    ["Bà về rồi nè!", "Tiếp tục nào con!"],
+  ],
+  thanks: [
+    ["Cảm ơn bạn! ❤️", "Vào chơi nào!"],
+    ["Cảm ơn bạn! 🌸", "Vào chơi nào! ❤️"],
+    ["Cảm ơn con! Khụ khụ!", "Vào chơi nào!"],
+    ["Cảm ơn con! 🌸", "Vào chơi nào!"],
+  ],
+  wind: [
+    ["🌪️ Gió đâu ra vậy?", "Á á!"],
+    ["🌪️ Gió đâu ra vậy?", "Bay mất! 🌸"],
+    ["🌪️ Gió lớn quá! Khụ khụ!", "Ái chà!"],
+    ["🌪️ Gió lớn quá con ơi!", "Ôi chao!"],
+  ],
+  petals: [
+    ["🌸 Hoa đẹp quá!", "Mờ mắt rồi!"],
+    ["🌸 Hoa đẹp quá!", "Đẹp quá đi! ❤️"],
+    ["🌸 Hoa đào kìa!", "Khụ khụ, mờ mắt rồi!"],
+    ["🌸 Hoa đào đẹp quá!", "Đẹp quá con ơi!"],
+  ],
+  lightning: [
+    ["⚡ Tê tay rồi!", "Cứu với!"],
+    ["⚡ Tê tay rồi!", "Á á!"],
+    ["⚡ Tê tay rồi! Khụ khụ!", "Cứu lão với!"],
+    ["⚡ Tê tay rồi con ơi!", "Cứu bà với!"],
+  ],
+  moon: [
+    ["🌙 Chậm lại nào...", "Buồn ngủ quá!"],
+    ["🌙 Chậm lại nào...", "Mắt díu rồi! 🌸"],
+    ["🌙 Chậm thôi con...", "Khụ khụ, buồn ngủ!"],
+    ["🌙 Chậm thôi con...", "Bà buồn ngủ rồi!"],
+  ],
+};
+const BOMB_RECEIVE_LINES = {
+  ice: ["🧊 Lạnh quá!", "🧊 Lạnh quá!", "🧊 Lạnh run người!", "🧊 Lạnh quá con ơi!"],
+  gold: ["🌟 Bom vàng kìa!", "🌟 Bom vàng kìa!", "🌟 Vàng kìa con!", "🌟 Vàng kìa con!"],
+  fire: ["🔥 Nóng quá!", "🔥 Nóng quá!", "🔥 Nóng quá trời!", "🔥 Nóng quá con ơi!"],
+  fake: ["🎁 Gì đây?", "🎁 Gì đây? 🌸", "🎁 Hộp gì đây?", "🎁 Gì đây con?"],
+  twin: ["💞 Hai quả luôn?", "💞 Hai quả luôn?", "💞 Hai quả à con?", "💞 Hai quả à con?"],
+};
+function playerKind(state, playerId) {
+  const player = state && state.players.find((p) => p.id === playerId);
+  return player ? Math.abs(Math.floor(Number(player.avatarSeed) || 0)) % 4 : 1;
+}
+function bubbleLine(context, state, playerId, bombType) {
+  const kind = playerKind(state, playerId);
+  if (context === "receive" && BOMB_RECEIVE_LINES[bombType]) {
+    return BOMB_RECEIVE_LINES[bombType][kind];
+  }
+  const lines = BUBBLE_LINES[context];
+  return lines ? choice(lines[kind]) : "😱";
+}
+function showBubble(playerId, text, ms) {
+  if (!playerId || !text) return;
+  const duration = ms || 2100;
+  const until = Date.now() + duration;
+  speechBubbles.set(playerId, { text, until });
+  setTimeout(() => {
+    const current = speechBubbles.get(playerId);
+    if (!current || current.until > Date.now()) return;
+    speechBubbles.delete(playerId);
+    const state = localMode ? localState : serverState;
+    if (state && !$("roomCard").classList.contains("hidden")) renderState(state);
+  }, duration + 60);
+}
+function contextualBubble(context, state, playerId, bombType, ms) {
+  showBubble(playerId, bubbleLine(context, state, playerId, bombType), ms);
+}
+function randomAliveId(state) {
+  const alive = state ? state.players.filter((p) => p.alive && !p.spectator) : [];
+  return alive.length ? choice(alive).id : null;
+}
 function handleEvent(msg) {
   const state = serverState;
   switch (msg.kind) {
     case "matchStart":
+      speechBubbles.clear(); lastHolderIds.clear(); lastPhase = "";
       $("resultModal").classList.add("hidden");
       setBanner("Trận bắt đầu! Đang giữ bom thì bấm vào người khác để chuyền.");
       logLine("Trận " + msg.matchNumber + " bắt đầu.");
       sfx.pass();
       break;
     case "pass":
+      contextualBubble("passFrom", state, msg.fromId, msg.bombType, 1800);
+      contextualBubble("receive", state, msg.toId, msg.bombType, 1900);
       if (msg.fromId === profile.id || msg.toId === profile.id) sfx.pass();
       if (msg.toId === profile.id) { setBanner("Bom đang ở chỗ bạn! Chuyền nhanh đi!"); if (navigator.vibrate) navigator.vibrate(60); }
       break;
     case "clutch":
+      contextualBubble("clutch", state, msg.playerId, null, 2100);
       setBanner("⚡ SÁT NÚT! " + (msg.message || ""));
       logLine("⚡ " + (msg.message || "Chuyền sát nút!"));
       break;
     case "explosion":
+      contextualBubble("explosion", state, msg.playerId, msg.bombType, 2400);
       sfx.boom(); boomEffect(false);
       if (navigator.vibrate) navigator.vibrate([90, 40, 140]);
       setBanner("💥 Bom nổ! " + playerName(state, msg.playerId) + " bị loại.");
       logLine("💥 " + playerName(state, msg.playerId) + " bị bom nổ loại khỏi trận.");
       break;
     case "fakeBomb":
+      contextualBubble("fake", state, msg.playerId, null, 2400);
       sfx.pop(); boomEffect(true);
       if (navigator.vibrate) navigator.vibrate([35, 35, 35]);
       setBanner("🎭 BOM GIẢ! " + playerName(state, msg.playerId) + " thoát nạn, bom mới đã xuất hiện!");
       logLine("🎭 Bom giả nổ hụt, " + playerName(state, msg.playerId) + " không bị loại.");
       break;
     case "twinBomb":
+      contextualBubble("twin", state, msg.playerId, null, 2200);
+      contextualBubble("twinCompanion", state, msg.companionId, null, 2200);
       sfx.skill();
       setBanner("💞 BOM ĐÔI! Một quả bom nữa vừa vào sân!");
       logLine("💞 Bom đôi xuất hiện, sân có thêm một quả bom.");
@@ -989,20 +1275,26 @@ function handleEvent(msg) {
         + " giây (" + msg.humans + " người thật, thiếu sẽ có máy lấp chỗ).");
       break;
     case "shieldSaved":
+      contextualBubble("shield", state, msg.playerId, null, 2400);
       setBanner("🛡️ Khiên Tiên cứu " + playerName(state, msg.playerId) + "!");
       logLine("🛡️ " + playerName(state, msg.playerId) + " được Khiên Tiên cứu.");
       break;
     case "skill": {
       const skill = SKILLS[msg.skill];
+      contextualBubble(msg.skill === "reverse" ? "skillReverse"
+        : msg.skill === "swap" ? "skillSwap" : "skillTrap", state, msg.playerId, null, 2100);
       sfx.skill();
       if (msg.playerId === profile.id && navigator.vibrate) navigator.vibrate(45);
       logLine("✨ " + playerName(state, msg.playerId) + " dùng " + (skill ? skill.name : "kỹ năng") + ".");
       break;
     }
     case "trapHit":
+      contextualBubble("trapHit", state, msg.playerId, null, 2200);
       logLine("🪤 " + playerName(state, msg.playerId) + " dính bẫy, bị đóng băng!");
       break;
     case "randomEvent":
+      contextualBubble(msg.event, state,
+        msg.event === "lightning" ? msg.playerId : randomAliveId(state), null, 2200);
       setBanner(msg.message || "Sự kiện bất ngờ!");
       logLine("🌪️ " + (msg.message || ""));
       if (msg.event === "petals") {
@@ -1010,22 +1302,20 @@ function handleEvent(msg) {
         setTimeout(() => $("arena").classList.remove("petals-blur"), 3000);
       }
       break;
-    case "emote":
-      emoteBubbles.set(msg.playerId, { text: msg.emote, until: Date.now() + 2200 });
-      if (serverState) renderState(serverState);
-      setTimeout(() => { if (serverState) renderState(serverState); }, 2300);
-      break;
     case "quit":
       logLine("🚪 " + playerName(state, msg.playerId) + " rời trận và bị trừ điểm.");
       break;
     case "inviteBonus":
+      contextualBubble("thanks", state, profile.id, null, 2200);
       addCoins(msg.coins || 30, "mời bạn bè");
       if (msg.message) logLine("🎁 " + msg.message);
       break;
     case "guessLocked":
+      contextualBubble("guess", state, profile.id, null, 2200);
       toast(msg.message);
       break;
     case "reconnected":
+      contextualBubble("reconnected", state, profile.id, null, 2200);
       toast(msg.message);
       break;
   }
@@ -1085,6 +1375,11 @@ function handleResult(result) {
     + '</b></div><b>' + row.points + " điểm</b></div>").join("");
   $("resultModal").classList.remove("hidden");
   if (iWon || teamWon) sfx.win(); else sfx.boom();
+  if (result.winnerId) contextualBubble("win", serverState, result.winnerId, null, 3200);
+  else if (result.mode === "team" && serverState) {
+    serverState.players.filter((p) => p.alive && p.team === result.winnerTeam)
+      .forEach((p) => contextualBubble("win", serverState, p.id, null, 3200));
+  }
   logLine("🏁 Trận kết thúc. " + $("resultTitle").textContent);
 }
 
@@ -1107,6 +1402,18 @@ function renderState(state) {
   const holding = state.bombs.some((b) => b.holderId === profile.id);
   if (holding && !wasHolding) holderSince = Date.now();
   wasHolding = holding;
+  const holderIds = new Set(state.bombs.map((bomb) => bomb.holderId));
+  if (state.phase === "playing") {
+    state.bombs.forEach((bomb) => {
+      const current = speechBubbles.get(bomb.holderId);
+      if ((!lastHolderIds.has(bomb.holderId) || lastPhase !== "playing")
+          && (!current || current.until <= Date.now())) {
+        contextualBubble("receive", state, bomb.holderId, bomb.type, 1900);
+      }
+    });
+  }
+  lastHolderIds = holderIds;
+  lastPhase = state.phase;
 
   if (state.phase === "waiting") {
     const humans = state.players.filter((p) => !p.isBot).length;
@@ -1144,7 +1451,7 @@ function renderState(state) {
     const x = 50 + Math.cos(angle) * 40;
     const y = 50 + Math.sin(angle) * 36;
     const bomb = state.bombs.find((b) => b.holderId === player.id);
-    const bubble = emoteBubbles.get(player.id);
+    const bubble = speechBubbles.get(player.id);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "seat"
@@ -1157,7 +1464,9 @@ function renderState(state) {
     btn.style.top = y + "%";
     if (seated.length > 12) btn.style.width = "64px";
     const expression = bomb ? "panic" : !player.alive && state.phase === "playing" ? "dizzy" : "normal";
-    btn.innerHTML = (bubble && bubble.until > Date.now() ? '<span class="emote-bubble">' + escapeHtml(bubble.text) + "</span>" : "")
+    const bubbleClass = "speech-bubble" + (y < 27 ? " below" : "")
+      + (x < 20 ? " edge-left" : x > 80 ? " edge-right" : "");
+    btn.innerHTML = (bubble && bubble.until > Date.now() ? '<span class="' + bubbleClass + '">' + escapeHtml(bubble.text) + "</span>" : "")
       + (bomb ? '<span class="bomb-badge">' + (BOMB_ICONS[bomb.type] || "💣") + "</span>" : "")
       + avatarSVG(player.avatarSeed, seated.length > 12 ? 44 : 56, expression)
       + '<div class="name">' + escapeHtml(player.name) + (player.id === profile.id ? " (bạn)" : "") + "</div>"
@@ -1223,24 +1532,39 @@ function startLocal() {
   intentionalClose = true;
   if (ws) { try { ws.close(); } catch {} ws = null; }
   stopLocal();
+  speechBubbles.clear(); lastHolderIds.clear(); lastPhase = "";
   localMode = true;
   joinedViaPrivateRoom = false;
   roomCode = "MAY";
   const pace = selectedPace();
   const botCount = pace === "tournament" ? 5 : 4;
-  const botNames = ["Mây Hồng", "Tiểu Long", "Bé Đào", "Sen Ngọc", "Rùa Xanh", "Hạc Tiên"];
+  const botNamePools = [
+    ["Tiểu Long", "A Phong", "Lâm Phong", "Tử Hạo", "Minh Khang", "Gia Bảo"],
+    ["Mây Hồng", "Bé Đào", "Sen Ngọc", "Tiểu Vy", "Ngọc Anh", "Mai Chi"],
+    ["Ông Hạc", "Lão Tiên", "Cụ Tùng", "Ông Bụt", "Lão Rùa", "Cụ Phong"],
+    ["Bà Sen", "Lão Bà", "Bà Mây", "Cụ Đào", "Bà Ngọc", "Cụ Mai"],
+  ];
   const players = [{ id: profile.id, name: profile.name, avatarSeed: profile.avatarSeed, skill: profile.skill,
     rankPoints: profile.rankPoints, isBot: false, connected: true, ready: true, alive: true, spectator: false,
     team: 0, frozenMs: 0, shieldUsed: false, skillUsed: false }];
-  botNames.slice(0, botCount).forEach((name, i) => {
+  const kindCounts = [0, 0, 0, 0];
+  kindCounts[Math.abs(Math.floor(Number(profile.avatarSeed) || 0)) % 4]++;
+  for (let i = 0; i < botCount; i++) {
+    const least = Math.min(...kindCounts);
+    const kind = choice([0, 1, 2, 3].filter((k) => kindCounts[k] === least));
+    kindCounts[kind]++;
+    const usedNames = new Set(players.map((player) => player.name));
+    const names = botNamePools[kind].filter((name) => !usedNames.has(name));
+    const seeds = SEEDS.free.filter((seed) => Math.abs(seed) % 4 === kind);
     const botRank = Math.floor(Math.random() * 700);
     const botSkills = Object.keys(SKILLS).filter((key) => skillUnlocked(key, botRank));
     players.push({
-      id: "local-bot-" + i, name, avatarSeed: choice(SEEDS.free), skill: choice(botSkills),
+      id: "local-bot-" + i, name: choice(names.length ? names : botNamePools[kind]),
+      avatarSeed: choice(seeds), skill: choice(botSkills),
       rankPoints: botRank, isBot: true, connected: true, ready: true, alive: true, spectator: false,
       team: 0, frozenMs: 0, shieldUsed: false, skillUsed: false,
     });
-  });
+  }
   localState = { code: "MAY", phase: "playing", mode: "classic", pace, isQuick: false,
     maxPlayers: players.length, hostId: profile.id,
     matchNumber: 1, tournamentTotal: pace === "tournament" ? 3 : 0, round: 1, players, bombs: [],
@@ -1291,7 +1615,10 @@ function localNewBomb(holderId, options = {}) {
     const holders = new Set(localState.bombs.map((item) => item.holderId));
     const candidates = localState.players.filter((player) => player.alive && !holders.has(player.id));
     if (candidates.length) {
-      localNewBomb(choice(candidates).id, { replace: false, forceType: "normal" });
+      const companionId = choice(candidates).id;
+      localNewBomb(companionId, { replace: false, forceType: "normal" });
+      contextualBubble("twin", localState, holderId, null, 2200);
+      contextualBubble("twinCompanion", localState, companionId, null, 2200);
       logLine("💞 Bom đôi xuất hiện, sân có thêm một quả bom.");
       setBanner("💞 BOM ĐÔI! Một quả bom nữa vừa vào sân!");
     }
@@ -1334,11 +1661,17 @@ function localPass(from, to, bombArg) {
   bomb.holdSince = Date.now();
   bomb.botHoldMs = localState.pace === "fast" ? 450 + Math.random() * 1050 : 700 + Math.random() * 1900;
   if (bomb.type === "ice") to.frozenMs = Math.max(to.frozenMs || 0, 1800);
+  let trapHit = false;
   if (bomb.trapBy && bomb.trapBy !== to.id) {
     to.frozenMs = Math.max(to.frozenMs || 0, 1800);
     bomb.trapBy = null;
+    trapHit = true;
     logLine("🪤 " + to.name + " dính bẫy!");
   }
+  contextualBubble("passFrom", localState, from.id, bomb.type, 1800);
+  contextualBubble("receive", localState, to.id, bomb.type, 1900);
+  if (clutch) contextualBubble("clutch", localState, from.id, null, 2100);
+  if (trapHit) contextualBubble("trapHit", localState, to.id, null, 2200);
   sfx.pass();
   if (to.id === profile.id) {
     setBanner("Bom đang ở chỗ bạn! Chuyền nhanh đi!");
@@ -1361,6 +1694,7 @@ function localExplode(bombId) {
     return;
   }
   if (bomb.type === "fake") {
+    contextualBubble("fake", localState, holder.id, null, 2400);
     sfx.pop(); boomEffect(true);
     if (holder.id === profile.id) localStats.fakeSurvived++;
     logLine("🎭 Bom giả nổ hụt, " + holder.name + " không bị loại.");
@@ -1374,6 +1708,7 @@ function localExplode(bombId) {
   sfx.boom(); boomEffect(false);
   if (navigator.vibrate) navigator.vibrate([90, 40, 140]);
   if (holder.skill === "shield" && !holder.shieldUsed) {
+    contextualBubble("shield", localState, holder.id, null, 2400);
     holder.shieldUsed = true;
     logLine("🛡️ Khiên Tiên cứu " + holder.name + "!");
     setBanner("🛡️ Khiên Tiên cứu " + holder.name + "!");
@@ -1384,6 +1719,7 @@ function localExplode(bombId) {
     return;
   }
   holder.alive = false;
+  contextualBubble("explosion", localState, holder.id, bomb.type, 2400);
   logLine("💥 " + holder.name + " bị bom nổ loại khỏi trận.");
   setBanner("💥 Bom nổ! " + holder.name + " bị loại.");
   const alive = localState.players.filter((player) => player.alive);
@@ -1423,6 +1759,7 @@ function localFinish(winner) {
   $("resultStandings").innerHTML = "";
   $("resultModal").classList.remove("hidden");
   if (iWon) sfx.win();
+  if (winner) contextualBubble("win", localState, winner.id, null, 3200);
   renderState(localState);
 }
 function localAction(msg) {
@@ -1442,6 +1779,8 @@ function localAction(msg) {
     if (me.skill === "reverse") {
       const prev = localState.players.find((player) => player.id === bomb.prevHolderId && player.alive);
       localPass(me, prev || choice(targets), bomb);
+      contextualBubble("skillReverse", localState, profile.id, null, 2100);
+      renderState(localState);
     } else if (me.skill === "swap") {
       const target = choice(targets);
       bomb.prevHolderId = profile.id;
@@ -1449,15 +1788,15 @@ function localAction(msg) {
       bomb.holdSince = Date.now();
       target.frozenMs = Math.max(target.frozenMs || 0, bomb.type === "ice" ? 1800 : 800);
       logLine("🔀 Bạn tráo thân với " + target.name + "!");
+      contextualBubble("skillSwap", localState, profile.id, null, 2100);
+      contextualBubble("receive", localState, target.id, bomb.type, 1900);
       renderState(localState);
     } else if (me.skill === "trap") {
       bomb.trapBy = profile.id;
       logLine("🪤 Bạn đã gài bẫy vào quả bom.");
+      contextualBubble("skillTrap", localState, profile.id, null, 2100);
       renderState(localState);
     }
-  } else if (msg.type === "emote") {
-    emoteBubbles.set(profile.id, { text: msg.emote, until: Date.now() + 2200 });
-    renderState(localState);
   } else if (msg.type === "restart" || msg.type === "start") {
     startLocal();
   }
@@ -1669,6 +2008,7 @@ $("leaveBtn").onclick = () => {
   else if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "leave" }));
   if (ws) { try { ws.close(); } catch {} ws = null; }
   roomCode = ""; serverState = null;
+  speechBubbles.clear(); lastHolderIds.clear(); lastPhase = "";
   $("roomCard").classList.add("hidden");
   toast("Đã rời phòng.");
 };
@@ -1697,13 +2037,6 @@ $("shareResultBtn").onclick = async () => {
   if (navigator.share) { try { await navigator.share({ title: "Bomix", text, url: link }); } catch {} }
   else { const ok = await copyText(text); toast(ok ? "Đã sao chép kết quả để chia sẻ." : text); }
 };
-["😂","😱","❤️","🌸","👟","🔥","Nhận lấy!","Đừng chuyền tôi!","Cứu với!","Hihi!"].forEach((emote) => {
-  const btn = document.createElement("button");
-  btn.className = "emote-btn";
-  btn.textContent = emote;
-  btn.onclick = () => send({ type: "emote", emote });
-  $("emoteBar").appendChild(btn);
-});
 
 /* petals, heartbeat, frozen countdown refresh */
 (function petals() {
