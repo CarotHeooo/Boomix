@@ -701,20 +701,29 @@ export default {
       return stub.fetch(request);
     }
 
-    // Static game files. For HTML, inject absolute share URLs for this domain
-    // so Zalo / Messenger always show the Bomix name and bomb icon.
-    const response = await env.ASSETS.fetch(request);
+    // Static game files. Invite links use a clean path (/room/CODE/INVITER)
+    // so copied links pasted into Zalo / Messenger open the game reliably.
+    // Any unknown extensionless path also falls back to the game page instead
+    // of a blank or 404 screen.
+    const isInvitePath = /^\/(room|phong)\/[^/]+(?:\/[^/]+)?\/?$/.test(url.pathname);
+    let response = await env.ASSETS.fetch(request);
+    if (isInvitePath || (response.status === 404 && !/\.[a-z0-9]+$/i.test(url.pathname))) {
+      response = await env.ASSETS.fetch(new Request(url.origin + "/index.html", request));
+    }
     const contentType = response.headers.get("content-type") || "";
     if (contentType.includes("text/html")) {
       const origin = url.origin;
       let html = await response.text();
       html = html
-        .replaceAll("__OG_IMAGE__", origin + "/og-image.jpg?v=5")
-        .replaceAll("__OG_URL__", origin + "/")
+        .replaceAll("https://bomix.maxtnoob.workers.dev/og-image.jpg?v=7", origin + "/og-image.jpg?v=7")
+        .replace(/(<meta property="og:url" content=")[^"]*(")/, "$1" + origin + url.pathname + "$2")
+        .replaceAll("__OG_IMAGE__", origin + "/og-image.jpg?v=7")
+        .replaceAll("__OG_URL__", origin + url.pathname)
         .replaceAll("__SITE_ORIGIN__", origin);
       const headers = new Headers(response.headers);
       headers.set("cache-control", "no-cache");
-      return new Response(html, { status: response.status, headers });
+      headers.set("content-type", "text/html; charset=utf-8");
+      return new Response(html, { status: 200, headers });
     }
     return response;
   },
