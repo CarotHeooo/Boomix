@@ -6,16 +6,16 @@
 <title>Bomix</title>
 <meta name="description" content="Bomix: game truyền bom chibi online, tạo phòng mời bạn bè, giữ bom, chuyền nhanh và là người sống sót cuối cùng.">
 <meta name="theme-color" content="#7FB8A4">
-<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=7">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=7">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=8">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bomix">
 <meta property="og:title" content="Bomix">
 <meta property="og:description" content="Bomix: game truyền bom chibi, giữ bom, chuyền nhanh cho người khác và là người sống sót cuối cùng. Chơi ngay trên điện thoại.">
 <meta property="og:url" content="https://bomix.maxtnoob.workers.dev/">
-<meta property="og:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=7">
-<meta property="og:image:secure_url" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=7">
+<meta property="og:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=8">
+<meta property="og:image:secure_url" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=8">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bomix">
 <meta name="twitter:description" content="Bomix: game truyền bom chibi, giữ bom, chuyền nhanh cho người khác và là người sống sót cuối cùng. Chơi ngay trên điện thoại.">
-<meta name="twitter:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=7">
+<meta name="twitter:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=8">
 <style>
 :root{--mint:#BFE3D0;--jade:#7FB8A4;--deep:#2E7D5B;--cream:#FFF6E5;--brown:#3B2A2A;--red:#E63946;--darkred:#B91F30;--gold:#D9A441;--ink:#43302E;--muted:#8A7A6B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -246,6 +246,27 @@ input.code{font-size:18px;padding:9px 8px}
 @media(min-width:821px) and (orientation:portrait){
   .arena{height:min(48dvh,520px)}
 }
+/* v8: pace picker, QR invite, explosion effects, smoother touch */
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.pace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 9px}
+.pace-btn{border:3px solid #fff;background:#EAF6EF;border-radius:1rem;padding:8px 4px;font-weight:950;color:var(--deep);line-height:1.15}
+.pace-btn small{display:block;color:var(--muted);font-size:10px;font-weight:800;margin-top:2px}
+.pace-btn.active{background:#FFF1CF;border-color:var(--gold);box-shadow:0 6px 16px rgba(217,164,65,.35)}
+.action-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.skill-card{position:relative}
+.skill-card.locked{filter:grayscale(.65);opacity:.62}
+.skill-lock{position:absolute;right:4px;top:-7px;background:var(--brown);color:#fff;font-size:10px;font-weight:950;border-radius:999px;padding:2px 7px;border:2px solid #fff;white-space:nowrap}
+.room-actions{flex-wrap:nowrap}.room-actions .btn{padding:8px 10px;font-size:13px;white-space:nowrap}
+#qrCanvas{width:min(260px,72vw);height:auto;image-rendering:pixelated;background:#fff;border:8px solid #fff;border-radius:1rem;box-shadow:0 10px 28px rgba(59,42,42,.2)}
+.qr-link{word-break:break-all;background:#fff;border:2px dashed var(--mint);border-radius:1rem;padding:10px;font-weight:800;font-size:13px;margin:12px 0}
+.arena.boom{animation:arenaBoom .45s ease-out}
+@keyframes arenaBoom{0%{transform:translate(0,0)}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,-2px)}80%{transform:translate(3px,2px)}100%{transform:translate(0,0)}}
+.boom-flash{position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95) 0 8%,rgba(244,201,122,.75) 24%,rgba(230,57,70,.35) 48%,transparent 72%);animation:boomFlash .55s ease-out forwards}
+@keyframes boomFlash{from{opacity:1;transform:scale(.65)}to{opacity:0;transform:scale(1.25)}}
+.boom-particle{position:absolute;z-index:9;pointer-events:none;font-size:22px;animation:boomParticle .8s ease-out forwards}
+@keyframes boomParticle{from{opacity:1;transform:translate(-50%,-50%) scale(.7)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25) rotate(35deg)}}
+@media(max-width:640px){.pace-btn{font-size:13px;padding:7px 2px}.pace-btn small{display:none}.action-grid .btn.big{font-size:14px;padding:12px 4px}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}.seat.holder,.center-bomb .bomb-emoji{animation:none}.arena.boom{animation:none}}
 #bootLoading{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,#DFF3E7,#FFF6E5 55%,#FFE9EC);color:var(--brown);text-align:center;padding:24px}
 #bootLoading .boot-bomb{font-size:64px;animation:bootBounce .8s ease-in-out infinite alternate}
 #bootLoading b{font-size:30px}
@@ -265,7 +286,7 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
 <div id="petals"></div>
 <div class="wrap">
   <header class="top">
-    <img class="logo" src="/favicon.png?v=7" alt="Bomix">
+    <img class="logo" src="/favicon.png?v=8" alt="Bomix">
     <div class="brand"><h1>Bomix</h1><p>Truyền bom chibi online</p></div>
     <div class="spacer"></div>
     <span class="pill" id="coinPill">🪙 0</span>
@@ -284,7 +305,8 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
       <span class="pill" id="modePill">Kinh điển</span>
       <span class="pill" id="phasePill">Đang chờ</span>
       <div class="spacer"></div>
-      <button class="btn white small" id="copyInviteBtn">🔗 Sao chép link mời</button>
+      <button class="btn white small" id="copyInviteBtn">🔗 Sao chép</button>
+      <button class="btn white small" id="qrInviteBtn">▦ Mã QR</button>
       <button class="btn gold small" id="shareInviteBtn">Chia sẻ</button>
     </div>
     <div class="banner" id="banner">Đang kết nối phòng...</div>
@@ -316,10 +338,16 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
       <h2>Sảnh chơi online</h2>
       <span class="pill"><span class="status-dot" id="serverDot"></span><span id="serverStatus">Đang kiểm tra máy chủ</span></span>
     </div>
-    <p class="sub" id="inviteNote">Chơi nhanh để ghép với người đang online, hoặc tạo phòng riêng gửi link mời bạn bè vào cùng chơi.</p>
+    <p class="sub" id="inviteNote">Chọn nhịp ván rồi chơi nhanh với người lạ, tạo phòng mời bạn, hoặc chơi với máy.</p>
+    <div class="pace-grid" id="paceGrid" aria-label="Chọn nhịp ván">
+      <button class="pace-btn" type="button" data-pace="fast">⚡ Siêu tốc<small>nổ nhanh, ván ngắn</small></button>
+      <button class="pace-btn" type="button" data-pace="classic">💣 Kinh điển<small>5–10 giây bí mật</small></button>
+      <button class="pace-btn" type="button" data-pace="tournament">🏆 Giải đấu<small>nhiều trận tính điểm</small></button>
+    </div>
     <div class="action-grid">
       <button class="btn red big" id="quickBtn">⚡ Chơi nhanh</button>
-      <button class="btn big" id="createBtn">🏠 Tạo phòng mời bạn</button>
+      <button class="btn big" id="createBtn">🏠 Tạo phòng</button>
+      <button class="btn gold big" id="offlineBtn">🤖 Với máy</button>
     </div>
 
     <h3>Tùy chọn phòng riêng</h3>
@@ -358,7 +386,6 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
       <input type="text" class="code" id="joinCode" maxlength="12" placeholder="MÃ PHÒNG">
       <button class="btn gold" id="joinBtn">Vào phòng</button>
     </div>
-    <button class="btn white big offline-btn" id="offlineBtn">🤖 Chơi với máy</button>
   </section>
   <section class="card profile-card">
     <div class="hero">
@@ -369,7 +396,7 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
       </div>
       <div>
         <h2>Hồ sơ người chơi</h2>
-        <p class="sub">Đặt tên, chọn kỹ năng và nhân vật.</p>
+        <p class="sub">Đặt tên, chọn nhân vật. Kỹ năng mạnh mở khoá khi lên hạng.</p>
         <label class="field" for="nameInput">Tên hiển thị</label>
         <input type="text" id="nameInput" maxlength="20" placeholder="Ví dụ: Bé Tiên Nhỏ">
         <h3>Kỹ năng</h3>
@@ -405,8 +432,9 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
     <h2>Cách chơi</h2>
     <div class="help-list">
       <p><b>Mục tiêu:</b> bom sẽ nổ bí mật sau vài giây, không hiện đếm ngược. Đang giữ bom thì bấm vào người khác để chuyền. Người sống sót cuối cùng thắng.</p>
-      <p><b>Bom đặc biệt:</b> bom băng đóng băng người giữ 2 giây, bom vàng bị nổ mất thêm điểm nhưng chuyền đi được tính thưởng, bom lửa nổ nhanh hơn.</p>
-      <p><b>Kỹ năng:</b> Khiên Tiên chịu một lần nổ, Đảo Chiều chuyền ngược lại người vừa chuyền cho mình, Tráo Thân đổi chỗ và đẩy bom sang người khác, Gài Bẫy làm người nhận tiếp theo bị đóng băng.</p>
+      <p><b>Nhịp ván:</b> Siêu tốc nổ nhanh và ván ngắn, Kinh điển giữ bí mật 5–10 giây, Giải đấu chơi nhiều trận cộng điểm tìm nhà vô địch.</p>
+      <p><b>Bom đặc biệt:</b> bom băng đóng băng người giữ, bom vàng rủi ro cao thưởng cao, bom lửa nổ nhanh, bom bí ẩn có thể là bom giả không loại ai, bom đôi gọi thêm một quả bom nữa vào sân.</p>
+      <p><b>Kỹ năng mở khoá theo hạng:</b> Khiên Tiên có ngay, Đảo Chiều mở ở Trúc Cơ, Tráo Thân mở ở Kim Đan, Gài Bẫy mở ở Nguyên Anh.</p>
       <p><b>Chuyền sát nút:</b> chuyền đi trong 1 giây cuối trước khi nổ được cộng điểm và xu thưởng.</p>
       <p><b>Sự kiện:</b> Gió Tiên đảo vị trí, Mưa Hoa che màn hình, Sấm Sét khóa tay, Trăng Non làm chuyền chậm lại.</p>
       <p><b>Khán giả:</b> bị loại hoặc vào phòng muộn thì bấm vào người mình đoán thắng để nhận xu nếu đoán đúng.</p>
@@ -427,6 +455,21 @@ window.addEventListener("error",function(){var t=document.getElementById("bootTe
     </div>
     <div style="height:10px"></div>
     <button class="btn white big" id="closeResultBtn">Đóng</button>
+  </div>
+</div>
+<div class="modal hidden" id="qrModal">
+  <div class="modal-box">
+    <div class="trophy">▦</div>
+    <h2>Mời bạn vào phòng</h2>
+    <p class="sub">Bạn bè quét mã QR bằng camera điện thoại là vào đúng phòng <b id="qrRoomCode">-----</b>.</p>
+    <canvas id="qrCanvas" width="264" height="264" aria-label="Mã QR mời vào phòng"></canvas>
+    <div class="qr-link" id="qrLinkText"></div>
+    <div class="grid2">
+      <button class="btn white" id="qrCopyBtn">🔗 Sao chép link</button>
+      <button class="btn gold" id="qrShareBtn">Chia sẻ Zalo/Messenger</button>
+    </div>
+    <div style="height:10px"></div>
+    <button class="btn red big" id="qrCloseBtn">Đóng</button>
   </div>
 </div>
 <div id="toast"></div>
@@ -523,11 +566,17 @@ function avatarSVG(seed, size, expression) {
 
 /* ---------- profile, coins, rank, quests ---------- */
 const SKILLS = {
-  shield: { icon: "🛡️", name: "Khiên Tiên", desc: "Chịu được 1 lần bom nổ" },
-  reverse: { icon: "↩️", name: "Đảo Chiều", desc: "Chuyền ngược lại người vừa chuyền" },
-  swap: { icon: "🔀", name: "Tráo Thân", desc: "Đổi chỗ, đẩy bom sang người khác" },
-  trap: { icon: "🪤", name: "Gài Bẫy", desc: "Người nhận tiếp theo bị đóng băng" },
+  shield: { icon: "🛡️", name: "Khiên Tiên", desc: "Chịu được 1 lần bom nổ", unlock: 0, rank: "Luyện Khí" },
+  reverse: { icon: "↩️", name: "Đảo Chiều", desc: "Chuyền ngược lại người vừa chuyền", unlock: 100, rank: "Trúc Cơ" },
+  swap: { icon: "🔀", name: "Tráo Thân", desc: "Đổi chỗ, đẩy bom sang người khác", unlock: 250, rank: "Kim Đan" },
+  trap: { icon: "🪤", name: "Gài Bẫy", desc: "Người nhận tiếp theo bị đóng băng", unlock: 500, rank: "Nguyên Anh" },
 };
+const PACES = {
+  fast: { name: "Siêu tốc", fuse: 0.72 },
+  classic: { name: "Kinh điển", fuse: 1 },
+  tournament: { name: "Giải đấu", fuse: 1.12 },
+};
+const skillUnlocked = (key, points) => !!SKILLS[key] && (points || 0) >= SKILLS[key].unlock;
 const RANKS = [[0,"Luyện Khí"],[100,"Trúc Cơ"],[250,"Kim Đan"],[500,"Nguyên Anh"],[900,"Hóa Thần"],[1400,"Luyện Hư"],[2100,"Hợp Thể"],[3000,"Độ Kiếp"]];
 const QUESTS = [
   { id: "play", name: "Chơi 2 trận", target: 2, reward: 40 },
@@ -546,12 +595,13 @@ function loadProfile() {
   try { p = JSON.parse(localStorage.getItem("bomix-v5") || "null"); } catch {}
   if (!p || !p.id) {
     p = { id: "p-" + Math.random().toString(36).slice(2, 12), name: "", avatarSeed: SEEDS.free[0],
-      skill: "shield", coins: 150, score: 0, rankPoints: 0, unlocked: [], appliedMatches: [],
+      skill: "shield", pace: "classic", coins: 150, score: 0, rankPoints: 0, unlocked: [], appliedMatches: [],
       quests: { date: todayKey(), progress: {}, claimed: [] }, lastLogin: "", season: seasonKey() };
   }
   p.name = typeof p.name === "string" ? p.name : "";
   p.avatarSeed = Number.isFinite(p.avatarSeed) ? p.avatarSeed : SEEDS.free[0];
   p.skill = SKILLS[p.skill] ? p.skill : "shield";
+  p.pace = PACES[p.pace] ? p.pace : "classic";
   p.coins = Number.isFinite(p.coins) ? p.coins : 150;
   p.score = Number.isFinite(p.score) ? p.score : 0;
   p.rankPoints = Number.isFinite(p.rankPoints) ? p.rankPoints : 0;
@@ -562,6 +612,7 @@ function loadProfile() {
   p.quests.claimed = Array.isArray(p.quests.claimed) ? p.quests.claimed : [];
   if (p.quests.date !== todayKey()) p.quests = { date: todayKey(), progress: {}, claimed: [] };
   if (p.season !== seasonKey()) { p.rankPoints = Math.floor((p.rankPoints || 0) / 2); p.season = seasonKey(); }
+  if (!skillUnlocked(p.skill, p.rankPoints)) p.skill = "shield";
   if (p.lastLogin !== todayKey()) { p.coins = (p.coins || 0) + 30; p.lastLogin = todayKey(); p._loginBonus = true; }
   return p;
 }
@@ -600,13 +651,52 @@ function beep(freq, dur, type) {
     o.start(); o.stop(audioCtx.currentTime + dur);
   } catch {}
 }
+function noiseBurst(dur, gainValue, filterFreq) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const length = Math.max(1, Math.floor(audioCtx.sampleRate * dur));
+    const buffer = audioCtx.createBuffer(1, length, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / length);
+    const source = audioCtx.createBufferSource(); source.buffer = buffer;
+    const filter = audioCtx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = filterFreq;
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(gainValue, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    source.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    source.start();
+  } catch {}
+}
 const sfx = {
   click: () => beep(660, 0.08),
-  pass: () => { beep(520, 0.09); setTimeout(() => beep(780, 0.09), 70); },
-  boom: () => beep(90, 0.55, "sawtooth"),
+  pass: () => { beep(520, 0.09); setTimeout(() => beep(780, 0.09), 70); noiseBurst(0.12, 0.025, 1800); },
+  boom: () => { beep(72, 0.65, "sawtooth"); noiseBurst(0.55, 0.22, 520); },
+  pop: () => { beep(880, 0.1); setTimeout(() => beep(1174, 0.14), 80); noiseBurst(0.1, 0.05, 2400); },
+  skill: () => [784, 988, 1318].forEach((f, i) => setTimeout(() => beep(f, 0.12), i * 65)),
   win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.16), i * 120)),
   heart: () => beep(58, 0.12, "triangle"),
 };
+function boomEffect(fake) {
+  const arena = $("arena");
+  arena.classList.remove("boom"); void arena.offsetWidth; arena.classList.add("boom");
+  const flash = document.createElement("div");
+  flash.className = "boom-flash";
+  arena.appendChild(flash);
+  const icons = fake ? ["🎭", "✨", "🌸", "💨"] : ["💥", "🔥", "✨", "💨", "⭐"];
+  icons.forEach((icon, i) => {
+    const particle = document.createElement("span");
+    particle.className = "boom-particle";
+    particle.textContent = icon;
+    particle.style.left = "50%"; particle.style.top = "50%";
+    const angle = i / icons.length * Math.PI * 2;
+    particle.style.setProperty("--dx", Math.cos(angle) * 105 + "px");
+    particle.style.setProperty("--dy", Math.sin(angle) * 82 + "px");
+    arena.appendChild(particle);
+    setTimeout(() => particle.remove(), 850);
+  });
+  setTimeout(() => { flash.remove(); arena.classList.remove("boom"); }, 600);
+}
 
 /* ---------- UI helpers ---------- */
 let toastTimer = null;
@@ -635,7 +725,7 @@ function renderProfile() {
   $("rankPoints").textContent = (profile.rankPoints || 0) + " điểm hạng"
     + (rank.next ? " · còn " + (rank.next[0] - profile.rankPoints) + " lên " + rank.next[1] : " · đỉnh cao nhất");
   if (document.activeElement !== $("nameInput")) $("nameInput").value = profile.name || "";
-  renderPicker(); renderSkills(); renderQuests(); renderBoard();
+  renderPace(); renderPicker(); renderSkills(); renderQuests(); renderBoard();
 }
 function renderPicker() {
   const picker = $("avatarPicker");
@@ -664,15 +754,31 @@ function avatarOption(seed, isRare, cost) {
   };
   return btn;
 }
+function selectedPace() { return PACES[profile.pace] ? profile.pace : "classic"; }
+function renderPace() {
+  document.querySelectorAll("[data-pace]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.pace === selectedPace());
+    btn.setAttribute("aria-pressed", btn.dataset.pace === selectedPace() ? "true" : "false");
+  });
+}
 function renderSkills() {
   const grid = $("skillGrid");
   grid.innerHTML = "";
   Object.entries(SKILLS).forEach(([key, skill]) => {
+    const unlocked = skillUnlocked(key, profile.rankPoints);
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "skill-card" + (profile.skill === key ? " selected" : "");
-    btn.innerHTML = '<span class="skill-icon">' + skill.icon + "</span>" + skill.name + "<small>" + skill.desc + "</small>";
-    btn.onclick = () => { profile.skill = key; sfx.click(); saveProfile(); renderProfile(); };
+    btn.className = "skill-card" + (profile.skill === key ? " selected" : "") + (unlocked ? "" : " locked");
+    btn.innerHTML = (unlocked ? "" : '<span class="skill-lock">🔒 ' + skill.unlock + "đ</span>")
+      + '<span class="skill-icon">' + skill.icon + "</span>" + skill.name
+      + "<small>" + (unlocked ? skill.desc : "Mở ở " + skill.unlock + " điểm hạng") + "</small>";
+    btn.setAttribute("aria-label", unlocked ? "Chọn kỹ năng " + skill.name
+      : skill.name + " mở khoá ở hạng " + skill.rank);
+    btn.onclick = () => {
+      if (!unlocked) return toast("🔒 " + skill.name + " mở khoá ở hạng " + skill.rank
+        + " (" + skill.unlock + " điểm). Bạn đang có " + (profile.rankPoints || 0) + " điểm.");
+      profile.skill = key; sfx.click(); saveProfile(); renderProfile();
+    };
     grid.appendChild(btn);
   });
 }
@@ -728,16 +834,37 @@ const inviteRoom = (hashParams.get("room") || params.get("room") || pathRoom || 
 const inviteId = hashParams.get("invite") || params.get("invite") || pathInvite || "";
 let ws = null, roomCode = "", serverState = null, localMode = false;
 let intentionalClose = false, reconnectTimer = null, createSettings = null;
+let reconnectAttempts = 0, pingTimer = null;
 let emoteBubbles = new Map(), holderSince = 0, wasHolding = false;
 let lastResult = null, joinedViaPrivateRoom = false;
 
+function isBadName(name) {
+  const compact = name.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]/g, "");
+  return ["ditme", "dume", "duma", "vailon", "cailon", "conlon", "concac",
+    "caiconcac", "dmm", "dcm", "vkl", "vcl", "fuck", "shit", "bitch", "porno", "xxx"]
+    .some((word) => compact.includes(word));
+}
 function validProfile() {
   const name = $("nameInput").value.trim();
   if (name.length < 2) { toast("Tên hiển thị cần ít nhất 2 ký tự."); $("nameInput").focus(); return false; }
   if (name.length > 20) { toast("Tên hiển thị tối đa 20 ký tự."); return false; }
+  if (isBadName(name)) { toast("Tên này chưa phù hợp, hãy chọn tên khác nhé."); $("nameInput").focus(); return false; }
+  if (!skillUnlocked(profile.skill, profile.rankPoints)) profile.skill = "shield";
   profile.name = name;
   saveProfile();
   return true;
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  try {
+    const area = document.createElement("textarea");
+    area.value = text; area.style.position = "fixed"; area.style.opacity = "0";
+    document.body.appendChild(area); area.focus(); area.select();
+    const ok = document.execCommand("copy");
+    area.remove();
+    return ok;
+  } catch { return false; }
 }
 function inviteLink() {
   if (location.origin !== "null" && location.protocol.startsWith("http")) {
@@ -770,6 +897,11 @@ function openSocket() {
   const protocol = location.protocol === "https:" ? "wss:" : "ws:";
   ws = new WebSocket(protocol + "//" + location.host + "/ws?room=" + encodeURIComponent(roomCode));
   ws.onopen = () => {
+    reconnectAttempts = 0;
+    clearInterval(pingTimer);
+    pingTimer = setInterval(() => {
+      if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "ping" }));
+    }, 15000);
     ws.send(JSON.stringify({
       type: "join", room: roomCode, inviteId,
       create: createSettings,
@@ -782,10 +914,12 @@ function openSocket() {
     handleServerMessage(msg);
   };
   ws.onclose = () => {
+    clearInterval(pingTimer);
     if (intentionalClose || !roomCode) return;
+    const delay = Math.min(8000, 1000 * Math.pow(2, reconnectAttempts++));
     setBanner("Mất kết nối, đang kết nối lại vào phòng...");
     clearTimeout(reconnectTimer);
-    reconnectTimer = setTimeout(openSocket, 2000);
+    reconnectTimer = setTimeout(openSocket, delay);
   };
   ws.onerror = () => { try { ws.close(); } catch {} };
 }
@@ -820,6 +954,7 @@ function handleEvent(msg) {
   const state = serverState;
   switch (msg.kind) {
     case "matchStart":
+      $("resultModal").classList.add("hidden");
       setBanner("Trận bắt đầu! Đang giữ bom thì bấm vào người khác để chuyền.");
       logLine("Trận " + msg.matchNumber + " bắt đầu.");
       sfx.pass();
@@ -833,10 +968,25 @@ function handleEvent(msg) {
       logLine("⚡ " + (msg.message || "Chuyền sát nút!"));
       break;
     case "explosion":
-      sfx.boom();
-      if (navigator.vibrate) navigator.vibrate([80, 40, 120]);
+      sfx.boom(); boomEffect(false);
+      if (navigator.vibrate) navigator.vibrate([90, 40, 140]);
       setBanner("💥 Bom nổ! " + playerName(state, msg.playerId) + " bị loại.");
       logLine("💥 " + playerName(state, msg.playerId) + " bị bom nổ loại khỏi trận.");
+      break;
+    case "fakeBomb":
+      sfx.pop(); boomEffect(true);
+      if (navigator.vibrate) navigator.vibrate([35, 35, 35]);
+      setBanner("🎭 BOM GIẢ! " + playerName(state, msg.playerId) + " thoát nạn, bom mới đã xuất hiện!");
+      logLine("🎭 Bom giả nổ hụt, " + playerName(state, msg.playerId) + " không bị loại.");
+      break;
+    case "twinBomb":
+      sfx.skill();
+      setBanner("💞 BOM ĐÔI! Một quả bom nữa vừa vào sân!");
+      logLine("💞 Bom đôi xuất hiện, sân có thêm một quả bom.");
+      break;
+    case "quickCountdown":
+      setBanner("⏳ Phòng chơi nhanh tự bắt đầu sau khoảng " + msg.seconds
+        + " giây (" + msg.humans + " người thật, thiếu sẽ có máy lấp chỗ).");
       break;
     case "shieldSaved":
       setBanner("🛡️ Khiên Tiên cứu " + playerName(state, msg.playerId) + "!");
@@ -844,6 +994,8 @@ function handleEvent(msg) {
       break;
     case "skill": {
       const skill = SKILLS[msg.skill];
+      sfx.skill();
+      if (msg.playerId === profile.id && navigator.vibrate) navigator.vibrate(45);
       logLine("✨ " + playerName(state, msg.playerId) + " dùng " + (skill ? skill.name : "kỹ năng") + ".");
       break;
     }
@@ -923,6 +1075,7 @@ function handleResult(result) {
     ? "Điểm trận này: " + (myDelta >= 0 ? "+" : "") + myDelta + " · chuyền " + (myStats.passes || 0)
       + " lần · sát nút " + (myStats.clutch || 0) + " lần."
     : "Bạn xem trận này với vai khán giả.";
+  if (myStats.fakeSurvived) text += " Thoát bom giả " + myStats.fakeSurvived + " lần.";
   if (guessedRight) text += " Bạn đoán đúng người thắng, nhận 40 xu!";
   if (tournament.total > 0) text += " Giải đấu: trận " + tournament.matchNumber + "/" + tournament.total + ".";
   if (result.kingStreak && result.kingStreak.count > 1) text += " Vua Bom đang giữ ngôi " + result.kingStreak.count + " trận liên tiếp.";
@@ -937,13 +1090,16 @@ function handleResult(result) {
 
 /* ---------- rendering the room ---------- */
 const MODE_NAMES = { classic: "Kinh điển", team: "Đấu đội", survival: "Sinh tồn", double: "Bom kép", king: "Vua Bom" };
-const BOMB_NAMES = { normal: "💣 Bom thường", ice: "🧊 Bom băng", gold: "🌟 Bom vàng", fire: "🔥 Bom lửa" };
+const BOMB_NAMES = { normal: "💣 Bom thường", ice: "🧊 Bom băng", gold: "🌟 Bom vàng",
+  fire: "🔥 Bom lửa", fake: "🎁 Bom bí ẩn", twin: "💞 Bom đôi" };
+const BOMB_ICONS = { normal: "💣", ice: "🧊", gold: "🌟", fire: "🔥", fake: "🎁", twin: "💞" };
 
 function renderState(state) {
   if (!state) return;
   $("roomCard").classList.remove("hidden");
   $("roomCodeText").textContent = state.code || roomCode;
-  $("modePill").textContent = MODE_NAMES[state.mode] || state.mode;
+  $("modePill").textContent = (MODE_NAMES[state.mode] || state.mode)
+    + " · " + (PACES[state.pace] ? PACES[state.pace].name : "Kinh điển");
   $("phasePill").textContent = state.phase === "playing" ? "Đang chơi · vòng " + state.round
     : state.phase === "finished" ? "Đã kết thúc" : "Đang chờ người chơi";
   const me = state.players.find((p) => p.id === profile.id);
@@ -954,15 +1110,21 @@ function renderState(state) {
 
   if (state.phase === "waiting") {
     const humans = state.players.filter((p) => !p.isBot).length;
-    setBanner(isHost
+    setBanner(state.isQuick
+      ? "Phòng chơi nhanh sẽ tự bắt đầu, thiếu người máy sẽ lấp chỗ. Phòng có " + humans + " người thật."
+      : isHost
       ? "Bạn là chủ phòng. Gửi link mời bạn bè, rồi bấm Bắt đầu. Thiếu người máy sẽ tự vào lấp chỗ."
       : "Đang chờ chủ phòng bắt đầu. Phòng có " + humans + " người thật.");
   } else if (state.phase === "finished") {
-    setBanner(isHost ? "Trận đã xong. Bấm Chơi tiếp để mở trận mới." : "Trận đã xong, chờ chủ phòng mở trận mới.");
+    setBanner(state.isQuick ? "Trận đã xong. Phòng chơi nhanh tự mở trận mới sau vài giây."
+      : isHost ? "Trận đã xong. Bấm Chơi tiếp để mở trận mới." : "Trận đã xong, chờ chủ phòng mở trận mới.");
   } else if (holding) {
     setBanner("💣 Bom đang ở chỗ bạn! Bấm vào một người để chuyền ngay!");
   } else if (me && !me.alive) {
     setBanner("Bạn đang xem trận. Bấm vào người bạn đoán sẽ thắng để nhận xu.");
+  } else if ($("banner").textContent.includes("Đang kết nối")) {
+    const holders = state.bombs.map((bomb) => playerName(state, bomb.holderId)).join(", ");
+    setBanner(holders ? "💣 Bom đang ở chỗ " + holders + "." : "Trận đang diễn ra.");
   }
 
   const myBomb = state.bombs.find((b) => b.holderId === profile.id);
@@ -970,8 +1132,8 @@ function renderState(state) {
   $("bombTypeText").textContent = state.phase === "playing" && shownBomb
     ? BOMB_NAMES[shownBomb.type] + (state.bombs.length > 1 ? " · " + state.bombs.length + " quả" : "")
     : state.phase === "finished" ? "Trận đã kết thúc" : "Chờ bắt đầu";
-  document.querySelector(".bomb-emoji").textContent = shownBomb && shownBomb.type === "ice" ? "🧊"
-    : shownBomb && shownBomb.type === "gold" ? "🌟" : shownBomb && shownBomb.type === "fire" ? "🔥" : "💣";
+  document.querySelector(".bomb-emoji").textContent = shownBomb
+    ? (BOMB_ICONS[shownBomb.type] || "💣") : "💣";
 
   const seated = state.players.filter((p) => !p.spectator);
   const spectators = state.players.filter((p) => p.spectator);
@@ -979,8 +1141,8 @@ function renderState(state) {
   seats.innerHTML = "";
   seated.forEach((player, index) => {
     const angle = -Math.PI / 2 + index / Math.max(1, seated.length) * Math.PI * 2;
-    const x = 50 + Math.cos(angle) * 41;
-    const y = 50 + Math.sin(angle) * 39;
+    const x = 50 + Math.cos(angle) * 40;
+    const y = 50 + Math.sin(angle) * 36;
     const bomb = state.bombs.find((b) => b.holderId === player.id);
     const bubble = emoteBubbles.get(player.id);
     const btn = document.createElement("button");
@@ -996,14 +1158,14 @@ function renderState(state) {
     if (seated.length > 12) btn.style.width = "64px";
     const expression = bomb ? "panic" : !player.alive && state.phase === "playing" ? "dizzy" : "normal";
     btn.innerHTML = (bubble && bubble.until > Date.now() ? '<span class="emote-bubble">' + escapeHtml(bubble.text) + "</span>" : "")
-      + (bomb ? '<span class="bomb-badge">💣</span>' : "")
+      + (bomb ? '<span class="bomb-badge">' + (BOMB_ICONS[bomb.type] || "💣") + "</span>" : "")
       + avatarSVG(player.avatarSeed, seated.length > 12 ? 44 : 56, expression)
       + '<div class="name">' + escapeHtml(player.name) + (player.id === profile.id ? " (bạn)" : "") + "</div>"
       + '<div class="meta">'
       + (player.isBot ? "Máy" : player.connected ? "Online" : "Mất mạng")
       + (state.hostId === player.id ? " · Chủ phòng" : "")
       + (player.team ? " · Đội " + player.team : "")
-      + "<br>" + SKILLS[player.skill].icon + " " + SKILLS[player.skill].name
+      + "<br>" + (SKILLS[player.skill] ? SKILLS[player.skill].icon + " " + SKILLS[player.skill].name : "✨ Kỹ năng")
       + (player.skillUsed ? " (đã dùng)" : player.shieldUsed ? " (khiên đã vỡ)" : "")
       + (player.frozenMs > 0 ? "<br>🧊 Đóng băng" : "")
       + (state.phase === "waiting" && player.ready ? "<br>✓ Sẵn sàng" : "")
@@ -1017,7 +1179,7 @@ function renderState(state) {
         '<span class="spectator">' + avatarSVG(p.avatarSeed, 28) + escapeHtml(p.name) + "</span>").join("")
     : "";
 
-  $("startBtn").classList.toggle("hidden", !(isHost && state.phase === "waiting"));
+  $("startBtn").classList.toggle("hidden", !(isHost && state.phase === "waiting" && !state.isQuick));
   $("readyBtn").classList.toggle("hidden", isHost || state.phase !== "waiting");
   $("readyBtn").textContent = me && me.ready ? "✓ Đã sẵn sàng" : "✓ Sẵn sàng";
   const skill = SKILLS[profile.skill];
@@ -1064,37 +1226,78 @@ function startLocal() {
   localMode = true;
   joinedViaPrivateRoom = false;
   roomCode = "MAY";
-  const botNames = ["Mây Hồng", "Tiểu Long", "Bé Đào", "Sen Ngọc", "Rùa Xanh"];
+  const pace = selectedPace();
+  const botCount = pace === "tournament" ? 5 : 4;
+  const botNames = ["Mây Hồng", "Tiểu Long", "Bé Đào", "Sen Ngọc", "Rùa Xanh", "Hạc Tiên"];
   const players = [{ id: profile.id, name: profile.name, avatarSeed: profile.avatarSeed, skill: profile.skill,
     rankPoints: profile.rankPoints, isBot: false, connected: true, ready: true, alive: true, spectator: false,
     team: 0, frozenMs: 0, shieldUsed: false, skillUsed: false }];
-  botNames.slice(0, 4).forEach((name, i) => players.push({
-    id: "local-bot-" + i, name, avatarSeed: choice(SEEDS.free), skill: choice(Object.keys(SKILLS)),
-    rankPoints: 0, isBot: true, connected: true, ready: true, alive: true, spectator: false,
-    team: 0, frozenMs: 0, shieldUsed: false, skillUsed: false,
-  }));
-  localState = { code: "MAY", phase: "playing", mode: "classic", maxPlayers: 5, hostId: profile.id,
-    matchNumber: 1, tournamentTotal: 0, round: 1, players, bombs: [],
-    standings: players.map((p) => ({ id: p.id, name: p.name, points: 0 })) };
-  localStats = { passes: 0, clutch: 0 };
+  botNames.slice(0, botCount).forEach((name, i) => {
+    const botRank = Math.floor(Math.random() * 700);
+    const botSkills = Object.keys(SKILLS).filter((key) => skillUnlocked(key, botRank));
+    players.push({
+      id: "local-bot-" + i, name, avatarSeed: choice(SEEDS.free), skill: choice(botSkills),
+      rankPoints: botRank, isBot: true, connected: true, ready: true, alive: true, spectator: false,
+      team: 0, frozenMs: 0, shieldUsed: false, skillUsed: false,
+    });
+  });
+  localState = { code: "MAY", phase: "playing", mode: "classic", pace, isQuick: false,
+    maxPlayers: players.length, hostId: profile.id,
+    matchNumber: 1, tournamentTotal: pace === "tournament" ? 3 : 0, round: 1, players, bombs: [],
+    standings: players.map((player) => ({ id: player.id, name: player.name, points: 0 })) };
+  localStats = { passes: 0, clutch: 0, fakeSurvived: 0 };
   $("roomCard").classList.remove("hidden");
   $("log").innerHTML = "";
-  logLine("Chế độ chơi với máy: 1 người đấu 4 máy.");
+  logLine("Chế độ chơi với máy · " + PACES[pace].name + ": 1 người đấu " + botCount + " máy.");
   localNewBomb(choice(players).id);
   renderState(localState);
   $("roomCard").scrollIntoView({ behavior: "smooth" });
 }
-let localStats = { passes: 0, clutch: 0 };
-function localNewBomb(holderId) {
-  const roll = Math.random();
-  const type = roll < 0.62 ? "normal" : roll < 0.75 ? "ice" : roll < 0.87 ? "gold" : "fire";
-  const fuse = type === "fire" ? 3000 + Math.random() * 3000 : 5000 + Math.random() * 5000;
-  const bomb = { id: "local-bomb", holderId, prevHolderId: null, type, explodeAt: Date.now() + fuse, trapBy: null };
-  localState.bombs = [bomb];
-  const holder = localState.players.find((p) => p.id === holderId);
-  if (type === "ice" && holder) holder.frozenMs = 1800;
-  localTimers.push(setTimeout(() => localExplode(), fuse));
+let localStats = { passes: 0, clutch: 0, fakeSurvived: 0 };
+let localBombSeq = 0;
+function localNewBomb(holderId, options = {}) {
+  const pace = localState.pace || "classic";
+  const weights = pace === "fast"
+    ? [["normal", .42], ["ice", .08], ["gold", .10], ["fire", .20], ["fake", .08], ["twin", .12]]
+    : pace === "tournament"
+    ? [["normal", .55], ["ice", .12], ["gold", .15], ["fire", .06], ["fake", .07], ["twin", .05]]
+    : [["normal", .52], ["ice", .12], ["gold", .12], ["fire", .10], ["fake", .07], ["twin", .07]];
+  let type = options.forceType || "normal";
+  if (!options.forceType) {
+    let roll = Math.random();
+    for (const [name, weight] of weights) {
+      if (roll < weight) { type = name; break; }
+      roll -= weight;
+    }
+  }
+  const baseFuse = type === "fire" ? 3000 + Math.random() * 3000
+    : type === "ice" ? 6000 + Math.random() * 4000
+    : type === "gold" ? 5000 + Math.random() * 4000
+    : type === "fake" ? 4500 + Math.random() * 3500
+    : type === "twin" ? 6000 + Math.random() * 4000
+    : 5000 + Math.random() * 5000;
+  const fuse = Math.round(baseFuse * PACES[pace].fuse);
+  const bomb = { id: "local-bomb-" + (++localBombSeq), holderId, prevHolderId: null, type,
+    explodeAt: Date.now() + fuse, holdSince: Date.now(),
+    botHoldMs: pace === "fast" ? 450 + Math.random() * 1050 : 700 + Math.random() * 1900,
+    trapBy: null };
+  if (options.replace === false) localState.bombs.push(bomb);
+  else localState.bombs = [bomb];
+  const holder = localState.players.find((player) => player.id === holderId);
+  if (type === "ice" && holder) holder.frozenMs = Math.max(holder.frozenMs || 0, 1800);
+  localTimers.push(setTimeout(() => localExplode(bomb.id), fuse));
+  if (type === "twin" && options.replace !== false
+      && localState.players.filter((player) => player.alive).length >= 4) {
+    const holders = new Set(localState.bombs.map((item) => item.holderId));
+    const candidates = localState.players.filter((player) => player.alive && !holders.has(player.id));
+    if (candidates.length) {
+      localNewBomb(choice(candidates).id, { replace: false, forceType: "normal" });
+      logLine("💞 Bom đôi xuất hiện, sân có thêm một quả bom.");
+      setBanner("💞 BOM ĐÔI! Một quả bom nữa vừa vào sân!");
+    }
+  }
   localBotThink();
+  return bomb;
 }
 function localBotThink() {
   if (localBotLoopRunning) return;
@@ -1104,18 +1307,21 @@ function localBotThink() {
       localBotLoopRunning = false;
       return;
     }
-    const bomb = localState.bombs[0];
-    const holder = bomb && localState.players.find((p) => p.id === bomb.holderId);
-    if (holder && holder.isBot && holder.alive && holder.frozenMs <= 0) {
-      const targets = localState.players.filter((p) => p.alive && p.id !== holder.id);
-      if (targets.length) localPass(holder, choice(targets));
-    }
-    localTimers.push(setTimeout(tick, 900 + Math.random() * 1600));
+    [...localState.bombs].forEach((bomb) => {
+      const holder = localState.players.find((player) => player.id === bomb.holderId);
+      if (!holder || !holder.isBot || !holder.alive || holder.frozenMs > 0) return;
+      const held = Date.now() - bomb.holdSince;
+      const remaining = bomb.explodeAt - Date.now();
+      if (held < bomb.botHoldMs && remaining > 900) return;
+      const targets = localState.players.filter((player) => player.alive && player.id !== holder.id);
+      if (targets.length) localPass(holder, choice(targets), bomb);
+    });
+    localTimers.push(setTimeout(tick, 320));
   };
-  localTimers.push(setTimeout(tick, 900 + Math.random() * 1600));
+  localTimers.push(setTimeout(tick, 320));
 }
-function localPass(from, to) {
-  const bomb = localState.bombs[0];
+function localPass(from, to, bombArg) {
+  const bomb = bombArg || localState.bombs.find((item) => item.holderId === from.id);
   if (!bomb || bomb.holderId !== from.id || !to.alive) return;
   if (from.frozenMs > 0 && from.id === profile.id) return toast("Bạn đang bị đóng băng.");
   const clutch = bomb.explodeAt - Date.now() <= 1000;
@@ -1125,40 +1331,81 @@ function localPass(from, to) {
   }
   bomb.prevHolderId = from.id;
   bomb.holderId = to.id;
-  if (bomb.type === "ice") to.frozenMs = 1800;
-  if (bomb.trapBy && bomb.trapBy !== to.id) { to.frozenMs = 1800; bomb.trapBy = null; logLine("🪤 " + to.name + " dính bẫy!"); }
+  bomb.holdSince = Date.now();
+  bomb.botHoldMs = localState.pace === "fast" ? 450 + Math.random() * 1050 : 700 + Math.random() * 1900;
+  if (bomb.type === "ice") to.frozenMs = Math.max(to.frozenMs || 0, 1800);
+  if (bomb.trapBy && bomb.trapBy !== to.id) {
+    to.frozenMs = Math.max(to.frozenMs || 0, 1800);
+    bomb.trapBy = null;
+    logLine("🪤 " + to.name + " dính bẫy!");
+  }
   sfx.pass();
-  if (to.id === profile.id) { setBanner("Bom đang ở chỗ bạn! Chuyền nhanh đi!"); if (navigator.vibrate) navigator.vibrate(60); }
+  if (to.id === profile.id) {
+    setBanner("Bom đang ở chỗ bạn! Chuyền nhanh đi!");
+    if (navigator.vibrate) navigator.vibrate(60);
+  }
   renderState(localState);
 }
-function localExplode() {
+function localExplode(bombId) {
   if (!localMode || !localState || localState.phase !== "playing") return;
-  const bomb = localState.bombs[0];
-  const holder = localState.players.find((p) => p.id === bomb.holderId);
-  sfx.boom();
+  const bomb = localState.bombs.find((item) => item.id === bombId);
+  if (!bomb) return;
+  localState.bombs = localState.bombs.filter((item) => item.id !== bombId);
+  const holder = localState.players.find((player) => player.id === bomb.holderId);
+  if (!holder || !holder.alive) {
+    if (!localState.bombs.length) {
+      const alive = localState.players.filter((player) => player.alive);
+      if (alive.length > 1) localNewBomb(choice(alive).id);
+    }
+    renderState(localState);
+    return;
+  }
+  if (bomb.type === "fake") {
+    sfx.pop(); boomEffect(true);
+    if (holder.id === profile.id) localStats.fakeSurvived++;
+    logLine("🎭 Bom giả nổ hụt, " + holder.name + " không bị loại.");
+    setBanner("🎭 BOM GIẢ! " + holder.name + " thoát nạn!");
+    localState.round++;
+    const others = localState.players.filter((player) => player.alive && player.id !== holder.id);
+    if (others.length) localNewBomb(choice(others).id, { replace: false });
+    renderState(localState);
+    return;
+  }
+  sfx.boom(); boomEffect(false);
+  if (navigator.vibrate) navigator.vibrate([90, 40, 140]);
   if (holder.skill === "shield" && !holder.shieldUsed) {
     holder.shieldUsed = true;
     logLine("🛡️ Khiên Tiên cứu " + holder.name + "!");
-    const others = localState.players.filter((p) => p.alive && p.id !== holder.id);
+    setBanner("🛡️ Khiên Tiên cứu " + holder.name + "!");
+    const others = localState.players.filter((player) => player.alive && player.id !== holder.id);
     localState.round++;
-    localNewBomb(choice(others).id);
+    if (others.length) localNewBomb(choice(others).id, { replace: false });
     renderState(localState);
     return;
   }
   holder.alive = false;
   logLine("💥 " + holder.name + " bị bom nổ loại khỏi trận.");
   setBanner("💥 Bom nổ! " + holder.name + " bị loại.");
-  const alive = localState.players.filter((p) => p.alive);
+  const alive = localState.players.filter((player) => player.alive);
+  localState.bombs.forEach((item) => {
+    if (item.holderId === holder.id && alive.length) {
+      item.prevHolderId = holder.id;
+      item.holderId = choice(alive).id;
+      item.holdSince = Date.now();
+    }
+  });
   if (alive.length <= 1) return localFinish(alive[0]);
-  localState.round++;
-  localNewBomb(choice(alive).id);
+  if (!localState.bombs.length) {
+    localState.round++;
+    localNewBomb(choice(alive).id);
+  }
   renderState(localState);
 }
 function localFinish(winner) {
   localState.phase = "finished";
   localState.bombs = [];
   const iWon = winner && winner.id === profile.id;
-  const delta = iWon ? 4 : -1;
+  const delta = (iWon ? 4 : -1) + Math.min(1, localStats.fakeSurvived || 0);
   profile.score = (profile.score || 0) + delta;
   profile.rankPoints = Math.max(0, (profile.rankPoints || 0) + (iWon ? 10 : 2) + localStats.clutch * 2);
   profile.coins += iWon ? 20 : 5;
@@ -1171,30 +1418,36 @@ function localFinish(winner) {
   $("resultEmoji").textContent = iWon ? "🏆" : "💣";
   $("resultTitle").textContent = iWon ? "Bạn thắng rồi!" : "Người thắng: " + (winner ? winner.name : "");
   $("resultText").textContent = "Điểm trận này: " + (delta >= 0 ? "+" : "") + delta
-    + " · chuyền " + localStats.passes + " lần · sát nút " + localStats.clutch + " lần.";
+    + " · chuyền " + localStats.passes + " lần · sát nút " + localStats.clutch + " lần"
+    + (localStats.fakeSurvived ? " · thoát bom giả " + localStats.fakeSurvived + " lần." : ".");
   $("resultStandings").innerHTML = "";
   $("resultModal").classList.remove("hidden");
+  if (iWon) sfx.win();
   renderState(localState);
 }
 function localAction(msg) {
   if (!localState) return;
-  const me = localState.players.find((p) => p.id === profile.id);
+  const me = localState.players.find((player) => player.id === profile.id);
   if (msg.type === "pass") {
-    const target = localState.players.find((p) => p.id === msg.targetId);
+    const target = localState.players.find((player) => player.id === msg.targetId);
     if (target) localPass(me, target);
   } else if (msg.type === "skill") {
-    const bomb = localState.bombs[0];
-    if (!bomb || bomb.holderId !== profile.id) return toast("Chỉ dùng kỹ năng khi đang giữ bom.");
+    const bomb = localState.bombs.find((item) => item.holderId === profile.id);
+    if (!bomb) return toast("Chỉ dùng kỹ năng khi đang giữ bom.");
     if (me.skillUsed) return toast("Kỹ năng đã dùng trong trận này.");
     if (me.skill === "shield") return toast("Khiên Tiên tự kích hoạt khi bom nổ.");
     me.skillUsed = true;
-    const targets = localState.players.filter((p) => p.alive && p.id !== profile.id);
+    sfx.skill();
+    const targets = localState.players.filter((player) => player.alive && player.id !== profile.id);
     if (me.skill === "reverse") {
-      const prev = localState.players.find((p) => p.id === bomb.prevHolderId && p.alive);
-      localPass(me, prev || choice(targets));
+      const prev = localState.players.find((player) => player.id === bomb.prevHolderId && player.alive);
+      localPass(me, prev || choice(targets), bomb);
     } else if (me.skill === "swap") {
       const target = choice(targets);
-      bomb.prevHolderId = profile.id; bomb.holderId = target.id; target.frozenMs = 800;
+      bomb.prevHolderId = profile.id;
+      bomb.holderId = target.id;
+      bomb.holdSince = Date.now();
+      target.frozenMs = Math.max(target.frozenMs || 0, bomb.type === "ice" ? 1800 : 800);
       logLine("🔀 Bạn tráo thân với " + target.name + "!");
       renderState(localState);
     } else if (me.skill === "trap") {
@@ -1208,6 +1461,138 @@ function localAction(msg) {
   } else if (msg.type === "restart" || msg.type === "start") {
     startLocal();
   }
+}
+
+function qrMatrix(text) {
+  const bytes = Array.from(new TextEncoder().encode(text));
+  const specs = [
+    null,
+    { total: 26, ecc: 7, align: [], remainder: 0 },
+    { total: 44, ecc: 10, align: [6, 18], remainder: 7 },
+    { total: 70, ecc: 15, align: [6, 22], remainder: 7 },
+    { total: 100, ecc: 20, align: [6, 26], remainder: 7 },
+    { total: 134, ecc: 26, align: [6, 30], remainder: 7 },
+  ];
+  let version = 0, spec = null, dataCap = 0;
+  for (let v = 1; v < specs.length; v++) {
+    const cap = specs[v].total - specs[v].ecc;
+    if (bytes.length + 2 <= cap) { version = v; spec = specs[v]; dataCap = cap; break; }
+  }
+  if (!spec) throw new Error("QR text too long");
+  const bits = [];
+  const push = (value, length) => { for (let i = length - 1; i >= 0; i--) bits.push((value >>> i) & 1); };
+  push(0b0100, 4); push(bytes.length, 8);
+  bytes.forEach((b) => push(b, 8));
+  push(0, Math.min(4, dataCap * 8 - bits.length));
+  while (bits.length % 8) bits.push(0);
+  const data = [];
+  for (let i = 0; i < bits.length; i += 8) data.push(bits.slice(i, i + 8).reduce((a, b) => (a << 1) | b, 0));
+  for (let pad = 0xec; data.length < dataCap; pad ^= 0xec ^ 0x11) data.push(pad);
+  // Reed-Solomon over GF(256), primitive 0x11d.
+  const exp = new Array(512), log = new Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+  for (let i = 255; i < 512; i++) exp[i] = exp[i - 255];
+  const mul = (a, b) => a && b ? exp[log[a] + log[b]] : 0;
+  let gen = [1];
+  for (let i = 0; i < spec.ecc; i++) {
+    const next = new Array(gen.length + 1).fill(0);
+    gen.forEach((coef, j) => { next[j] ^= coef; next[j + 1] ^= mul(coef, exp[i]); });
+    gen = next;
+  }
+  const ecc = new Array(spec.ecc).fill(0);
+  data.forEach((byte) => {
+    const factor = byte ^ ecc.shift(); ecc.push(0);
+    if (factor) gen.slice(1).forEach((coef, i) => { ecc[i] ^= mul(coef, factor); });
+  });
+  const codewords = data.concat(ecc);
+  const size = version * 4 + 17;
+  const modules = Array.from({ length: size }, () => new Array(size).fill(false));
+  const reserved = Array.from({ length: size }, () => new Array(size).fill(false));
+  const set = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { modules[r][c] = !!v; reserved[r][c] = true; } };
+  const finder = (r0, c0) => {
+    for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) {
+      const rr = r0 + r, cc = c0 + c;
+      if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+      const dark = (r >= 0 && r <= 6 && (c === 0 || c === 6)) || (c >= 0 && c <= 6 && (r === 0 || r === 6)) || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+      set(rr, cc, dark);
+    }
+  };
+  finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+  for (let i = 8; i < size - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  spec.align.forEach((r) => spec.align.forEach((c) => {
+    if ((r === 6 && c === 6) || (r === 6 && c === size - 7) || (r === size - 7 && c === 6)) return;
+    for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++)
+      set(r + dr, c + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+  }));
+  // Reserve format information cells.
+  for (let i = 0; i < 9; i++) { if (i !== 6) { set(8, i, false); set(i, 8, false); } }
+  for (let i = 0; i < 8; i++) { set(8, size - 1 - i, false); set(size - 1 - i, 8, false); }
+  set(size - 8, 8, true);
+  const dataBits = [];
+  codewords.forEach((b) => { for (let i = 7; i >= 0; i--) dataBits.push((b >>> i) & 1); });
+  for (let i = 0; i < spec.remainder; i++) dataBits.push(0);
+  let bitIndex = 0, upward = true;
+  for (let col = size - 1; col > 0; col -= 2) {
+    if (col === 6) col--;
+    for (let i = 0; i < size; i++) {
+      const row = upward ? size - 1 - i : i;
+      for (let dc = 0; dc < 2; dc++) {
+        const c = col - dc;
+        if (!reserved[row][c]) {
+          let bit = bitIndex < dataBits.length ? dataBits[bitIndex++] : 0;
+          if ((row + c) % 2 === 0) bit ^= 1; // mask 0
+          modules[row][c] = !!bit;
+        }
+      }
+    }
+    upward = !upward;
+  }
+  // Format info: ECC level L (01), mask 0 (000), BCH + mask.
+  const formatData = 0b01000;
+  let rem = formatData;
+  for (let i = 0; i < 10; i++) rem = (rem << 1) ^ (((rem >>> 9) & 1) ? 0x537 : 0);
+  const format = ((formatData << 10) | (rem & 0x3ff)) ^ 0x5412;
+  const fbit = (i) => ((format >>> i) & 1) === 1;
+  for (let i = 0; i <= 5; i++) set(i, 8, fbit(i));
+  set(7, 8, fbit(6)); set(8, 8, fbit(7)); set(8, 7, fbit(8));
+  for (let i = 9; i < 15; i++) set(8, 14 - i, fbit(i));
+  for (let i = 0; i < 8; i++) set(8, size - 1 - i, fbit(i));
+  for (let i = 8; i < 15; i++) set(size - 15 + i, 8, fbit(i));
+  set(size - 8, 8, true);
+  return modules;
+}
+function drawQr(text) {
+  const matrix = qrMatrix(text);
+  const canvas = $("qrCanvas");
+  const quiet = 4;
+  const scale = Math.max(4, Math.floor(264 / (matrix.length + quiet * 2)));
+  const size = scale * (matrix.length + quiet * 2);
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = "#173f35";
+  matrix.forEach((row, r) => row.forEach((dark, c) => {
+    if (dark) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+  }));
+}
+function openQrInvite() {
+  if (!roomCode || roomCode === "MAY") return toast("Hãy vào phòng online trước rồi mới tạo mã QR mời.");
+  const link = inviteLink();
+  $("qrRoomCode").textContent = roomCode;
+  $("qrLinkText").textContent = link;
+  try { drawQr(link); } catch { return toast("Link quá dài để tạo QR, hãy sao chép link mời."); }
+  $("qrModal").classList.remove("hidden");
+  sfx.click();
+}
+async function shareInvite() {
+  const link = inviteLink();
+  const text = inviteMessage();
+  if (navigator.share) {
+    try { await navigator.share({ title: "Bomix", text, url: link }); return; } catch {}
+  }
+  const ok = await copyText(text);
+  toast(ok ? "Đã sao chép lời mời, dán vào Zalo hoặc Messenger." : text);
 }
 
 /* ---------- wiring ---------- */
@@ -1232,13 +1617,22 @@ document.querySelectorAll(".tab").forEach((tab) => {
     sfx.click();
   };
 });
+document.querySelectorAll("[data-pace]").forEach((btn) => {
+  btn.onclick = () => {
+    profile.pace = btn.dataset.pace;
+    saveProfile(); renderPace(); sfx.click();
+    toast("Nhịp ván: " + PACES[profile.pace].name);
+  };
+});
 $("quickBtn").onclick = async () => {
   if (!validProfile()) return;
   sfx.click();
   try {
-    const res = await fetch("/api/quick");
+    const pace = selectedPace();
+    const res = await fetch("/api/quick?pace=" + encodeURIComponent(pace));
     const data = await res.json();
-    connect(data.room, { mode: "classic", maxPlayers: 10, tournamentTotal: 0 }, false);
+    connect(data.room, { mode: "classic", pace, maxPlayers: pace === "tournament" ? 8 : 10,
+      tournamentTotal: pace === "tournament" ? 3 : 0 }, false);
   } catch {
     toast("Chưa kết nối được máy chủ online. Game cần deploy lên Cloudflare trước, hoặc chơi với máy.");
   }
@@ -1248,8 +1642,11 @@ $("createBtn").onclick = () => {
   const mode = $("modeSelect").value;
   let maxPlayers = Number($("maxSelect").value);
   if (mode !== "survival") maxPlayers = Math.min(maxPlayers, 10);
+  const pace = selectedPace();
+  const selectedTournament = Number($("tournamentSelect").value);
   connect(makeRoomCode(), {
-    mode, maxPlayers, tournamentTotal: Number($("tournamentSelect").value),
+    mode, pace, maxPlayers,
+    tournamentTotal: pace === "tournament" ? Math.max(3, selectedTournament || 5) : selectedTournament,
   }, true);
 };
 $("joinBtn").onclick = () => {
@@ -1277,15 +1674,17 @@ $("leaveBtn").onclick = () => {
 };
 $("copyInviteBtn").onclick = async () => {
   const text = inviteMessage();
-  try { await navigator.clipboard.writeText(text); toast("Đã sao chép lời mời, dán vào Zalo hoặc Messenger gửi bạn bè."); }
-  catch { toast(text); }
+  const ok = await copyText(text);
+  toast(ok ? "Đã sao chép lời mời, dán vào Zalo hoặc Messenger gửi bạn bè." : text);
 };
-$("shareInviteBtn").onclick = async () => {
-  const link = inviteLink();
-  const text = inviteMessage();
-  if (navigator.share) { try { await navigator.share({ title: "Bomix", text, url: link }); } catch {} }
-  else { try { await navigator.clipboard.writeText(text); toast("Đã sao chép lời mời."); } catch { toast(text); } }
+$("qrInviteBtn").onclick = openQrInvite;
+$("shareInviteBtn").onclick = shareInvite;
+$("qrCloseBtn").onclick = () => $("qrModal").classList.add("hidden");
+$("qrCopyBtn").onclick = async () => {
+  const ok = await copyText(inviteMessage());
+  toast(ok ? "Đã sao chép lời mời." : inviteMessage());
 };
+$("qrShareBtn").onclick = shareInvite;
 $("againBtn").onclick = () => {
   $("resultModal").classList.add("hidden");
   if (localMode) startLocal();
@@ -1296,7 +1695,7 @@ $("shareResultBtn").onclick = async () => {
   const link = roomCode && roomCode !== "MAY" ? inviteLink() : location.href.split("?")[0];
   const text = "Bomix: " + $("resultTitle").textContent + " " + $("resultText").textContent + " Vào chơi cùng mình: " + link;
   if (navigator.share) { try { await navigator.share({ title: "Bomix", text, url: link }); } catch {} }
-  else { try { await navigator.clipboard.writeText(text); toast("Đã sao chép kết quả để chia sẻ."); } catch { toast(text); } }
+  else { const ok = await copyText(text); toast(ok ? "Đã sao chép kết quả để chia sẻ." : text); }
 };
 ["😂","😱","❤️","🌸","👟","🔥","Nhận lấy!","Đừng chuyền tôi!","Cứu với!","Hihi!"].forEach((emote) => {
   const btn = document.createElement("button");
@@ -1309,7 +1708,9 @@ $("shareResultBtn").onclick = async () => {
 /* petals, heartbeat, frozen countdown refresh */
 (function petals() {
   const box = $("petals");
-  for (let i = 0; i < 16; i++) {
+  const petalCount = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0
+    : window.innerWidth < 640 ? 8 : 16;
+  for (let i = 0; i < petalCount; i++) {
     const petal = document.createElement("span");
     petal.className = "petal";
     petal.style.left = (i * 61 % 100) + "%";
@@ -1332,6 +1733,14 @@ setInterval(() => {
   if (changed) renderState(state);
 }, 1000);
 
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && roomCode && roomCode !== "MAY" && !localMode
+      && (!ws || ws.readyState === WebSocket.CLOSED)) {
+    clearTimeout(reconnectTimer);
+    openSocket();
+  }
+});
+
 /* init */
 renderProfile();
 saveProfile();
@@ -1346,7 +1755,7 @@ if (inviteRoom) {
   btn.style.marginBottom = "14px";
   btn.textContent = "🎉 Vào phòng được mời " + inviteRoom;
   btn.onclick = () => connect(inviteRoom, null, true);
-  $("quickBtn").parentNode.parentNode.insertBefore(btn, $("quickBtn").parentNode);
+  $("paceGrid").parentNode.insertBefore(btn, $("paceGrid"));
   if (inviteId && inviteId === profile.id) {
     $("inviteNote").textContent = "Đây là link mời phòng " + inviteRoom + " của bạn. Gửi link này cho bạn bè, hoặc bấm nút dưới đây để vào lại phòng.";
   } else if (profile.name && profile.name.length >= 2) {
@@ -1357,7 +1766,8 @@ if (inviteRoom) {
 }
 if (location.protocol.startsWith("http")) {
   fetch("/api/health").then((res) => res.json()).then((data) => {
-    if (data.ok) { $("serverDot").classList.add("on"); $("serverStatus").textContent = "Máy chủ online sẵn sàng"; }
+    if (data.ok) { $("serverDot").classList.add("on");
+      $("serverStatus").textContent = "Máy chủ online sẵn sàng" + (data.version ? " · v" + data.version : ""); }
   }).catch(() => { $("serverStatus").textContent = "Chưa thấy máy chủ online"; });
 } else {
   $("serverStatus").textContent = "Đang mở từ file, chơi với máy";
