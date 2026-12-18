@@ -1,4 +1,5 @@
 # Bomix
+Bomix v7
 
 Game truyền bom chibi chơi trực tiếp trên trình duyệt điện thoại và máy tính.
 
