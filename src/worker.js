@@ -1,4 +1,4 @@
-// Bomix v9 online server for Cloudflare Workers + Durable Objects.
+// Bomix v11 online server for Cloudflare Workers + Durable Objects.
 // One Durable Object instance = one game room. The server is authoritative:
 // it alone knows when each bomb explodes, validates every pass and skill,
 // fills empty seats with bots, and keeps the room in sync for all players.
@@ -30,6 +30,10 @@ const QUICK_POOLS = {
   tournament: Array.from({ length: 8 }, (_, i) => "TOUR" + String(i + 1).padStart(2, "0")),
 };
 const QUICK_ROOMS = [...QUICK_POOLS.fast, ...QUICK_POOLS.classic, ...QUICK_POOLS.tournament];
+// Special Durable Object instance that only keeps the public room directory
+// shown on the homepage. It is never a playable room.
+const DIRECTORY_CODE = "BOMIX-LOBBY"; // <= 12 chars, the room-code limit
+const DIRECTORY_TTL_MS = 30 * 60 * 1000;
 
 const now = () => Date.now();
 const rand = (min, max) => min + Math.random() * (max - min);
@@ -90,24 +94,135 @@ export class BomixRoom {
     this.slowUntil = 0;
     this.kingStreak = { id: null, count: 0 };
     this.invitePairs = new Set();
+    this.directory = new Map(); // only used by the DIRECTORY_CODE instance
+    this.directoryTimer = null;
+    this.lastDirectorySyncAt = 0;
+    this.lastDirectorySignature = "";
+  }
+
+  isDirectoryRoom() { return this.code === DIRECTORY_CODE; }
+
+  roomSummary() {
+    const host = this.playerById(this.hostId)
+      || this.players.find((p) => !p.isBot && p.connected)
+      || this.players.find((p) => !p.isBot) || null;
+    return {
+      code: this.code,
+      phase: this.phase,
+      mode: this.mode,
+      pace: this.pace,
+      isQuick: this.isQuickRoom(),
+      version: 11,
+      humans: this.players.filter((p) => !p.isBot && p.connected).length,
+      players: this.players.length,
+      seated: this.players.filter((p) => !p.spectator).length,
+      spectators: this.players.filter((p) => p.spectator && !p.isBot && p.connected).length,
+      maxPlayers: this.maxPlayers,
+      hostName: host ? host.name : "",
+      hostAvatarSeed: host ? host.avatarSeed : 3,
+      tournamentTotal: this.tournamentTotal,
+      matchNumber: this.matchNumber,
+      updatedAt: now(),
+    };
+  }
+
+  pruneDirectory() {
+    const cutoff = now() - DIRECTORY_TTL_MS;
+    for (const [code, room] of this.directory) {
+      if (!room || room.updatedAt < cutoff || room.humans <= 0) this.directory.delete(code);
+    }
+    if (this.directory.size > 200) {
+      const oldest = [...this.directory.values()].sort((a, b) => a.updatedAt - b.updatedAt);
+      for (const room of oldest.slice(0, this.directory.size - 200)) this.directory.delete(room.code);
+    }
+  }
+
+  async handleDirectory(request, url) {
+    this.pruneDirectory();
+    if (url.pathname.endsWith("/directory/list")) {
+      const rooms = [...this.directory.values()]
+        .sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 60);
+      return json({ rooms });
+    }
+    let body = {};
+    try { body = await request.json(); } catch {}
+    const code = cleanCode(body.code);
+    if (!code || code === DIRECTORY_CODE) return json({ ok: false }, 400);
+    if (url.pathname.endsWith("/directory/unregister") || !(Number(body.humans) > 0)) {
+      this.directory.delete(code);
+      return json({ ok: true });
+    }
+    this.directory.set(code, {
+      code,
+      phase: ["waiting", "playing", "finished"].includes(body.phase) ? body.phase : "waiting",
+      mode: MODES[body.mode] ? body.mode : "classic",
+      pace: PACES[body.pace] ? body.pace : "classic",
+      isQuick: !!body.isQuick,
+      version: 11,
+      humans: clamp(Math.floor(Number(body.humans) || 0), 0, 100),
+      players: clamp(Math.floor(Number(body.players) || 0), 0, 120),
+      seated: clamp(Math.floor(Number(body.seated) || 0), 0, 100),
+      spectators: clamp(Math.floor(Number(body.spectators) || 0), 0, 100),
+      maxPlayers: clamp(Math.floor(Number(body.maxPlayers) || 10), 2, 20),
+      hostName: body.hostName ? cleanName(body.hostName) : "",
+      hostAvatarSeed: clamp(Math.floor(Number(body.hostAvatarSeed) || 3), 0, 99999),
+      tournamentTotal: clamp(Math.floor(Number(body.tournamentTotal) || 0), 0, 9),
+      matchNumber: clamp(Math.floor(Number(body.matchNumber) || 0), 0, 99),
+      updatedAt: now(),
+    });
+    this.pruneDirectory();
+    return json({ ok: true });
+  }
+
+  ensureDirectoryHeartbeat(humans) {
+    if (humans <= 0) {
+      if (this.directoryTimer) { clearTimeout(this.directoryTimer); this.directoryTimer = null; }
+      return;
+    }
+    if (this.directoryTimer) return;
+    this.directoryTimer = setTimeout(() => {
+      this.directoryTimer = null;
+      this.syncDirectory(true);
+    }, 20000);
+  }
+
+  syncDirectory(force = false) {
+    if (this.isDirectoryRoom() || !this.code || !this.env || !this.env.ROOMS) return;
+    const summary = this.roomSummary();
+    this.ensureDirectoryHeartbeat(summary.humans);
+    const signature = [summary.code, summary.phase, summary.mode, summary.pace,
+      summary.humans, summary.players, summary.spectators, summary.maxPlayers,
+      summary.hostName, summary.hostAvatarSeed, summary.tournamentTotal,
+      summary.matchNumber].join("|");
+    const t = now();
+    if (!force && signature === this.lastDirectorySignature
+        && t - this.lastDirectorySyncAt < 15000) return;
+    this.lastDirectorySignature = signature;
+    this.lastDirectorySyncAt = t;
+    try {
+      const stub = this.env.ROOMS.get(this.env.ROOMS.idFromName(DIRECTORY_CODE));
+      const path = summary.humans > 0 ? "/directory/register" : "/directory/unregister";
+      const promise = stub.fetch(new Request(
+        "https://room" + path + "?room=" + DIRECTORY_CODE,
+        { method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify(summary) })).catch(() => {});
+      if (this.ctx && this.ctx.waitUntil) this.ctx.waitUntil(promise);
+    } catch {}
   }
 
   async fetch(request) {
     const url = new URL(request.url);
     const room = cleanCode(url.searchParams.get("room"));
     if (room) this.code = room;
+    if (url.pathname.includes("/directory/")) {
+      if (!this.isDirectoryRoom()) return new Response("Not found", { status: 404 });
+      return this.handleDirectory(request, url);
+    }
     if (url.pathname.endsWith("/status")) {
-      return json({
-        code: this.code,
-        phase: this.phase,
-        mode: this.mode,
-        pace: this.pace,
-        isQuick: this.isQuickRoom(),
-        version: 8,
-        humans: this.players.filter((p) => !p.isBot && p.connected).length,
-        players: this.players.length,
-        maxPlayers: this.maxPlayers,
-      });
+      return json(this.roomSummary());
+    }
+    if (this.isDirectoryRoom()) {
+      return new Response("Directory is not a playable room", { status: 400 });
     }
     if (request.headers.get("Upgrade") !== "websocket") {
       return new Response("Expected WebSocket", { status: 426 });
@@ -169,7 +284,10 @@ export class BomixRoom {
         .sort((a, b) => b.points - a.points),
     };
   }
-  broadcastState() { this.broadcast({ type: "state", state: this.publicState() }); }
+  broadcastState() {
+    this.broadcast({ type: "state", state: this.publicState() });
+    this.syncDirectory();
+  }
   event(kind, data = {}) { this.broadcast({ type: "event", kind, ...data }); }
 
   // ---------- joining / leaving ----------
@@ -226,6 +344,9 @@ export class BomixRoom {
     const id = String(incoming.id || "").slice(0, 64);
     if (!id) return this.send(ws, { type: "error", message: "Thiếu mã người chơi." });
     if (msg.room) this.code = cleanCode(msg.room) || this.code;
+    if (this.isDirectoryRoom()) {
+      return this.send(ws, { type: "error", message: "Phòng này không chơi được.", fatal: true });
+    }
     if (this.isQuickRoom()) this.pace = paceOfCode(this.code);
 
     let player = this.playerById(id);
@@ -815,12 +936,53 @@ async function roomStatus(env, code) {
   return res.json();
 }
 
+async function directoryRooms(env) {
+  const stub = env.ROOMS.get(env.ROOMS.idFromName(DIRECTORY_CODE));
+  const res = await stub.fetch(new Request(
+    "https://room/directory/list?room=" + DIRECTORY_CODE));
+  const data = await res.json();
+  return Array.isArray(data.rooms) ? data.rooms : [];
+}
+
+let publicRoomsCache = { at: 0, data: null };
+async function publicRooms(env) {
+  if (publicRoomsCache.data && Date.now() - publicRoomsCache.at < 2500) {
+    return publicRoomsCache.data;
+  }
+  const [listed, quickStatuses] = await Promise.all([
+    directoryRooms(env).catch(() => []),
+    Promise.all(QUICK_ROOMS.map((code) => roomStatus(env, code).catch(() => null))),
+  ]);
+  const codes = new Set();
+  for (const room of listed) {
+    const code = cleanCode(room && room.code);
+    if (code && code !== DIRECTORY_CODE) codes.add(code);
+  }
+  for (const status of quickStatuses) {
+    if (status && status.humans > 0) codes.add(status.code);
+  }
+  // Verify every listed room live so empty or stale rooms never show.
+  const verified = await Promise.all(
+    [...codes].slice(0, 80).map((code) => roomStatus(env, code).catch(() => null)));
+  const rank = (room) => room.phase === "waiting"
+    ? (room.humans < room.maxPlayers ? 0 : 3)
+    : room.phase === "finished" ? 1 : 2;
+  const rooms = verified
+    .filter((room) => room && room.code && room.code !== DIRECTORY_CODE && room.humans > 0)
+    .sort((a, b) => rank(a) - rank(b) || b.humans - a.humans
+      || String(a.code).localeCompare(String(b.code)))
+    .slice(0, 30);
+  const data = { rooms, total: rooms.length, time: new Date().toISOString() };
+  publicRoomsCache = { at: Date.now(), data };
+  return data;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/health") {
-      return json({ ok: true, game: "Bomix", version: 8, time: new Date().toISOString() });
+      return json({ ok: true, game: "Bomix", version: 11, time: new Date().toISOString() });
     }
     if (url.pathname === "/api/quick") {
       const pace = PACES[url.searchParams.get("pace")] ? url.searchParams.get("pace") : "classic";
@@ -838,12 +1000,13 @@ export default {
       return json({ room: picked ? picked.code : pool[0], pace });
     }
     if (url.pathname === "/api/rooms") {
-      const statuses = await Promise.all(QUICK_ROOMS.map((code) => roomStatus(env, code).catch(() => null)));
-      return json({ rooms: statuses.filter(Boolean) });
+      return json(await publicRooms(env));
     }
     if (url.pathname === "/ws") {
       const code = cleanCode(url.searchParams.get("room"));
-      if (!code || code.length < 3) return new Response("Missing room code", { status: 400 });
+      if (!code || code.length < 3 || code === DIRECTORY_CODE) {
+        return new Response("Missing room code", { status: 400 });
+      }
       const stub = env.ROOMS.get(env.ROOMS.idFromName(code));
       return stub.fetch(request);
     }
@@ -862,10 +1025,12 @@ export default {
       const origin = url.origin;
       let html = await response.text();
       html = html
-        .replaceAll("https://bomix.maxtnoob.workers.dev/og-image.jpg?v=7", origin + "/og-image.jpg?v=8")
-        .replaceAll("https://bomix.maxtnoob.workers.dev/og-image.jpg?v=8", origin + "/og-image.jpg?v=8")
+          .replaceAll("https://bomix.maxtnoob.workers.dev/og-image.jpg?v=11", origin + "/og-image.jpg?v=11")
+        .replaceAll("https://bomix.maxtnoob.workers.dev/og-image.jpg?v=10", origin + "/og-image.jpg?v=11")
+        .replaceAll("https://bomix.maxtnoob.workers.dev/og-image.jpg?v=9", origin + "/og-image.jpg?v=11")
+        .replaceAll("https://bomix.maxtnoob.workers.dev/og-image.jpg?v=11", origin + "/og-image.jpg?v=11")
         .replace(/(<meta property="og:url" content=")[^"]*(")/, "$1" + origin + url.pathname + "$2")
-        .replaceAll("__OG_IMAGE__", origin + "/og-image.jpg?v=8")
+        .replaceAll("__OG_IMAGE__", origin + "/og-image.jpg?v=11")
         .replaceAll("__OG_URL__", origin + url.pathname)
         .replaceAll("__SITE_ORIGIN__", origin);
       const headers = new Headers(response.headers);
