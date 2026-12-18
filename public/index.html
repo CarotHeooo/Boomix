@@ -6,24 +6,24 @@
 <title>Bomix</title>
 <meta name="description" content="Bomix: game truyền bom chibi online, tạo phòng mời bạn bè, giữ bom, chuyền nhanh và là người sống sót cuối cùng.">
 <meta name="theme-color" content="#7FB8A4">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=5">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=7">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=7">
+<link rel="manifest" href="/manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bomix">
 <meta property="og:title" content="Bomix">
-<meta property="og:description" content="Bomix: game truyền bom chibi online, tạo phòng mời bạn bè cùng chơi.">
-<meta property="og:url" content="__OG_URL__">
-<meta property="og:image" content="__OG_IMAGE__">
-<meta property="og:image:secure_url" content="__OG_IMAGE__">
+<meta property="og:description" content="Bomix: game truyền bom chibi, giữ bom, chuyền nhanh cho người khác và là người sống sót cuối cùng. Chơi ngay trên điện thoại.">
+<meta property="og:url" content="https://bomix.maxtnoob.workers.dev/">
+<meta property="og:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=7">
+<meta property="og:image:secure_url" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=7">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Biểu tượng quả bom Bomix">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Bomix">
-<meta name="twitter:description" content="Bomix: game truyền bom chibi online, tạo phòng mời bạn bè cùng chơi.">
-<meta name="twitter:image" content="__OG_IMAGE__">
+<meta name="twitter:description" content="Bomix: game truyền bom chibi, giữ bom, chuyền nhanh cho người khác và là người sống sót cuối cùng. Chơi ngay trên điện thoại.">
+<meta name="twitter:image" content="https://bomix.maxtnoob.workers.dev/og-image.jpg?v=7">
 <style>
 :root{--mint:#BFE3D0;--jade:#7FB8A4;--deep:#2E7D5B;--cream:#FFF6E5;--brown:#3B2A2A;--red:#E63946;--darkred:#B91F30;--gold:#D9A441;--ink:#43302E;--muted:#8A7A6B}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -133,121 +133,147 @@ input.code{text-transform:uppercase;letter-spacing:3px;text-align:center;font-si
   .brand h1{font-size:29px}
   .pill{padding:6px 9px;font-size:13px}
 }
+
+/* v7 compact home: lobby first, less scrolling on iPhone/iPad */
+.wrap{max-width:1180px;padding:calc(8px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+header.top{padding:2px 2px 8px;gap:8px}
+.logo{width:46px;height:46px;border-radius:15px}
+.brand h1{font-size:29px}
+.brand p{font-size:12px;margin-top:1px}
+.card{padding:14px;margin-bottom:12px;border-radius:1.5rem;border-width:3px}
+.card h2{font-size:20px;margin-bottom:3px}
+.card h3{font-size:15px;margin:11px 0 6px}
+.sub{margin-bottom:9px;line-height:1.35}
+.home-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(320px,.88fr);gap:12px;align-items:start}
+.home-grid>.card{margin-bottom:12px;min-width:0}
+.home-grid,.action-grid,.join-row,.lobby-card .grid3,.hero{min-width:0}
+.action-grid>*,.join-row>*,.lobby-card .grid3>*,.hero>*{min-width:0}
+.avatar-picker{max-width:100%}
+.lobby-card{order:1}.profile-card{order:2}
+.hero{grid-template-columns:92px 1fr;gap:11px}
+.hero-avatar{padding:6px 4px;border-radius:1.2rem}
+#heroAvatar svg{width:72px;height:72px;display:block}
+.hero-avatar .rank-name{font-size:14px}
+.hero-avatar .rank-points{font-size:11px;line-height:1.25}
+label.field{margin:7px 0 4px;font-size:14px}
+input[type=text],select{padding:10px 11px;border-radius:.85rem}
+input.code{font-size:18px;padding:9px 8px}
+.avatar-picker{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;max-height:none;padding:7px;scroll-snap-type:x proximity}
+.avatar-option{flex:0 0 58px;scroll-snap-align:start}
+.avatar-option svg{width:50px;height:50px;display:block}
+.skill-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+.skill-card{padding:7px 3px;border-radius:1rem;font-size:13px;line-height:1.15}
+.skill-card small{font-size:10px;line-height:1.2}
+.skill-icon{font-size:20px}
+.btn{padding:11px 16px;border-bottom-width:5px}
+.btn.big{font-size:17px;padding:12px 14px}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.lobby-card .grid3{gap:8px}
+.lobby-card select{font-size:14px}
+.join-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:stretch}
+.offline-btn{margin-top:9px}
+.tabs{margin-bottom:9px}
+.tab{padding:8px 13px}
+.arena{height:min(54dvh,500px);min-height:330px}
+.room-code{font-size:26px}
+.banner{margin:9px 0;min-height:42px;padding:8px 12px}
+.controls{margin-top:9px}
+.log{max-height:110px}
+@media(max-width:820px){
+  .home-grid{grid-template-columns:1fr;gap:0}
+  .hero{grid-template-columns:86px 1fr}
+  #heroAvatar svg{width:66px;height:66px}
+}
+@media(max-width:640px){
+  .wrap{padding-left:calc(9px + env(safe-area-inset-left));padding-right:calc(9px + env(safe-area-inset-right))}
+  .logo{width:42px;height:42px}
+  .brand h1{font-size:26px}
+  .brand p{display:none}
+  .pill{padding:6px 8px;font-size:12px}
+  .icon-btn{width:38px;height:38px}
+  .card{padding:12px;border-radius:1.35rem}
+  .lobby-card .grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .lobby-card label.field{font-size:12px;white-space:nowrap}
+  .lobby-card select{font-size:13px;padding:9px 5px}
+  .action-grid{gap:7px}
+  .btn.big{font-size:15px;padding:12px 8px}
+  .join-row{gap:7px}
+  .skill-card small{display:none}
+  .skill-card{font-size:12px}
+  .avatar-picker{grid-template-columns:none}
+  .arena{height:min(52dvh,440px);min-height:320px}
+  .seat{width:72px}
+  .center-bomb .bomb-emoji{font-size:56px}
+}
+@media(max-width:380px){
+  .hero{grid-template-columns:76px 1fr;gap:9px}
+  #heroAvatar svg{width:58px;height:58px}
+  .skill-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .skill-card{font-size:11px;padding:6px 2px}
+  .action-grid{grid-template-columns:1fr 1fr}
+  .btn.big{font-size:14px}
+  .room-head{gap:6px}
+  .room-head .btn.small{padding:8px 10px;font-size:13px}
+}
+@media(orientation:landscape) and (max-height:520px){
+  .wrap{padding-top:calc(5px + env(safe-area-inset-top));padding-bottom:14px}
+  header.top{padding-bottom:5px}
+  .logo{width:36px;height:36px;border-radius:12px}
+  .brand h1{font-size:23px}
+  .brand p{display:none}
+  .home-grid{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:10px}
+  .card{padding:10px 12px;margin-bottom:9px}
+  .card h2{font-size:18px}
+  .card h3{margin:8px 0 5px}
+  .sub{font-size:13px;margin-bottom:7px}
+  .btn.big{padding:10px 8px;font-size:15px}
+  input[type=text],select{padding:8px 9px}
+  .hero{grid-template-columns:72px 1fr;gap:9px}
+  #heroAvatar svg{width:54px;height:54px}
+  .skill-card small{display:none}
+  .avatar-option{flex-basis:50px}
+  .avatar-option svg{width:42px;height:42px}
+  .arena{height:calc(100dvh - 196px);min-height:230px}
+  .seat{width:62px;padding:2px}
+  .seat .name{font-size:10px}
+  .seat .meta{display:none}
+  .center-bomb .bomb-emoji{font-size:42px}
+  .banner{min-height:36px;margin:7px 0;padding:6px 10px}
+  .log{max-height:64px}
+  .controls{gap:6px;margin-top:7px}
+  .emote-btn{padding:6px 9px}
+}
+@media(min-width:821px) and (orientation:portrait){
+  .arena{height:min(48dvh,520px)}
+}
+#bootLoading{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,#DFF3E7,#FFF6E5 55%,#FFE9EC);color:var(--brown);text-align:center;padding:24px}
+#bootLoading .boot-bomb{font-size:64px;animation:bootBounce .8s ease-in-out infinite alternate}
+#bootLoading b{font-size:30px}
+#bootLoading p{margin:0;color:var(--muted);font-weight:750;line-height:1.45;max-width:320px}
+#bootLoading a{display:none;background:var(--red);color:#fff;text-decoration:none;font-weight:950;border-radius:999px;padding:12px 20px}
+@keyframes bootBounce{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-12px) rotate(4deg)}}
 </style>
 </head>
 <body>
+<div id="bootLoading" role="status"><div class="boot-bomb">💣</div><b>Bomix</b><p id="bootText">Đang tải game, chờ một chút nhé...</p><a id="bootReload" href="/">Tải lại game</a></div>
+<script>
+window.__bomixBootTimer=setTimeout(function(){var t=document.getElementById("bootText");var a=document.getElementById("bootReload");if(t)t.textContent="Game tải hơi lâu. Kiểm tra mạng rồi bấm Tải lại game.";if(a)a.style.display="inline-block";},7000);
+window.addEventListener("error",function(){var t=document.getElementById("bootText");var a=document.getElementById("bootReload");if(t&&document.getElementById("bootLoading"))t.textContent="Game gặp lỗi khi tải. Bấm Tải lại game để thử lại.";if(a)a.style.display="inline-block";});
+</script>
+<noscript><div style="padding:24px;text-align:center;font-weight:900">Bomix cần bật JavaScript để chơi. Hãy mở link bằng Safari hoặc Chrome.</div></noscript>
+
 <div id="petals"></div>
 <div class="wrap">
   <header class="top">
-    <img class="logo" src="favicon.png?v=5" alt="Bomix">
+    <img class="logo" src="/favicon.png?v=7" alt="Bomix">
     <div class="brand"><h1>Bomix</h1><p>Truyền bom chibi online</p></div>
     <div class="spacer"></div>
     <span class="pill" id="coinPill">🪙 0</span>
     <button class="icon-btn" id="soundBtn" aria-label="Bật tắt âm thanh">🔊</button>
   </header>
 
-  <section class="card">
-    <div class="hero">
-      <div class="hero-avatar">
-        <div id="heroAvatar"></div>
-        <div class="rank-name" id="rankName">Luyện Khí</div>
-        <div class="rank-points" id="rankPoints">0 điểm hạng</div>
-      </div>
-      <div>
-        <h2>Hồ sơ người chơi</h2>
-        <p class="sub">Chọn nhân vật, đặt tên và mang theo một kỹ năng vào trận.</p>
-        <label class="field" for="nameInput">Tên hiển thị</label>
-        <input type="text" id="nameInput" maxlength="20" placeholder="Ví dụ: Bé Tiên Nhỏ">
-        <h3>Kỹ năng</h3>
-        <div class="skill-grid" id="skillGrid"></div>
-      </div>
-    </div>
-    <h3>Chọn nhân vật chibi · 48 mẫu miễn phí + 12 mẫu hiếm</h3>
-    <div class="avatar-picker" id="avatarPicker"></div>
-    <p class="sub" style="margin-top:10px">Nhân vật hiếm có gắn giá xu. Bấm vào để mở khóa và chọn luôn.</p>
-  </section>
 
-  <nav class="tabs">
-    <button class="tab active" data-tab="lobby">🎮 Sảnh chơi</button>
-    <button class="tab" data-tab="quests">🎯 Nhiệm vụ ngày</button>
-    <button class="tab" data-tab="board">🏆 Xếp hạng</button>
-    <button class="tab" data-tab="help">📖 Cách chơi</button>
-  </nav>
 
-  <section class="card" id="tab-lobby">
-    <div class="row" style="justify-content:space-between">
-      <h2>Sảnh chơi online</h2>
-      <span class="pill"><span class="status-dot" id="serverDot"></span><span id="serverStatus">Đang kiểm tra máy chủ</span></span>
-    </div>
-    <p class="sub" id="inviteNote">Chơi nhanh để ghép với người đang online, hoặc tạo phòng riêng gửi link mời bạn bè vào cùng chơi.</p>
-    <button class="btn red big" id="quickBtn">⚡ Chơi nhanh online</button>
-
-    <h3>Tạo phòng riêng</h3>
-    <div class="grid3">
-      <div>
-        <label class="field" for="modeSelect">Chế độ</label>
-        <select id="modeSelect">
-          <option value="classic">Kinh điển</option>
-          <option value="team">Đấu đội 3 đấu 3</option>
-          <option value="survival">Sinh tồn đông người</option>
-          <option value="double">Bom kép 2 quả</option>
-          <option value="king">Vua Bom giữ ngôi</option>
-        </select>
-      </div>
-      <div>
-        <label class="field" for="maxSelect">Số người tối đa</label>
-        <select id="maxSelect">
-          <option value="5">5 người</option>
-          <option value="6">6 người</option>
-          <option value="10" selected>10 người</option>
-          <option value="20">20 người</option>
-        </select>
-      </div>
-      <div>
-        <label class="field" for="tournamentSelect">Giải đấu nhóm bạn</label>
-        <select id="tournamentSelect">
-          <option value="0">Không, chơi từng trận</option>
-          <option value="3">Giải 3 trận</option>
-          <option value="5">Giải 5 trận</option>
-          <option value="7">Giải 7 trận</option>
-        </select>
-      </div>
-    </div>
-    <div style="height:12px"></div>
-    <button class="btn big" id="createBtn">🏠 Tạo phòng và mời bạn</button>
-
-    <h3>Vào phòng bằng mã</h3>
-    <div class="grid2">
-      <input type="text" class="code" id="joinCode" maxlength="12" placeholder="MÃ PHÒNG">
-      <button class="btn gold" id="joinBtn">Vào phòng</button>
-    </div>
-    <div style="height:12px"></div>
-    <button class="btn white big" id="offlineBtn">🤖 Chơi với máy khi chưa có mạng</button>
-  </section>
-
-  <section class="card hidden" id="tab-quests">
-    <h2>Nhiệm vụ ngày</h2>
-    <p class="sub">Hoàn thành nhiệm vụ để nhận xu mở nhân vật hiếm. Nhiệm vụ làm mới mỗi ngày.</p>
-    <div id="questList"></div>
-  </section>
-
-  <section class="card hidden" id="tab-board">
-    <h2>Xếp hạng</h2>
-    <p class="sub" id="seasonNote">Hạng tiên hiệp theo mùa, điểm hạng tăng khi thắng trận online và chuyền sát nút.</p>
-    <div id="boardList"></div>
-  </section>
-
-  <section class="card hidden" id="tab-help">
-    <h2>Cách chơi</h2>
-    <div class="help-list">
-      <p><b>Mục tiêu:</b> bom sẽ nổ bí mật sau vài giây, không hiện đếm ngược. Đang giữ bom thì bấm vào người khác để chuyền. Người sống sót cuối cùng thắng.</p>
-      <p><b>Bom đặc biệt:</b> bom băng đóng băng người giữ 2 giây, bom vàng bị nổ mất thêm điểm nhưng chuyền đi được tính thưởng, bom lửa nổ nhanh hơn.</p>
-      <p><b>Kỹ năng:</b> Khiên Tiên chịu một lần nổ, Đảo Chiều chuyền ngược lại người vừa chuyền cho mình, Tráo Thân đổi chỗ và đẩy bom sang người khác, Gài Bẫy làm người nhận tiếp theo bị đóng băng.</p>
-      <p><b>Chuyền sát nút:</b> chuyền đi trong 1 giây cuối trước khi nổ được cộng điểm và xu thưởng.</p>
-      <p><b>Sự kiện:</b> Gió Tiên đảo vị trí, Mưa Hoa che màn hình, Sấm Sét khóa tay, Trăng Non làm chuyền chậm lại.</p>
-      <p><b>Khán giả:</b> bị loại hoặc vào phòng muộn thì bấm vào người mình đoán thắng để nhận xu nếu đoán đúng.</p>
-    </div>
-  </section>
 
   <section class="card hidden" id="roomCard">
     <div class="room-head">
@@ -283,6 +309,110 @@ input.code{text-transform:uppercase;letter-spacing:3px;text-align:center;font-si
     <h3>Diễn biến</h3>
     <div class="log" id="log"></div>
   </section>
+
+  <div class="home-grid">
+  <section class="card lobby-card" id="tab-lobby">
+    <div class="row" style="justify-content:space-between">
+      <h2>Sảnh chơi online</h2>
+      <span class="pill"><span class="status-dot" id="serverDot"></span><span id="serverStatus">Đang kiểm tra máy chủ</span></span>
+    </div>
+    <p class="sub" id="inviteNote">Chơi nhanh để ghép với người đang online, hoặc tạo phòng riêng gửi link mời bạn bè vào cùng chơi.</p>
+    <div class="action-grid">
+      <button class="btn red big" id="quickBtn">⚡ Chơi nhanh</button>
+      <button class="btn big" id="createBtn">🏠 Tạo phòng mời bạn</button>
+    </div>
+
+    <h3>Tùy chọn phòng riêng</h3>
+    <div class="grid3">
+      <div>
+        <label class="field" for="modeSelect">Chế độ</label>
+        <select id="modeSelect">
+          <option value="classic">Kinh điển</option>
+          <option value="team">Đấu đội 3 đấu 3</option>
+          <option value="survival">Sinh tồn đông người</option>
+          <option value="double">Bom kép 2 quả</option>
+          <option value="king">Vua Bom giữ ngôi</option>
+        </select>
+      </div>
+      <div>
+        <label class="field" for="maxSelect">Số người</label>
+        <select id="maxSelect">
+          <option value="5">5 người</option>
+          <option value="6">6 người</option>
+          <option value="10" selected>10 người</option>
+          <option value="20">20 người</option>
+        </select>
+      </div>
+      <div>
+        <label class="field" for="tournamentSelect">Giải đấu</label>
+        <select id="tournamentSelect">
+          <option value="0">Không, chơi từng trận</option>
+          <option value="3">Giải 3 trận</option>
+          <option value="5">Giải 5 trận</option>
+          <option value="7">Giải 7 trận</option>
+        </select>
+      </div>
+    </div>
+    <h3>Vào phòng bằng mã</h3>
+    <div class="join-row">
+      <input type="text" class="code" id="joinCode" maxlength="12" placeholder="MÃ PHÒNG">
+      <button class="btn gold" id="joinBtn">Vào phòng</button>
+    </div>
+    <button class="btn white big offline-btn" id="offlineBtn">🤖 Chơi với máy</button>
+  </section>
+  <section class="card profile-card">
+    <div class="hero">
+      <div class="hero-avatar">
+        <div id="heroAvatar"></div>
+        <div class="rank-name" id="rankName">Luyện Khí</div>
+        <div class="rank-points" id="rankPoints">0 điểm hạng</div>
+      </div>
+      <div>
+        <h2>Hồ sơ người chơi</h2>
+        <p class="sub">Đặt tên, chọn kỹ năng và nhân vật.</p>
+        <label class="field" for="nameInput">Tên hiển thị</label>
+        <input type="text" id="nameInput" maxlength="20" placeholder="Ví dụ: Bé Tiên Nhỏ">
+        <h3>Kỹ năng</h3>
+        <div class="skill-grid" id="skillGrid"></div>
+      </div>
+    </div>
+    <h3>Nhân vật chibi · vuốt ngang để chọn</h3>
+    <div class="avatar-picker" id="avatarPicker"></div>
+    <p class="sub" style="margin:7px 0 0">48 mẫu miễn phí, 12 mẫu hiếm mở bằng xu.</p>
+  </section>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="lobby">🎮 Sảnh chơi</button>
+    <button class="tab" data-tab="quests">🎯 Nhiệm vụ ngày</button>
+    <button class="tab" data-tab="board">🏆 Xếp hạng</button>
+    <button class="tab" data-tab="help">📖 Cách chơi</button>
+  </nav>
+
+  <section class="card hidden" id="tab-quests">
+    <h2>Nhiệm vụ ngày</h2>
+    <p class="sub">Hoàn thành nhiệm vụ để nhận xu mở nhân vật hiếm. Nhiệm vụ làm mới mỗi ngày.</p>
+    <div id="questList"></div>
+  </section>
+
+  <section class="card hidden" id="tab-board">
+    <h2>Xếp hạng</h2>
+    <p class="sub" id="seasonNote">Hạng tiên hiệp theo mùa, điểm hạng tăng khi thắng trận online và chuyền sát nút.</p>
+    <div id="boardList"></div>
+  </section>
+
+  <section class="card hidden" id="tab-help">
+    <h2>Cách chơi</h2>
+    <div class="help-list">
+      <p><b>Mục tiêu:</b> bom sẽ nổ bí mật sau vài giây, không hiện đếm ngược. Đang giữ bom thì bấm vào người khác để chuyền. Người sống sót cuối cùng thắng.</p>
+      <p><b>Bom đặc biệt:</b> bom băng đóng băng người giữ 2 giây, bom vàng bị nổ mất thêm điểm nhưng chuyền đi được tính thưởng, bom lửa nổ nhanh hơn.</p>
+      <p><b>Kỹ năng:</b> Khiên Tiên chịu một lần nổ, Đảo Chiều chuyền ngược lại người vừa chuyền cho mình, Tráo Thân đổi chỗ và đẩy bom sang người khác, Gài Bẫy làm người nhận tiếp theo bị đóng băng.</p>
+      <p><b>Chuyền sát nút:</b> chuyền đi trong 1 giây cuối trước khi nổ được cộng điểm và xu thưởng.</p>
+      <p><b>Sự kiện:</b> Gió Tiên đảo vị trí, Mưa Hoa che màn hình, Sấm Sét khóa tay, Trăng Non làm chuyền chậm lại.</p>
+      <p><b>Khán giả:</b> bị loại hoặc vào phòng muộn thì bấm vào người mình đoán thắng để nhận xu nếu đoán đúng.</p>
+    </div>
+  </section>
+
 </div>
 
 <div class="modal hidden" id="resultModal">
@@ -419,6 +549,17 @@ function loadProfile() {
       skill: "shield", coins: 150, score: 0, rankPoints: 0, unlocked: [], appliedMatches: [],
       quests: { date: todayKey(), progress: {}, claimed: [] }, lastLogin: "", season: seasonKey() };
   }
+  p.name = typeof p.name === "string" ? p.name : "";
+  p.avatarSeed = Number.isFinite(p.avatarSeed) ? p.avatarSeed : SEEDS.free[0];
+  p.skill = SKILLS[p.skill] ? p.skill : "shield";
+  p.coins = Number.isFinite(p.coins) ? p.coins : 150;
+  p.score = Number.isFinite(p.score) ? p.score : 0;
+  p.rankPoints = Number.isFinite(p.rankPoints) ? p.rankPoints : 0;
+  p.unlocked = Array.isArray(p.unlocked) ? p.unlocked : [];
+  p.appliedMatches = Array.isArray(p.appliedMatches) ? p.appliedMatches : [];
+  if (!p.quests || typeof p.quests !== "object") p.quests = { date: todayKey(), progress: {}, claimed: [] };
+  p.quests.progress = p.quests.progress && typeof p.quests.progress === "object" ? p.quests.progress : {};
+  p.quests.claimed = Array.isArray(p.quests.claimed) ? p.quests.claimed : [];
   if (p.quests.date !== todayKey()) p.quests = { date: todayKey(), progress: {}, claimed: [] };
   if (p.season !== seasonKey()) { p.rankPoints = Math.floor((p.rankPoints || 0) / 2); p.season = seasonKey(); }
   if (p.lastLogin !== todayKey()) { p.coins = (p.coins || 0) + 30; p.lastLogin = todayKey(); p._loginBonus = true; }
@@ -577,8 +718,14 @@ function escapeHtml(text) {
 
 /* ---------- online connection ---------- */
 const params = new URLSearchParams(location.search);
-const inviteRoom = (params.get("room") || "").toUpperCase();
-const inviteId = params.get("invite") || "";
+const hashParams = new URLSearchParams(location.hash.replace(/^#/, ""));
+const pathParts = location.pathname.split("/").filter(Boolean).map((part) => {
+  try { return decodeURIComponent(part); } catch { return part; }
+});
+const pathRoom = (pathParts[0] === "room" || pathParts[0] === "phong") ? (pathParts[1] || "") : "";
+const pathInvite = pathRoom ? (pathParts[2] || "") : "";
+const inviteRoom = (hashParams.get("room") || params.get("room") || pathRoom || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 12);
+const inviteId = hashParams.get("invite") || params.get("invite") || pathInvite || "";
 let ws = null, roomCode = "", serverState = null, localMode = false;
 let intentionalClose = false, reconnectTimer = null, createSettings = null;
 let emoteBubbles = new Map(), holderSince = 0, wasHolding = false;
@@ -593,10 +740,14 @@ function validProfile() {
   return true;
 }
 function inviteLink() {
-  const base = location.origin !== "null" && location.protocol.startsWith("http")
-    ? location.origin + location.pathname
-    : location.href.split("?")[0];
-  return base + "?room=" + encodeURIComponent(roomCode) + "&invite=" + encodeURIComponent(profile.id);
+  if (location.origin !== "null" && location.protocol.startsWith("http")) {
+    return location.origin + "/room/" + encodeURIComponent(roomCode) + "/" + encodeURIComponent(profile.id);
+  }
+  return location.href.split("#")[0].split("?")[0]
+    + "#room=" + encodeURIComponent(roomCode) + "&invite=" + encodeURIComponent(profile.id);
+}
+function inviteMessage() {
+  return "Vào phòng Bomix " + roomCode + " chơi truyền bom với mình nhé: " + inviteLink();
 }
 function connect(code, settings, isPrivate) {
   if (!validProfile()) return;
@@ -1125,13 +1276,13 @@ $("leaveBtn").onclick = () => {
   toast("Đã rời phòng.");
 };
 $("copyInviteBtn").onclick = async () => {
-  const link = inviteLink();
-  try { await navigator.clipboard.writeText(link); toast("Đã sao chép link mời, dán vào Zalo gửi bạn bè."); }
-  catch { toast(link); }
+  const text = inviteMessage();
+  try { await navigator.clipboard.writeText(text); toast("Đã sao chép lời mời, dán vào Zalo hoặc Messenger gửi bạn bè."); }
+  catch { toast(text); }
 };
 $("shareInviteBtn").onclick = async () => {
   const link = inviteLink();
-  const text = "Vào phòng Bomix " + roomCode + " chơi truyền bom với mình nhé: " + link;
+  const text = inviteMessage();
   if (navigator.share) { try { await navigator.share({ title: "Bomix", text, url: link }); } catch {} }
   else { try { await navigator.clipboard.writeText(text); toast("Đã sao chép lời mời."); } catch { toast(text); } }
 };
@@ -1184,6 +1335,8 @@ setInterval(() => {
 /* init */
 renderProfile();
 saveProfile();
+clearTimeout(window.__bomixBootTimer);
+{ const boot = $("bootLoading"); if (boot) boot.remove(); }
 if (profile._loginBonus) setTimeout(() => toast("🎁 Đăng nhập hôm nay nhận 30 xu!"), 600);
 if (inviteRoom) {
   $("joinCode").value = inviteRoom;
@@ -1193,8 +1346,14 @@ if (inviteRoom) {
   btn.style.marginBottom = "14px";
   btn.textContent = "🎉 Vào phòng được mời " + inviteRoom;
   btn.onclick = () => connect(inviteRoom, null, true);
-  $("tab-lobby").insertBefore(btn, $("quickBtn"));
-  if (profile.name && profile.name.length >= 2) setTimeout(() => connect(inviteRoom, null, true), 500);
+  $("quickBtn").parentNode.parentNode.insertBefore(btn, $("quickBtn").parentNode);
+  if (inviteId && inviteId === profile.id) {
+    $("inviteNote").textContent = "Đây là link mời phòng " + inviteRoom + " của bạn. Gửi link này cho bạn bè, hoặc bấm nút dưới đây để vào lại phòng.";
+  } else if (profile.name && profile.name.length >= 2) {
+    setTimeout(() => connect(inviteRoom, null, true), 500);
+  } else {
+    setTimeout(() => $("tab-lobby").scrollIntoView({ behavior: "smooth", block: "start" }), 350);
+  }
 }
 if (location.protocol.startsWith("http")) {
   fetch("/api/health").then((res) => res.json()).then((data) => {
