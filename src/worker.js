@@ -1,4 +1,4 @@
-// Bomix online server for Cloudflare Workers + Durable Objects.
+// Bomix v8 online server for Cloudflare Workers + Durable Objects.
 // One Durable Object instance = one game room. The server is authoritative:
 // it alone knows when each bomb explodes, validates every pass and skill,
 // fills empty seats with bots, and keeps the room in sync for all players.
@@ -11,16 +11,42 @@ const MODES = {
   king:     { target: 5,  maxCap: 10, bombs: 1 },
 };
 const SKILLS = ["shield", "reverse", "swap", "trap"];
+const SKILL_UNLOCK = { shield: 0, reverse: 100, swap: 250, trap: 500 };
+const PACES = {
+  fast:       { target: 5, fuse: 0.72, botHold: [450, 1500] },
+  classic:    { target: 5, fuse: 1,    botHold: [700, 2600] },
+  tournament: { target: 6, fuse: 1.12, botHold: [800, 2800] },
+};
 const BOT_NAMES = ["Mây Hồng","Tiểu Long","Bé Đào","Sen Ngọc","Rùa Xanh","Hạc Tiên","Bánh Bao","Mèo Mây","Trà Sữa","Bé Thỏ","Mít Ướt","Cún Con","Bé Gấu","Su Su","Bơ Béo","Tí Nị","Ú Nu","Bé Cam","Tiểu Yến","Bé Xoài"];
-const QUICK_ROOMS = Array.from({ length: 12 }, (_, i) => "QUICK" + String(i + 1).padStart(2, "0"));
+const QUICK_POOLS = {
+  fast: Array.from({ length: 8 }, (_, i) => "FAST" + String(i + 1).padStart(2, "0")),
+  classic: Array.from({ length: 12 }, (_, i) => "QUICK" + String(i + 1).padStart(2, "0")),
+  tournament: Array.from({ length: 8 }, (_, i) => "TOUR" + String(i + 1).padStart(2, "0")),
+};
+const QUICK_ROOMS = [...QUICK_POOLS.fast, ...QUICK_POOLS.classic, ...QUICK_POOLS.tournament];
 
 const now = () => Date.now();
 const rand = (min, max) => min + Math.random() * (max - min);
 const choice = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const uid = (prefix) => prefix + "-" + Math.random().toString(36).slice(2, 10);
-const cleanName = (v) => String(v || "Người chơi").trim().slice(0, 20) || "Người chơi";
 const cleanCode = (v) => String(v || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 12);
+const normalizeName = (v) => String(v || "").toLowerCase().normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+function isBadName(v) {
+  const compact = normalizeName(v).replace(/[^a-z0-9]/g, "");
+  const blocked = ["ditme", "dume", "duma", "vailon", "cailon", "conlon", "concac",
+    "caiconcac", "dmm", "dcm", "vkl", "vcl", "fuck", "shit", "bitch", "porno", "xxx"];
+  return blocked.some((word) => compact.includes(word));
+}
+const cleanName = (v) => {
+  const name = String(v || "Người chơi").trim().slice(0, 20) || "Người chơi";
+  return isBadName(name) ? "Người chơi" : name;
+};
+const skillUnlocked = (skill, rankPoints) =>
+  SKILLS.includes(skill) && (Number(rankPoints) || 0) >= (SKILL_UNLOCK[skill] || 0);
+const paceOfCode = (code) => code.startsWith("FAST") ? "fast"
+  : code.startsWith("TOUR") ? "tournament" : "classic";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -39,6 +65,9 @@ export class BomixRoom {
     this.hostId = null;
     this.phase = "waiting"; // waiting | playing | finished
     this.mode = "classic";
+    this.pace = "classic"; // fast | classic | tournament
+    this.autoStartTimer = null;
+    this.autoStartAt = 0;
     this.maxPlayers = 10;
     this.tournamentTotal = 0;
     this.matchNumber = 0;
@@ -67,6 +96,9 @@ export class BomixRoom {
         code: this.code,
         phase: this.phase,
         mode: this.mode,
+        pace: this.pace,
+        isQuick: this.isQuickRoom(),
+        version: 8,
         humans: this.players.filter((p) => !p.isBot && p.connected).length,
         players: this.players.length,
         maxPlayers: this.maxPlayers,
@@ -105,6 +137,9 @@ export class BomixRoom {
       code: this.code,
       phase: this.phase,
       mode: this.mode,
+      pace: this.pace,
+      isQuick: this.isQuickRoom(),
+      autoStartInMs: Math.max(0, this.autoStartAt - t),
       maxPlayers: this.maxPlayers,
       hostId: this.hostId,
       matchNumber: this.matchNumber,
@@ -169,6 +204,7 @@ export class BomixRoom {
 
   applySettings(settings) {
     if (MODES[settings.mode]) this.mode = settings.mode;
+    if (PACES[settings.pace]) this.pace = settings.pace;
     const cap = MODES[this.mode].maxCap;
     if (Number.isFinite(settings.maxPlayers)) {
       this.maxPlayers = clamp(Math.floor(settings.maxPlayers), 2, cap);
@@ -178,6 +214,7 @@ export class BomixRoom {
     if (Number.isFinite(settings.tournamentTotal)) {
       this.tournamentTotal = clamp(Math.floor(settings.tournamentTotal), 0, 9);
     }
+    if (this.pace === "tournament" && this.tournamentTotal < 3) this.tournamentTotal = 3;
   }
 
   handleJoin(ws, msg) {
@@ -185,6 +222,7 @@ export class BomixRoom {
     const id = String(incoming.id || "").slice(0, 64);
     if (!id) return this.send(ws, { type: "error", message: "Thiếu mã người chơi." });
     if (msg.room) this.code = cleanCode(msg.room) || this.code;
+    if (this.isQuickRoom()) this.pace = paceOfCode(this.code);
 
     let player = this.playerById(id);
     const isNew = !player;
@@ -202,7 +240,7 @@ export class BomixRoom {
       player = {
         id, name,
         avatarSeed: clamp(Math.floor(Number(incoming.avatarSeed) || 3), 0, 99999),
-        skill: SKILLS.includes(incoming.skill) ? incoming.skill : "shield",
+        skill: skillUnlocked(incoming.skill, incoming.rankPoints) ? incoming.skill : "shield",
         rankPoints: clamp(Math.floor(Number(incoming.rankPoints) || 0), 0, 100000),
         isBot: false, connected: true, ready: false,
         alive: false, spectator: spectatorSeat, team: 0,
@@ -215,7 +253,10 @@ export class BomixRoom {
       player.connected = true;
       player.name = cleanName(incoming.name || player.name);
       player.avatarSeed = clamp(Math.floor(Number(incoming.avatarSeed) || player.avatarSeed), 0, 99999);
-      if (this.phase !== "playing" && SKILLS.includes(incoming.skill)) player.skill = incoming.skill;
+      player.rankPoints = clamp(Math.floor(Number(incoming.rankPoints) || player.rankPoints || 0), 0, 100000);
+      if (this.phase !== "playing") {
+        player.skill = skillUnlocked(incoming.skill, player.rankPoints) ? incoming.skill : "shield";
+      }
       const timer = this.disconnectTimers.get(id);
       if (timer) { clearTimeout(timer); this.disconnectTimers.delete(id); }
     }
@@ -240,6 +281,7 @@ export class BomixRoom {
       }
     }
     this.broadcastState();
+    this.scheduleQuickAutoStart();
   }
 
   handleDisconnect(ws) {
@@ -253,6 +295,7 @@ export class BomixRoom {
     player.connected = false;
     if (this.hostId === playerId && this.phase !== "playing") this.migrateHost();
     this.broadcastState();
+    this.scheduleQuickAutoStart();
     // 30 second grace period to reconnect before penalty / removal.
     const timer = setTimeout(() => {
       this.disconnectTimers.delete(playerId);
@@ -262,6 +305,7 @@ export class BomixRoom {
       this.players = this.players.filter((x) => x.id !== playerId);
       if (this.hostId === playerId) this.migrateHost();
       this.broadcastState();
+      this.scheduleQuickAutoStart();
     }, 30000);
     this.disconnectTimers.set(playerId, timer);
   }
@@ -272,6 +316,7 @@ export class BomixRoom {
     for (const [ws, pid] of this.sessions) if (pid === player.id) this.sessions.set(ws, null);
     if (this.hostId === player.id) this.migrateHost();
     this.broadcastState();
+    this.scheduleQuickAutoStart();
   }
 
   migrateHost() {
@@ -304,6 +349,8 @@ export class BomixRoom {
   // ---------- match flow ----------
   startMatch() {
     if (this.phase === "playing") return;
+    if (this.autoStartTimer) { clearTimeout(this.autoStartTimer); this.autoStartTimer = null; }
+    this.autoStartAt = 0;
     // Late spectators become players; old bots are replaced by fresh fill.
     this.players = this.players.filter((p) => !p.isBot);
     let seated = 0;
@@ -314,16 +361,20 @@ export class BomixRoom {
     }
     const humans = this.players.filter((p) => !p.spectator).length;
     if (humans === 0) return;
-    const target = Math.min(MODES[this.mode].target, this.maxPlayers);
+    const modeTarget = MODES[this.mode].target;
+    const target = Math.min(this.maxPlayers,
+      this.pace === "tournament" ? Math.max(modeTarget, PACES.tournament.target) : modeTarget);
     const usedNames = new Set(this.players.map((p) => p.name));
     while (this.players.filter((p) => !p.spectator).length < target) {
       let name = choice(BOT_NAMES);
       if (usedNames.has(name)) name = name + " " + Math.floor(rand(2, 99));
       usedNames.add(name);
+      const botRank = Math.floor(rand(0, 700));
+      const botSkills = SKILLS.filter((skill) => skillUnlocked(skill, botRank));
       const bot = {
         id: uid("bot"), name,
         avatarSeed: Math.floor(rand(0, 1400)) + (Math.random() < 0.4 ? 10000 : 0),
-        skill: choice(SKILLS), rankPoints: Math.floor(rand(0, 600)),
+        skill: choice(botSkills), rankPoints: botRank,
         isBot: true, connected: true, ready: true, alive: true, spectator: false,
         team: 0, frozenUntil: 0, shieldUsed: false, skillUsed: false, lastPassAt: 0,
       };
@@ -339,7 +390,8 @@ export class BomixRoom {
     }
     this.participants = new Set(this.alivePlayers().map((p) => p.id));
     this.stats = new Map([...this.participants].map((id) => [id, {
-      passes: 0, clutch: 0, goldPass: 0, goldExploded: 0, quit: false, placement: 0,
+      passes: 0, clutch: 0, goldPass: 0, goldExploded: 0, fakeSurvived: 0,
+      twinPass: 0, quit: false, placement: 0,
     }]));
     this.guesses.clear();
     this.bombs = [];
@@ -350,27 +402,58 @@ export class BomixRoom {
     this.slowUntil = 0;
     const alive = this.alivePlayers();
     const holders = [...alive].sort(() => Math.random() - 0.5).slice(0, MODES[this.mode].bombs);
-    for (const holder of holders) this.bombs.push(this.createBomb(holder.id));
+    for (const holder of holders) this.addBomb(holder.id);
     this.event("matchStart", { mode: this.mode, matchNumber: this.matchNumber });
     this.broadcastState();
     this.scheduleBotLoop();
     this.scheduleRandomEvent();
   }
 
-  createBomb(holderId) {
-    const roll = Math.random();
-    const type = roll < 0.62 ? "normal" : roll < 0.75 ? "ice" : roll < 0.87 ? "gold" : "fire";
-    const fuse = type === "fire" ? rand(3000, 6000)
+  createBomb(holderId, options = {}) {
+    const weights = this.pace === "fast"
+      ? [["normal", .42], ["ice", .08], ["gold", .10], ["fire", .20], ["fake", .08], ["twin", .12]]
+      : this.pace === "tournament"
+      ? [["normal", .55], ["ice", .12], ["gold", .15], ["fire", .06], ["fake", .07], ["twin", .05]]
+      : [["normal", .52], ["ice", .12], ["gold", .12], ["fire", .10], ["fake", .07], ["twin", .07]];
+    let type = options.forceType || "normal";
+    if (!options.forceType) {
+      let roll = Math.random();
+      for (const [name, weight] of weights) {
+        if (roll < weight) { type = name; break; }
+        roll -= weight;
+      }
+    }
+    const baseFuse = type === "fire" ? rand(3000, 6000)
       : type === "ice" ? rand(6000, 10000)
       : type === "gold" ? rand(5000, 9000)
+      : type === "fake" ? rand(4500, 8000)
+      : type === "twin" ? rand(6000, 10000)
       : rand(5000, 10000);
+    const fuse = Math.round(baseFuse * PACES[this.pace].fuse);
+    const hold = PACES[this.pace].botHold;
     const bomb = {
       id: uid("bomb"), holderId, prevHolderId: null, type,
       explodeAt: now() + fuse, holdSince: now(), trapBy: null,
-      botHoldMs: rand(700, 2600),
+      botHoldMs: rand(hold[0], hold[1]),
     };
     this.scheduleBomb(bomb);
     this.applyReceiveEffects(bomb, holderId, true);
+    return bomb;
+  }
+
+  addBomb(holderId, options = {}) {
+    const bomb = this.createBomb(holderId, options);
+    this.bombs.push(bomb);
+    if (bomb.type === "twin" && !options.noTwin && this.alivePlayers().length >= 4
+        && this.bombs.length < 3) {
+      const holders = new Set(this.bombs.map((b) => b.holderId));
+      const candidates = this.alivePlayers().filter((p) => !holders.has(p.id));
+      if (candidates.length) {
+        const companion = this.createBomb(choice(candidates).id, { forceType: "normal" });
+        this.bombs.push(companion);
+        this.event("twinBomb", { playerId: holderId, companionId: companion.holderId });
+      }
+    }
     return bomb;
   }
 
@@ -391,7 +474,8 @@ export class BomixRoom {
       this.event("trapHit", { playerId: holderId });
     }
     bomb.holdSince = now();
-    bomb.botHoldMs = rand(700, 2600);
+    const hold = PACES[this.pace].botHold;
+    bomb.botHoldMs = rand(hold[0], hold[1]);
     if (isNewBomb) { /* fuse already set */ }
   }
 
@@ -427,6 +511,7 @@ export class BomixRoom {
       st.passes++;
       if (clutch) st.clutch++;
       if (bomb.type === "gold") st.goldPass++;
+      if (bomb.type === "twin") st.twinPass++;
     }
     bomb.prevHolderId = player.id;
     bomb.holderId = target.id;
@@ -486,12 +571,24 @@ export class BomixRoom {
     if (timer) { clearTimeout(timer); this.bombTimers.delete(bombId); }
     if (!holder || !holder.alive) { this.afterBombGone(); return; }
 
+    if (bomb.type === "fake") {
+      const fakeStats = this.stats.get(holder.id);
+      if (fakeStats) fakeStats.fakeSurvived++;
+      this.event("fakeBomb", { playerId: holder.id });
+      this.round++;
+      const others = this.alivePlayers().filter((p) => p.id !== holder.id);
+      if (others.length) this.addBomb(choice(others).id);
+      else if (this.alivePlayers().length > 1) this.addBomb(holder.id);
+      this.broadcastState();
+      return;
+    }
+
     if (holder.skill === "shield" && !holder.shieldUsed) {
       holder.shieldUsed = true;
       this.event("shieldSaved", { playerId: holder.id, bombType: bomb.type });
       this.round++;
       const others = this.alivePlayers().filter((p) => p.id !== holder.id);
-      if (others.length) this.bombs.push(this.createBomb(choice(others).id));
+      if (others.length) this.addBomb(choice(others).id);
       this.broadcastState();
       return;
     }
@@ -511,7 +608,7 @@ export class BomixRoom {
       const candidates = this.alivePlayers().filter((p) => !holders.has(p.id));
       if (!candidates.length) break;
       this.round++;
-      this.bombs.push(this.createBomb(choice(candidates).id));
+      this.addBomb(choice(candidates).id);
     }
     this.broadcastState();
   }
@@ -572,6 +669,7 @@ export class BomixRoom {
       }
       delta -= st.goldExploded || 0;
       delta += Math.min(2, st.clutch || 0);
+      delta += Math.min(1, st.fakeSurvived || 0);
       if (st.quit) delta -= 1;
       deltas[id] = delta;
       this.cumulative.set(id, (this.cumulative.get(id) || 0) + delta);
@@ -601,8 +699,47 @@ export class BomixRoom {
         championName: championId ? (this.playerById(championId)?.name || "") : "",
       },
       kingStreak: this.kingStreak,
+      pace: this.pace,
     });
     this.broadcastState();
+    this.scheduleQuickAutoStart();
+  }
+
+  isQuickRoom() {
+    return /^(QUICK|FAST|TOUR)\d+$/.test(this.code);
+  }
+
+  scheduleQuickAutoStart() {
+    if (!this.isQuickRoom() || (this.phase !== "waiting" && this.phase !== "finished")) {
+      if (this.autoStartTimer) { clearTimeout(this.autoStartTimer); this.autoStartTimer = null; }
+      this.autoStartAt = 0;
+      return;
+    }
+    const humans = this.players.filter((p) => !p.isBot && p.connected).length;
+    if (!humans) {
+      if (this.autoStartTimer) { clearTimeout(this.autoStartTimer); this.autoStartTimer = null; }
+      this.autoStartAt = 0;
+      return;
+    }
+    const delay = this.phase === "finished" ? 7000
+      : humans >= 4 ? 3000 : humans >= 2 ? 8000 : 12000;
+    const remaining = this.autoStartAt - now();
+    if (this.autoStartTimer && remaining > 0 && remaining <= delay) return;
+    if (this.autoStartTimer) clearTimeout(this.autoStartTimer);
+    this.autoStartAt = now() + delay;
+    this.event("quickCountdown", { seconds: Math.round(delay / 1000), humans });
+    this.autoStartTimer = setTimeout(() => {
+      this.autoStartTimer = null;
+      this.autoStartAt = 0;
+      const stillHere = this.players.some((p) => !p.isBot && p.connected);
+      if (!stillHere || this.phase === "playing") return;
+      if (this.phase === "finished" && this.tournamentTotal > 0
+          && this.matchNumber >= this.tournamentTotal) {
+        this.cumulative.clear();
+        this.matchNumber = 0;
+      }
+      this.startMatch();
+    }, delay);
   }
 
   clearMatchTimers() {
@@ -636,9 +773,9 @@ export class BomixRoom {
         this.passBomb(holder, target.id, bomb.id);
         if (Math.random() < 0.08) this.handleEmote(holder, choice(["😂","😱","Nhận lấy!","Hihi!"]));
       }
-      this.botTimer = setTimeout(tick, 350);
+      this.botTimer = setTimeout(tick, this.pace === "fast" ? 250 : 350);
     };
-    this.botTimer = setTimeout(tick, 350);
+    this.botTimer = setTimeout(tick, this.pace === "fast" ? 250 : 350);
   }
 
   scheduleRandomEvent() {
@@ -663,9 +800,10 @@ export class BomixRoom {
         this.event("randomEvent", { event: "moon", message: "Trăng Non làm mọi người chuyền chậm lại!" });
       }
       this.broadcastState();
-      this.eventTimer = setTimeout(fire, rand(9000, 15000));
+      const gap = this.pace === "fast" ? rand(7000, 11000) : rand(9000, 15000);
+      this.eventTimer = setTimeout(fire, gap);
     };
-    this.eventTimer = setTimeout(fire, rand(9000, 15000));
+    this.eventTimer = setTimeout(fire, this.pace === "fast" ? rand(7000, 11000) : rand(9000, 15000));
   }
 }
 
@@ -680,15 +818,22 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/health") {
-      return json({ ok: true, game: "Bomix", time: new Date().toISOString() });
+      return json({ ok: true, game: "Bomix", version: 8, time: new Date().toISOString() });
     }
     if (url.pathname === "/api/quick") {
-      const statuses = await Promise.all(QUICK_ROOMS.map((code) => roomStatus(env, code).catch(() => null)));
-      const waiting = statuses.filter((s) => s && s.phase === "waiting" && s.humans > 0 && s.humans < s.maxPlayers)
+      const pace = PACES[url.searchParams.get("pace")] ? url.searchParams.get("pace") : "classic";
+      const pool = QUICK_POOLS[pace];
+      const statuses = await Promise.all(pool.map((code) => roomStatus(env, code).catch(() => null)));
+      const valid = statuses.filter(Boolean);
+      const waiting = valid.filter((s) => s.phase === "waiting" && s.humans > 0 && s.humans < s.maxPlayers)
         .sort((a, b) => b.humans - a.humans);
-      const empty = statuses.find((s) => s && s.humans === 0);
-      const picked = waiting[0] || empty || statuses[0];
-      return json({ room: picked ? picked.code : QUICK_ROOMS[0] });
+      const empty = valid.find((s) => s.phase === "waiting" && s.humans === 0);
+      const finished = valid.filter((s) => s.phase === "finished" && s.humans < s.maxPlayers)
+        .sort((a, b) => b.humans - a.humans);
+      const playing = valid.filter((s) => s.phase === "playing")
+        .sort((a, b) => a.humans - b.humans);
+      const picked = waiting[0] || empty || finished[0] || playing[0] || valid[0];
+      return json({ room: picked ? picked.code : pool[0], pace });
     }
     if (url.pathname === "/api/rooms") {
       const statuses = await Promise.all(QUICK_ROOMS.map((code) => roomStatus(env, code).catch(() => null)));
@@ -715,9 +860,10 @@ export default {
       const origin = url.origin;
       let html = await response.text();
       html = html
-        .replaceAll("https://bomix.maxtnoob.workers.dev/og-image.jpg?v=7", origin + "/og-image.jpg?v=7")
+        .replaceAll("https://bomix.maxtnoob.workers.dev/og-image.jpg?v=7", origin + "/og-image.jpg?v=8")
+        .replaceAll("https://bomix.maxtnoob.workers.dev/og-image.jpg?v=8", origin + "/og-image.jpg?v=8")
         .replace(/(<meta property="og:url" content=")[^"]*(")/, "$1" + origin + url.pathname + "$2")
-        .replaceAll("__OG_IMAGE__", origin + "/og-image.jpg?v=7")
+        .replaceAll("__OG_IMAGE__", origin + "/og-image.jpg?v=8")
         .replaceAll("__OG_URL__", origin + url.pathname)
         .replaceAll("__SITE_ORIGIN__", origin);
       const headers = new Headers(response.headers);
