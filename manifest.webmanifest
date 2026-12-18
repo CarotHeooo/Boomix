@@ -1,7 +1,7 @@
 {
-  "name": "Truyền Bom Tiên Hiệp Chibi",
-  "short_name": "Truyền Bom",
-  "description": "Game truyền bom chibi chơi trên trình duyệt điện thoại và máy tính.",
+  "name": "Bomix",
+  "short_name": "Bomix",
+  "description": "Bomix: game truyền bom chibi chơi trên trình duyệt điện thoại và máy tính.",
   "lang": "vi",
   "start_url": ".",
   "display": "standalone",
