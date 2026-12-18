@@ -1,4 +1,4 @@
-// Bomix v8 online server for Cloudflare Workers + Durable Objects.
+// Bomix v9 online server for Cloudflare Workers + Durable Objects.
 // One Durable Object instance = one game room. The server is authoritative:
 // it alone knows when each bomb explodes, validates every pass and skill,
 // fills empty seats with bots, and keeps the room in sync for all players.
@@ -17,7 +17,13 @@ const PACES = {
   classic:    { target: 5, fuse: 1,    botHold: [700, 2600] },
   tournament: { target: 6, fuse: 1.12, botHold: [800, 2800] },
 };
-const BOT_NAMES = ["Mây Hồng","Tiểu Long","Bé Đào","Sen Ngọc","Rùa Xanh","Hạc Tiên","Bánh Bao","Mèo Mây","Trà Sữa","Bé Thỏ","Mít Ướt","Cún Con","Bé Gấu","Su Su","Bơ Béo","Tí Nị","Ú Nu","Bé Cam","Tiểu Yến","Bé Xoài"];
+// Bot character kind by avatarSeed % 4: 0 young male, 1 young female, 2 old male, 3 old female.
+const BOT_NAME_POOLS = [
+  ["Tiểu Long","A Phong","Lâm Phong","Tử Hạo","Minh Khang","Gia Bảo","Hạo Nhiên","Tuấn Kiệt"],
+  ["Mây Hồng","Bé Đào","Sen Ngọc","Tiểu Vy","Ngọc Anh","Mai Chi","Hồng Nhung","Thu Hằng"],
+  ["Ông Hạc","Lão Tiên","Cụ Tùng","Ông Bụt","Lão Rùa","Cụ Phong","Ông Thọ","Lão Hạc"],
+  ["Bà Sen","Lão Bà","Bà Mây","Cụ Đào","Bà Ngọc","Cụ Mai","Bà Thọ","Cụ Hằng"],
+];
 const QUICK_POOLS = {
   fast: Array.from({ length: 8 }, (_, i) => "FAST" + String(i + 1).padStart(2, "0")),
   classic: Array.from({ length: 12 }, (_, i) => "QUICK" + String(i + 1).padStart(2, "0")),
@@ -84,7 +90,6 @@ export class BomixRoom {
     this.slowUntil = 0;
     this.kingStreak = { id: null, count: 0 };
     this.invitePairs = new Set();
-    this.lastEmoteAt = new Map();
   }
 
   async fetch(request) {
@@ -195,7 +200,6 @@ export class BomixRoom {
         break;
       case "pass": this.passBomb(player, msg.targetId, msg.bombId); break;
       case "skill": this.useSkill(player); break;
-      case "emote": this.handleEmote(player, msg.emote); break;
       case "guess": this.handleGuess(player, msg.targetId); break;
       case "leave": this.handleLeave(player); break;
       case "ping": this.send(ws, { type: "pong" }); break;
@@ -324,15 +328,6 @@ export class BomixRoom {
     this.hostId = next ? next.id : null;
   }
 
-  handleEmote(player, emote) {
-    const allowed = ["😂","😱","❤️","🌸","👟","🔥","Nhận lấy!","Đừng chuyền tôi!","Cứu với!","Hihi!"];
-    if (!allowed.includes(emote)) return;
-    const t = now();
-    if (t - (this.lastEmoteAt.get(player.id) || 0) < 500) return;
-    this.lastEmoteAt.set(player.id, t);
-    this.event("emote", { playerId: player.id, emote });
-  }
-
   handleGuess(player, targetId) {
     if (this.phase !== "playing") return;
     if (player.alive) return this.sendToPlayer(player.id, { type: "error", message: "Đang thi đấu thì không đoán được." });
@@ -365,15 +360,23 @@ export class BomixRoom {
     const target = Math.min(this.maxPlayers,
       this.pace === "tournament" ? Math.max(modeTarget, PACES.tournament.target) : modeTarget);
     const usedNames = new Set(this.players.map((p) => p.name));
+    const kindCounts = [0, 0, 0, 0];
+    this.players.filter((p) => !p.spectator).forEach((p) => {
+      kindCounts[Math.abs(Math.floor(Number(p.avatarSeed) || 0)) % 4]++;
+    });
     while (this.players.filter((p) => !p.spectator).length < target) {
-      let name = choice(BOT_NAMES);
+      const least = Math.min(...kindCounts);
+      const kind = choice([0, 1, 2, 3].filter((k) => kindCounts[k] === least));
+      kindCounts[kind]++;
+      const availableNames = BOT_NAME_POOLS[kind].filter((name) => !usedNames.has(name));
+      let name = choice(availableNames.length ? availableNames : BOT_NAME_POOLS[kind]);
       if (usedNames.has(name)) name = name + " " + Math.floor(rand(2, 99));
       usedNames.add(name);
       const botRank = Math.floor(rand(0, 700));
       const botSkills = SKILLS.filter((skill) => skillUnlocked(skill, botRank));
       const bot = {
         id: uid("bot"), name,
-        avatarSeed: Math.floor(rand(0, 1400)) + (Math.random() < 0.4 ? 10000 : 0),
+        avatarSeed: Math.floor(rand(0, 350)) * 4 + kind + (Math.random() < 0.4 ? 10000 : 0),
         skill: choice(botSkills), rankPoints: botRank,
         isBot: true, connected: true, ready: true, alive: true, spectator: false,
         team: 0, frozenUntil: 0, shieldUsed: false, skillUsed: false, lastPassAt: 0,
@@ -771,7 +774,6 @@ export class BomixRoom {
         const humans = targets.filter((p) => !p.isBot);
         const target = humans.length && Math.random() < 0.55 ? choice(humans) : choice(targets);
         this.passBomb(holder, target.id, bomb.id);
-        if (Math.random() < 0.08) this.handleEmote(holder, choice(["😂","😱","Nhận lấy!","Hihi!"]));
       }
       this.botTimer = setTimeout(tick, this.pace === "fast" ? 250 : 350);
     };
